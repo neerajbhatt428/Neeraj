@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 /* ============================================================
    base.css — shared design system for localtools.co.in
    Optimized for mobile, tablet, desktop and ultra-wide.
@@ -7,26 +8,26 @@
    1. DESIGN TOKENS
    ============================================================ */
 :root{
-  --paper:#EDEDE9;
+  --paper:#F5F2EC;
   --surface:#FFFFFF;
-  --ink:#14161A;
+  --ink:#191714;
   --ink-soft:#3A3E46;
   --muted:#6B7079;
-  --line:#D6D6D0;
-  --line-soft:#E4E4DE;
-  --blue:#1B4DFF;
-  --blue-deep:#1338C4;
-  --blue-soft:#EDF0FF;
+  --line:#E3DED4;
+  --line-soft:#EDE9E1;
+  --blue:#3A49E8;
+  --blue-deep:#2834B8;
+  --blue-soft:#E8EAFF;
   --green:#0E7A5F;
   --red:#B0233A;
 
-  --radius:6px;
-  --radius-sm:4px;
-  --radius-md:8px;
-  --radius-lg:10px;
+  --radius:14px;
+  --radius-sm:10px;
+  --radius-md:16px;
+  --radius-lg:22px;
 
-  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --display:"Bricolage Grotesque",var(--sans);
+  --sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --display:"Plus Jakarta Sans",var(--sans);
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 
   /* Fluid scale — every spacing value adapts to viewport */
@@ -719,3 +720,12 @@ input.tool-color::-webkit-color-swatch { border: none; border-radius: 2px; }
   button.tool { padding: 0 8px; }
   .tool-group { gap: 0; }
 }
+/* ===== 2026 refresh: matches the new homepage ===== */
+body{background-image:none}
+button,.btn,.chip{border-radius:99px}
+.seg,.seg button,button.tool{border-radius:10px}
+.seg button{border-radius:0}
+.result,.stat,.related-list li{border-color:transparent;box-shadow:0 10px 30px -22px rgba(25,23,20,.35)}
+.result{border-left:4px solid var(--green)}
+.lede{font-weight:800;letter-spacing:-.04em}
+.faq,.faq details{border-color:var(--line)}
