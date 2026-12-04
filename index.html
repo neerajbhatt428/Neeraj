@@ -6,7 +6,7 @@
 <title>Free Online Tools - PDF, Image, Text, QR &amp; Calculators | LocalTools</title>
 <meta name="description" content="41 free browser tools for PDFs, images, text, QR codes and calculators. No signup. Your files are processed on your device.">
 <link rel="canonical" href="https://localtools.co.in/">
-<link rel="sitemap" type="application/xml" href="https://localtools.co.in/sitemap.xml">
+<meta name="sitemap" type="application/xml" href="https://localtools.co.in/sitemap.xml">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#05060c" media="(prefers-color-scheme: dark)">
@@ -15,13 +15,6 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%237c8cff'/%3E%3Cpath d='M8 6v12h9' fill='none' stroke='%2305060c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="manifest" href="/manifest.json">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="LocalTools">
-<meta property="og:title" content="Free Online Tools - PDF, Image, Text, QR &amp; Calculators | LocalTools">
-<meta property="og:description" content="41 free browser tools for PDFs, images, text, QR codes and calculators. No signup. Your files are processed on your device.">
-<meta property="og:url" content="https://localtools.co.in/">
-<meta property="og:image" content="https://localtools.co.in/assets/img/og/home.png">
-<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,18 +27,18 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dar
 
 <style>
 /* ============================================================
-   LocalTools — "Aurora Glass" redesign
+   LocalTools — "Aurora Glass" Dashboard Layout
    ============================================================ */
 
 :root{
-  --head-h:64px;
-  --page:1240px;
+  --sidebar-w: 260px;
+  --topbar-h: 64px;
 
   --bg:#05060c;
-  --surface:rgba(255,255,255,.045);
-  --surface-2:rgba(255,255,255,.075);
-  --stroke:rgba(255,255,255,.085);
-  --stroke-2:rgba(255,255,255,.19);
+  --surface:rgba(255,255,255,.04);
+  --surface-hover:rgba(255,255,255,.08);
+  --stroke:rgba(255,255,255,.08);
+  --stroke-strong:rgba(255,255,255,.16);
   --ink:#eceffe;
   --mute:#98a0c4;
   --dim:#6d7599;
@@ -58,24 +51,22 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dar
   --blob-1:#2f45ff;
   --blob-2:#8b3bff;
   --blob-3:#00e6b8;
-  --blob-op:.5;
+  --blob-op:.4;
 
-  --head-bg:rgba(5,6,12,.62);
-  --shadow:0 40px 90px -55px #000;
-
-  --r:22px;
-  --r-sm:14px;
+  --sidebar-bg:rgba(5,6,12,.7);
   --ease:cubic-bezier(.22,.61,.36,1);
+  --r-sm:12px;
+  --r:16px;
 
   color-scheme:dark;
 }
 
 [data-theme="light"]{
   --bg:#eef0fa;
-  --surface:rgba(255,255,255,.66);
-  --surface-2:rgba(255,255,255,.88);
+  --surface:rgba(255,255,255,.6);
+  --surface-hover:rgba(255,255,255,.9);
   --stroke:rgba(14,18,48,.08);
-  --stroke-2:rgba(14,18,48,.2);
+  --stroke-strong:rgba(14,18,48,.18);
   --ink:#0b0e26;
   --mute:#565e85;
   --dim:#767ea4;
@@ -90,42 +81,30 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dar
   --blob-3:#a8f5e2;
   --blob-op:.6;
 
-  --head-bg:rgba(238,240,250,.72);
-  --shadow:0 40px 90px -55px rgba(20,26,70,.45);
-
+  --sidebar-bg:rgba(238,240,250,.8);
   color-scheme:light;
 }
 
 /* ---------- reset ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{
-  -webkit-text-size-adjust:100%;
-  text-size-adjust:100%;
-  scroll-behavior:smooth;
-  background:var(--bg);
-}
+html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth;}
 body{
   margin:0;
   min-height:100vh;
-  font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
-  font-size:16px;
-  line-height:1.55;
+  font-family:"Inter Tight",system-ui,-apple-system,sans-serif;
+  font-size:15px;
+  line-height:1.5;
   color:var(--ink);
+  display:flex;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
 }
-img,svg,canvas,video{max-width:100%;display:block}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-input{font:inherit}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer}
 [hidden]{display:none!important}
-
-:focus-visible{
-  outline:2px solid var(--a1);
-  outline-offset:3px;
-  border-radius:6px;
-}
+:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
 
 /* ---------- ambient background ---------- */
 .aurora{
@@ -133,393 +112,302 @@ input{font:inherit}
   pointer-events:none;overflow:hidden;
 }
 .blob{
-  position:absolute;
-  border-radius:50%;
-  filter:blur(90px);
-  opacity:var(--blob-op);
-  will-change:transform;
-  animation:drift 30s var(--ease) infinite alternate;
+  position:absolute;border-radius:50%;filter:blur(100px);opacity:var(--blob-op);
+  animation:drift 25s var(--ease) infinite alternate;
 }
-.blob.b1{
-  width:64vw;height:64vw;max-width:900px;max-height:900px;
-  left:-18vw;top:-22vw;
-  background:radial-gradient(circle at 35% 35%,var(--blob-1),transparent 70%);
-}
-.blob.b2{
-  width:58vw;height:58vw;max-width:820px;max-height:820px;
-  right:-16vw;top:-10vw;
-  background:radial-gradient(circle at 60% 40%,var(--blob-2),transparent 70%);
-  animation-duration:38s;animation-delay:-8s;
-}
-.blob.b3{
-  width:52vw;height:52vw;max-width:720px;max-height:720px;
-  left:22vw;bottom:-30vw;
-  background:radial-gradient(circle at 50% 50%,var(--blob-3),transparent 70%);
-  animation-duration:46s;animation-delay:-16s;
-}
+.blob.b1{width:50vw;height:50vw;left:-10vw;top:-10vw;background:radial-gradient(circle,var(--blob-1),transparent 70%);}
+.blob.b2{width:45vw;height:45vw;right:-5vw;top:10vh;background:radial-gradient(circle,var(--blob-2),transparent 70%);animation-duration:35s;animation-delay:-5s;}
+.blob.b3{width:40vw;height:40vw;left:20vw;bottom:-20vh;background:radial-gradient(circle,var(--blob-3),transparent 70%);animation-duration:45s;animation-delay:-10s;}
 @keyframes drift{
   0%{transform:translate3d(0,0,0) scale(1)}
-  50%{transform:translate3d(4vw,3vh,0) scale(1.08)}
-  100%{transform:translate3d(-3vw,5vh,0) scale(.96)}
+  100%{transform:translate3d(5vw,5vh,0) scale(1.1)}
 }
 
-.grain{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
-  opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* ---------- App Layout ---------- */
+.app-container{
+  display:grid;
+  grid-template-columns:var(--sidebar-w) minmax(0,1fr);
+  width:100%;
+  position:relative;z-index:1;
+  min-height:100vh;
 }
 
-.site-head,main,footer{position:relative;z-index:1}
-
-/* ---------- header ---------- */
-.site-head{
-  position:sticky;top:0;z-index:60;
-  height:var(--head-h);
-  background:var(--head-bg);
-  -webkit-backdrop-filter:blur(20px) saturate(160%);
-  backdrop-filter:blur(20px) saturate(160%);
-  border-bottom:1px solid var(--stroke);
-}
-.head-inner{
-  max-width:var(--page);
-  height:100%;
-  margin:0 auto;
-  padding:0 clamp(16px,3vw,32px);
-  display:flex;
-  align-items:center;
-  gap:24px;
+/* ---------- Sidebar ---------- */
+.sidebar{
+  background:var(--sidebar-bg);
+  border-right:1px solid var(--stroke);
+  -webkit-backdrop-filter:blur(24px);
+  backdrop-filter:blur(24px);
+  height:100vh;
+  position:sticky;top:0;
+  display:flex;flex-direction:column;
+  padding:20px 16px;
+  overflow-y:auto;
 }
 .brand{
-  display:inline-flex;align-items:center;gap:10px;
-  text-decoration:none;
-  font-weight:800;
-  letter-spacing:-.03em;
-  font-size:1.0625rem;
+  display:flex;align-items:center;gap:10px;
+  font-weight:800;font-size:1.1rem;letter-spacing:-.03em;
+  padding:0 8px 24px;
 }
 .brand-mark{
-  width:30px;height:30px;flex:none;
-  border-radius:9px;
-  background:var(--grad);
-  color:#05060c;
+  width:28px;height:28px;border-radius:8px;
+  background:var(--grad);color:#05060c;
   display:grid;place-items:center;
-  box-shadow:0 8px 24px -10px var(--a1);
+  box-shadow:0 6px 20px -8px var(--a1);
 }
 [data-theme="light"] .brand-mark{color:#fff}
-.brand-word span{
-  background:var(--grad);
-  -webkit-background-clip:text;background-clip:text;
-  color:transparent;
+
+.side-search{
+  position:relative;
+  margin-bottom:24px;
 }
-.head-nav{
-  display:flex;gap:4px;
-  margin-left:8px;
+.side-search svg{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;color:var(--dim);
 }
-.head-nav a{
-  text-decoration:none;
-  font-size:.875rem;
-  font-weight:500;
-  color:var(--mute);
-  padding:8px 12px;
-  border-radius:999px;
-  transition:color .15s,background .15s;
-}
-.head-nav a:hover{color:var(--ink);background:var(--surface-2)}
-.head-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
-.icon-btn{
-  width:40px;height:40px;
-  display:grid;place-items:center;
-  border-radius:999px;
+.side-search input{
+  width:100%;height:40px;
+  padding:0 12px 0 38px;
+  border-radius:10px;
   border:1px solid var(--stroke);
   background:var(--surface);
   color:var(--ink);
-  transition:.18s var(--ease);
+  font-size:.875rem;
+  transition:.2s;
 }
-.icon-btn:hover{border-color:var(--stroke-2);background:var(--surface-2);transform:translateY(-1px)}
-.icon-btn svg{width:18px;height:18px}
+.side-search input:focus{
+  border-color:var(--a1);
+  background:var(--surface-hover);
+  box-shadow:0 0 0 3px rgba(124,140,255,.15);
+}
+.side-search kbd{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  font-family:inherit;font-size:.65rem;font-weight:600;
+  border:1px solid var(--stroke-strong);
+  padding:2px 6px;border-radius:4px;
+  color:var(--dim);
+}
+
+.side-label{
+  font-size:.7rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.05em;color:var(--dim);
+  padding:0 8px;margin-bottom:8px;
+}
+
+/* Sidebar Navigation List */
+.nav-list{
+  display:flex;flex-direction:column;gap:2px;
+}
+.nav-btn{
+  display:flex;align-items:center;gap:10px;
+  width:100%;padding:8px 12px;
+  border-radius:8px;
+  font-size:.875rem;font-weight:500;color:var(--mute);
+  transition:.15s;
+  text-align:left;
+}
+.nav-btn:hover{
+  background:var(--surface-hover);color:var(--ink);
+}
+.nav-btn[aria-pressed="true"]{
+  background:var(--grad);color:#05060c;font-weight:600;
+  box-shadow:0 4px 12px -4px var(--a1);
+}
+[data-theme="light"] .nav-btn[aria-pressed="true"]{color:#fff}
+.nav-btn em{
+  margin-left:auto;font-style:normal;font-size:.75rem;
+  opacity:.6;font-weight:600;
+}
+.nav-btn[aria-pressed="true"] em{opacity:.9}
+
+/* ---------- Main Content ---------- */
+.main-content{
+  display:flex;flex-direction:column;
+  padding:0 clamp(20px, 4vw, 48px) 64px;
+  max-width:1400px;
+  margin:0 auto;
+  width:100%;
+}
+
+/* ---------- Top Utility Bar ---------- */
+.topbar{
+  height:var(--topbar-h);
+  display:flex;align-items:center;justify-content:flex-end;
+  gap:16px;
+  margin-bottom:24px;
+}
+.top-shortcuts{
+  display:flex;gap:16px;
+  margin-right:auto;
+}
+.top-shortcuts span{
+  font-size:.75rem;font-weight:500;color:var(--dim);
+  display:flex;align-items:center;gap:6px;
+}
+.top-shortcuts kbd{
+  font-family:inherit;font-size:.65rem;
+  border:1px solid var(--stroke-strong);
+  padding:2px 6px;border-radius:4px;
+  color:var(--mute);background:var(--surface);
+}
+.icon-btn{
+  width:36px;height:36px;
+  display:grid;place-items:center;
+  border-radius:10px;
+  border:1px solid var(--stroke);
+  background:var(--surface);
+  transition:.2s;
+}
+.icon-btn:hover{background:var(--surface-hover);border-color:var(--stroke-strong)}
+.icon-btn svg{width:16px;height:16px}
 .icon-moon{display:none}
 [data-theme="light"] .icon-moon{display:block}
 [data-theme="light"] .icon-sun{display:none}
 
-/* ---------- page shell ---------- */
-main{
-  max-width:var(--page);
-  margin:0 auto;
-  padding:0 clamp(16px,3vw,32px) 80px;
+/* ---------- Hero Grid ---------- */
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0, 1.3fr) minmax(300px, 0.7fr);
+  gap:clamp(24px, 4vw, 48px);
+  align-items:start;
+  margin-bottom:48px;
 }
 
-/* ---------- hero ---------- */
-.hero{
-  padding:clamp(48px,8vw,104px) 0 clamp(28px,4vw,44px);
-  text-align:center;
+/* Hero Left */
+.hero-left{
+  display:flex;flex-direction:column;
 }
 .pill{
   display:inline-flex;align-items:center;gap:8px;
+  align-self:flex-start;
   font-size:.75rem;font-weight:600;
-  letter-spacing:.02em;
-  padding:7px 14px;
-  border-radius:999px;
-  border:1px solid var(--stroke-2);
+  padding:6px 12px;border-radius:999px;
+  border:1px solid var(--stroke-strong);
   background:var(--surface);
   color:var(--mute);
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
+  margin-bottom:20px;
 }
 .pill i{
-  width:7px;height:7px;border-radius:50%;
-  background:var(--a3);
-  box-shadow:0 0 12px var(--a3);
-  animation:pulse 2.4s ease-in-out infinite;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--a3);box-shadow:0 0 10px var(--a3);
 }
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.7)}}
-
 h1{
-  margin:22px auto 0;
-  max-width:16ch;
-  font-size:clamp(2.6rem,7.2vw,5.4rem);
-  line-height:.96;
-  font-weight:800;
-  letter-spacing:-.045em;
-  text-wrap:balance;
+  font-size:clamp(2.4rem, 4.5vw, 3.8rem);
+  line-height:1.02;
+  font-weight:800;letter-spacing:-.04em;
+  margin:0 0 16px;
 }
 h1 em{
   font-family:"Instrument Serif",Georgia,serif;
-  font-style:italic;
-  font-weight:400;
-  letter-spacing:-.01em;
+  font-style:italic;font-weight:400;
   background:var(--grad);
   -webkit-background-clip:text;background-clip:text;
-  color:transparent;
-  padding-right:.05em;
+  color:transparent;padding-right:.05em;
 }
-.hero .sub{
-  margin:22px auto 0;
-  max-width:56ch;
-  color:var(--mute);
-  font-size:clamp(1rem,1.6vw,1.125rem);
-  line-height:1.6;
-  text-wrap:pretty;
+.hero-sub{
+  font-size:1.05rem;color:var(--mute);
+  max-width:48ch;line-height:1.6;
+  margin:0 0 32px;
 }
 
-/* search */
-.search{
-  position:relative;
-  max-width:620px;
-  margin:34px auto 0;
-}
-.search svg{
-  position:absolute;left:20px;top:50%;transform:translateY(-50%);
-  width:20px;height:20px;
-  color:var(--dim);
-  pointer-events:none;
-}
-.search input{
-  width:100%;
-  height:62px;
-  padding:0 118px 0 56px;
-  border-radius:18px;
-  border:1px solid var(--stroke-2);
-  background:var(--surface-2);
-  -webkit-backdrop-filter:blur(18px);
-  backdrop-filter:blur(18px);
-  color:var(--ink);
-  font-size:1rem;
-  letter-spacing:-.01em;
-  outline:none;
-  transition:box-shadow .22s var(--ease),border-color .22s var(--ease);
-  box-shadow:0 24px 60px -40px #000;
-}
-.search input::placeholder{color:var(--dim)}
-.search input:focus{
-  border-color:var(--a1);
-  box-shadow:0 0 0 3px rgba(124,140,255,.22),0 0 60px -18px var(--a1);
-}
-.search kbd{
-  position:absolute;right:14px;top:50%;transform:translateY(-50%);
-  font-family:inherit;
-  font-size:.6875rem;font-weight:600;
-  letter-spacing:.04em;
-  color:var(--dim);
-  border:1px solid var(--stroke-2);
-  border-radius:8px;
-  padding:4px 8px;
-  background:var(--surface);
-  pointer-events:none;
-}
-
-/* facts */
-.facts{
-  list-style:none;
-  display:flex;flex-wrap:wrap;justify-content:center;
-  gap:10px;
-  margin:30px auto 0;
-  padding:0;
-}
-.facts li{
-  display:inline-flex;align-items:baseline;gap:7px;
-  font-size:.8125rem;
-  color:var(--mute);
-  padding:8px 15px;
-  border-radius:999px;
-  border:1px solid var(--stroke);
-  background:var(--surface);
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
-}
-.facts b{
-  font-size:1rem;
-  font-weight:700;
-  color:var(--ink);
-  letter-spacing:-.02em;
-}
-
-/* ---------- drop zone ---------- */
+/* Dropzone */
 .drop{
-  display:flex;
-  align-items:center;
-  gap:18px;
-  margin:clamp(24px,4vw,40px) 0 0;
-  padding:18px 22px;
+  display:flex;align-items:center;gap:16px;
+  padding:16px 20px;
   border-radius:var(--r);
-  border:1px dashed var(--stroke-2);
+  border:1px dashed var(--stroke-strong);
+  background:var(--surface);
+  cursor:pointer;
+  transition:.2s var(--ease);
+  margin-bottom:24px;
+}
+.drop:hover, .drop.over{
+  border-color:var(--a1);
+  background:var(--surface-hover);
+  box-shadow:0 8px 30px -20px var(--a1);
+}
+.drop-plus{
+  width:42px;height:42px;flex:none;
+  border-radius:12px;display:grid;place-items:center;
+  font-size:1.4rem;background:var(--grad);color:#05060c;
+}
+[data-theme="light"] .drop-plus{color:#fff}
+.drop-text{flex:1;min-width:0;}
+.drop-text b{display:block;font-size:.95rem;font-weight:700;}
+.drop-text small{display:block;font-size:.8rem;color:var(--mute);margin-top:2px;}
+.drop-btn{
+  flex:none;font-size:.8rem;font-weight:600;
+  padding:8px 16px;border-radius:8px;
+  border:1px solid var(--stroke-strong);
+  background:var(--surface-hover);
+}
+
+/* Stats */
+.stats{
+  display:flex;flex-wrap:wrap;gap:20px;
+  padding-top:20px;border-top:1px solid var(--stroke);
+}
+.stat-item{display:flex;flex-direction:column;}
+.stat-item b{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;line-height:1;}
+.stat-item span{font-size:.75rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-top:4px;}
+
+/* Hero Right (Widgets) */
+.hero-right{
+  display:flex;flex-direction:column;gap:16px;
+}
+.widget{
+  padding:20px;
+  border-radius:var(--r);
+  border:1px solid var(--stroke);
   background:var(--surface);
   -webkit-backdrop-filter:blur(16px);
   backdrop-filter:blur(16px);
-  cursor:pointer;
-  transition:.22s var(--ease);
 }
-.drop:hover,.drop.over{
-  border-color:var(--a1);
-  background:var(--surface-2);
-  box-shadow:0 0 0 1px rgba(124,140,255,.4),0 30px 70px -50px var(--a1);
-  transform:translateY(-1px);
+.widget h3{
+  margin:0 0 16px;font-size:.85rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.05em;color:var(--dim);
 }
-.drop-plus{
-  width:46px;height:46px;flex:none;
-  border-radius:14px;
-  display:grid;place-items:center;
-  font-size:1.5rem;font-weight:400;
-  background:var(--grad);
-  color:#05060c;
-  box-shadow:0 10px 30px -14px var(--a1);
+.widget-list{
+  display:flex;flex-direction:column;gap:12px;
 }
-[data-theme="light"] .drop-plus{color:#fff}
-.drop-text{flex:1;min-width:0;text-align:left}
-.drop-text b{
-  display:block;
+.widget-item{
+  display:flex;align-items:center;gap:12px;
+  padding:10px;border-radius:10px;
+  border:1px solid transparent;
+  transition:.15s;
+}
+.widget-item:hover{
+  background:var(--surface-hover);border-color:var(--stroke);
+}
+.widget-item .ico{
+  width:36px;height:36px;flex:none;
+  border-radius:10px;display:grid;place-items:center;
   font-size:1rem;
-  font-weight:700;
-  letter-spacing:-.02em;
+  background:color-mix(in srgb,var(--c) 15%,transparent);
+  border:1px solid color-mix(in srgb,var(--c) 30%,transparent);
+  color:var(--c);
 }
-.drop-text small{
-  display:block;
-  font-size:.8125rem;
-  color:var(--mute);
-  margin-top:2px;
+.widget-item .txt b{
+  display:block;font-size:.85rem;font-weight:600;color:var(--ink);
 }
-.drop-btn{
-  flex:none;
-  font-size:.8125rem;
-  font-weight:600;
-  padding:10px 18px;
-  border-radius:999px;
-  border:1px solid var(--stroke-2);
-  background:var(--surface-2);
-  white-space:nowrap;
+.widget-item .txt small{
+  display:block;font-size:.75rem;color:var(--mute);
 }
 
-/* ---------- filter bar ---------- */
-.filterbar{
-  position:sticky;
-  top:var(--head-h);
-  z-index:40;
-  margin:clamp(32px,5vw,52px) 0 0;
-  padding:12px 0;
-  background:linear-gradient(to bottom,var(--bg) 20%,transparent);
+/* ---------- Tools Section ---------- */
+.tools-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;padding-bottom:12px;
+  border-bottom:1px solid var(--stroke);
 }
-[data-theme="dark"] .filterbar{
-  background:linear-gradient(to bottom,rgba(5,6,12,.92) 20%,rgba(5,6,12,0));
+.tools-header h2{
+  font-size:1.2rem;font-weight:800;letter-spacing:-.02em;margin:0;
 }
-[data-theme="light"] .filterbar{
-  background:linear-gradient(to bottom,rgba(238,240,250,.92) 20%,rgba(238,240,250,0));
-}
-.chips{
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  scrollbar-width:none;
-  -ms-overflow-style:none;
-  padding-bottom:2px;
-}
-.chips::-webkit-scrollbar{display:none}
-.chips button{
-  flex:none;
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  height:38px;
-  padding:0 16px;
-  border-radius:999px;
-  border:1px solid var(--stroke);
-  background:var(--surface);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
-  color:var(--mute);
-  font-size:.8125rem;
-  font-weight:600;
-  white-space:nowrap;
-  transition:.18s var(--ease);
-}
-.chips button:hover{
-  color:var(--ink);
-  border-color:var(--stroke-2);
-  background:var(--surface-2);
-}
-.chips button[aria-pressed="true"]{
-  background:var(--grad);
-  border-color:transparent;
-  color:#05060c;
-  box-shadow:0 10px 30px -14px var(--a1);
-}
-[data-theme="light"] .chips button[aria-pressed="true"]{color:#fff}
-.chips em{
-  font-style:normal;
-  font-size:.6875rem;
-  font-weight:700;
-  opacity:.55;
-  padding-left:2px;
-}
+#note{font-size:.85rem;color:var(--a1);font-weight:500;margin-right:auto;margin-left:16px;}
 
-/* ---------- section heads ---------- */
-.sec-head{
-  display:flex;
-  align-items:baseline;
-  gap:12px;
-  margin:0 0 16px;
-}
-h2{
-  margin:0;
-  font-size:clamp(1.15rem,2vw,1.4rem);
-  font-weight:800;
-  letter-spacing:-.03em;
-}
-.sec-count{
-  font-size:.75rem;
-  font-weight:600;
-  color:var(--dim);
-  padding:3px 9px;
-  border-radius:999px;
-  border:1px solid var(--stroke);
-}
-.sec-note{
-  margin-left:auto;
-  font-size:.8125rem;
-  color:var(--dim);
-}
-
-/* ---------- cards ---------- */
 .grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,258px),1fr));
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
   gap:12px;
 }
 .card{
@@ -527,297 +415,98 @@ h2{
   border-radius:var(--r-sm);
   border:1px solid var(--stroke);
   background:var(--surface);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.055);
-  transition:transform .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease),background .22s var(--ease);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  transition:transform .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease);
 }
-[data-theme="light"] .card{box-shadow:inset 0 1px 0 #fff,0 18px 40px -34px rgba(20,26,70,.4)}
 .card:hover{
-  transform:translateY(-3px);
-  border-color:color-mix(in srgb,var(--c) 55%,var(--stroke-2));
-  background:var(--surface-2);
-  box-shadow:0 26px 60px -44px var(--c),0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent);
+  transform:translateY(-2px);
+  border-color:color-mix(in srgb,var(--c) 50%,var(--stroke));
+  box-shadow:0 12px 30px -20px var(--c);
+  background:var(--surface-hover);
 }
 .card a{
-  display:flex;
-  align-items:center;
-  gap:13px;
+  display:flex;align-items:center;gap:12px;
+  padding:12px 40px 12px 12px;
   height:100%;
-  padding:14px 46px 14px 14px;
-  text-decoration:none;
-  color:inherit;
 }
-.ico{
-  flex:none;
-  width:44px;height:44px;
-  border-radius:13px;
-  display:grid;place-items:center;
-  font-size:1.2rem;
-  background:color-mix(in srgb,var(--c) 16%,transparent);
-  border:1px solid color-mix(in srgb,var(--c) 32%,transparent);
-  box-shadow:0 0 26px -12px var(--c);
+.card .ico{
+  width:38px;height:38px;flex:none;
+  border-radius:10px;display:grid;place-items:center;
+  font-size:1.1rem;
+  background:color-mix(in srgb,var(--c) 15%,transparent);
+  border:1px solid color-mix(in srgb,var(--c) 30%,transparent);
 }
-.meta{min-width:0}
-.meta b{
-  display:block;
-  font-size:.9375rem;
-  font-weight:600;
-  letter-spacing:-.015em;
-  line-height:1.3;
+.card b{
+  display:block;font-size:.9rem;font-weight:600;line-height:1.3;
 }
-.meta small{
-  display:block;
-  margin-top:3px;
-  font-size:.78rem;
-  line-height:1.4;
-  color:var(--mute);
-  overflow:hidden;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
+.card small{
+  display:block;font-size:.75rem;color:var(--mute);margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-
 .star{
-  position:absolute;
-  top:6px;right:6px;
-  width:34px;height:34px;
-  display:grid;place-items:center;
-  border:0;
-  border-radius:10px;
-  background:transparent;
-  color:var(--dim);
-  font-size:1rem;
-  line-height:1;
-  opacity:.55;
-  transition:.16s var(--ease);
+  position:absolute;top:6px;right:6px;
+  width:30px;height:30px;display:grid;place-items:center;
+  border-radius:8px;color:var(--dim);font-size:.95rem;
+  opacity:.6;transition:.15s;
 }
-.card:hover .star{opacity:1}
-.star:hover{background:var(--surface-2);color:var(--ink)}
-.star[aria-pressed="true"]{
-  opacity:1;
-  color:#ffc857;
-  text-shadow:0 0 18px rgba(255,200,87,.6);
-}
+.card:hover .star{opacity:1;}
+.star:hover{background:var(--surface-hover);color:var(--ink);}
+.star[aria-pressed="true"]{opacity:1;color:#ffc857;text-shadow:0 0 12px rgba(255,200,87,.5);}
 
-/* ---------- sections ---------- */
-#tools{margin-top:clamp(24px,3vw,36px)}
-.sec + .sec{margin-top:38px}
-#note{
-  margin:0 0 14px;
-  font-size:.8125rem;
-  color:var(--a1);
-  font-weight:500;
+/* Section Subheaders in Grid */
+.sec-header{
+  grid-column:1 / -1;
+  font-size:.9rem;font-weight:700;color:var(--mute);
+  margin:24px 0 8px;padding-bottom:8px;
+  border-bottom:1px solid var(--stroke);
+  display:flex;align-items:center;gap:8px;
 }
-#note:empty{display:none}
-
-#popular{margin-top:clamp(32px,5vw,48px)}
-#popular .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,258px),1fr))}
+.sec-header:first-child{margin-top:0;}
 
 #empty{
-  margin:48px 0;
-  padding:44px 24px;
-  text-align:center;
-  color:var(--mute);
-  border:1px dashed var(--stroke-2);
-  border-radius:var(--r);
-  background:var(--surface);
+  padding:40px;text-align:center;color:var(--mute);
+  border:1px dashed var(--stroke-strong);border-radius:var(--r);
 }
 
-/* ---------- why ---------- */
-.why{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
-  gap:12px;
-  margin:clamp(48px,7vw,72px) 0 0;
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-right{display:none;} /* Hide widgets on smaller screens */
 }
-.why div{
-  padding:24px;
-  border-radius:var(--r);
-  border:1px solid var(--stroke);
-  background:var(--surface);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
-  transition:.22s var(--ease);
-}
-.why div:hover{border-color:var(--stroke-2);background:var(--surface-2);transform:translateY(-2px)}
-.why b{
-  display:block;
-  font-size:1rem;
-  font-weight:700;
-  letter-spacing:-.02em;
-}
-.why b span{
-  display:inline-block;
-  margin-right:8px;
-  background:var(--grad);
-  -webkit-background-clip:text;background-clip:text;
-  color:transparent;
-}
-.why p{margin:6px 0 0;font-size:.875rem;color:var(--mute)}
-
-/* ---------- faq ---------- */
-#faq{margin-top:clamp(48px,7vw,72px);scroll-margin-top:calc(var(--head-h) + 20px)}
-#faq h2{margin-bottom:18px}
-.faq{
-  border-radius:var(--r);
-  border:1px solid var(--stroke);
-  background:var(--surface);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
-  overflow:hidden;
-}
-.faq details{border-top:1px solid var(--stroke)}
-.faq details:first-child{border-top:0}
-.faq summary{
-  list-style:none;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  gap:16px;
-  min-height:58px;
-  padding:16px 22px;
-  font-size:.9375rem;
-  font-weight:600;
-  letter-spacing:-.01em;
-  transition:background .15s;
-}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:hover{background:var(--surface-2)}
-.faq summary::after{
-  content:"";
-  margin-left:auto;
-  flex:none;
-  width:10px;height:10px;
-  border-right:2px solid var(--dim);
-  border-bottom:2px solid var(--dim);
-  transform:rotate(45deg);
-  transition:transform .2s var(--ease);
-}
-.faq details[open] summary::after{transform:rotate(-135deg)}
-.faq p{
-  margin:0;
-  padding:0 22px 20px;
-  font-size:.9rem;
-  color:var(--mute);
-  max-width:70ch;
-}
-
-/* ---------- contact ---------- */
-.contact{
-  margin-top:44px;
-  padding:28px;
-  border-radius:var(--r);
-  border:1px solid var(--stroke);
-  background:var(--surface);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:16px;
-}
-.contact p{margin:0;font-size:.9375rem;color:var(--mute)}
-.contact a.mail{
-  margin-left:auto;
-  font-weight:600;
-  text-decoration:none;
-  padding:10px 18px;
-  border-radius:999px;
-  background:var(--grad);
-  color:#05060c;
-  font-size:.875rem;
-  white-space:nowrap;
-  box-shadow:0 14px 34px -18px var(--a1);
-}
-[data-theme="light"] .contact a.mail{color:#fff}
-
-/* ---------- footer ---------- */
-footer{
-  border-top:1px solid var(--stroke);
-  margin-top:clamp(48px,7vw,72px);
-}
-.foot-inner{
-  max-width:var(--page);
-  margin:0 auto;
-  padding:28px clamp(16px,3vw,32px) 44px;
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:20px;
-  font-size:.8125rem;
-  color:var(--dim);
-}
-.foot-links{display:flex;flex-wrap:wrap;gap:6px}
-.foot-links a{
-  text-decoration:none;
-  padding:6px 12px;
-  border-radius:999px;
-  transition:.15s;
-}
-.foot-links a:hover{color:var(--ink);background:var(--surface-2)}
-.foot-copy{margin-left:auto}
-
-/* ---------- responsive ---------- */
-@media (max-width:820px){
-  .head-nav{display:none}
-  .drop{flex-wrap:wrap;gap:14px}
-  .drop-text{flex:1 1 100%;order:2}
-  .drop-btn{order:3;margin-left:auto}
-  .drop-plus{order:1}
+@media (max-width:860px){
+  .app-container{display:block;}
+  .sidebar{
+    height:auto;position:static;
+    border-right:0;border-bottom:1px solid var(--stroke);
+    padding:16px;
+    display:block;
+  }
+  .brand{padding-bottom:16px;}
+  .side-search{margin-bottom:16px;}
+  .nav-list{
+    flex-direction:row;overflow-x:auto;
+    padding-bottom:8px;scrollbar-width:none;
+  }
+  .nav-list::-webkit-scrollbar{display:none;}
+  .nav-btn{
+    flex:none;width:auto;border:1px solid var(--stroke);
+    border-radius:999px;padding:8px 16px;
+  }
+  .nav-btn em{display:none;}
+  .top-shortcuts{display:none;}
+  .main-content{padding:0 16px 48px;}
 }
 @media (max-width:560px){
-  .hero{padding-top:40px}
-  h1{max-width:14ch}
-  .search input{height:56px;padding-right:64px}
-  .search kbd{display:none}
-  .facts li{font-size:.75rem;padding:6px 12px}
-  .facts b{font-size:.9rem}
-  .card a{padding:13px 42px 13px 13px;gap:11px}
-  .ico{width:40px;height:40px;border-radius:11px;font-size:1.05rem}
-  .meta b{font-size:.875rem}
-  .meta small{font-size:.75rem}
-  .contact{padding:22px}
-  .contact a.mail{margin-left:0}
-  .foot-copy{margin-left:0}
-}
-@media (min-width:900px){
-  .chips{flex-wrap:wrap;overflow:visible}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    transition-duration:.01ms!important;
-    scroll-behavior:auto!important;
-  }
-}
-@media print{
-  .aurora,.grain,.site-head,.filterbar,.star,footer{display:none!important}
-  body{background:#fff;color:#000}
+  .drop{flex-wrap:wrap;}
+  .drop-text{flex:1 1 100%;order:2;margin-top:8px;}
+  .drop-btn{order:3;width:100%;text-align:center;margin-top:8px;}
+  .drop-plus{order:1;}
+  .stats{justify-content:space-between;}
+  .grid{grid-template-columns:1fr;}
 }
 </style>
-
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","url":"https://localtools.co.in/","name":"LocalTools"},{"@type":"Organization","name":"LocalTools","url":"https://localtools.co.in/","email":"admin@nbstudios.co.in","logo":"https://localtools.co.in/assets/img/logo.png"},{"@type":"ItemList","numberOfItems":41,"itemListElement":[{"@type":"ListItem","position":1,"name":"PDF Editor","url":"https://localtools.co.in/tools/pdf/pdf-editor.html"},{"@type":"ListItem","position":2,"name":"Organize PDF","url":"https://localtools.co.in/tools/pdf/organize-pdf.html"},{"@type":"ListItem","position":3,"name":"Merge PDF","url":"https://localtools.co.in/tools/pdf/pdf-merge.html"},{"@type":"ListItem","position":4,"name":"Split PDF","url":"https://localtools.co.in/tools/pdf/pdf-split.html"},{"@type":"ListItem","position":5,"name":"Compress PDF","url":"https://localtools.co.in/tools/pdf/pdf-compress.html"},{"@type":"ListItem","position":6,"name":"Delete PDF Pages","url":"https://localtools.co.in/tools/pdf/delete-pages.html"},{"@type":"ListItem","position":7,"name":"Rotate PDF","url":"https://localtools.co.in/tools/pdf/pdf-rotate.html"},{"@type":"ListItem","position":8,"name":"PDF to JPG","url":"https://localtools.co.in/tools/pdf/pdf-to-img.html"},{"@type":"ListItem","position":9,"name":"JPG to PDF","url":"https://localtools.co.in/tools/pdf/img-to-pdf.html"},{"@type":"ListItem","position":10,"name":"Extract PDF Text","url":"https://localtools.co.in/tools/pdf/pdf-text.html"},{"@type":"ListItem","position":11,"name":"Add Page Numbers","url":"https://localtools.co.in/tools/pdf/add-page-numbers.html"},{"@type":"ListItem","position":12,"name":"Unlock PDF","url":"https://localtools.co.in/tools/pdf/unlock-pdf.html"},{"@type":"ListItem","position":13,"name":"Protect PDF","url":"https://localtools.co.in/tools/pdf/pdf-protect.html"},{"@type":"ListItem","position":14,"name":"Remove Image Background","url":"https://localtools.co.in/tools/image/background-remover.html"},{"@type":"ListItem","position":15,"name":"Compress Image","url":"https://localtools.co.in/tools/image/image-compress.html"},{"@type":"ListItem","position":16,"name":"Resize Image","url":"https://localtools.co.in/tools/image/image-resize.html"},{"@type":"ListItem","position":17,"name":"Image to Text (OCR)","url":"https://localtools.co.in/tools/image/image-to-text.html"},{"@type":"ListItem","position":18,"name":"Convert Image","url":"https://localtools.co.in/tools/image/image-convert.html"},{"@type":"ListItem","position":19,"name":"Crop Image","url":"https://localtools.co.in/tools/image/image-crop.html"},{"@type":"ListItem","position":20,"name":"Image to Base64","url":"https://localtools.co.in/tools/image/image-base64.html"},{"@type":"ListItem","position":21,"name":"EXIF Viewer","url":"https://localtools.co.in/tools/image/exif.html"},{"@type":"ListItem","position":22,"name":"Favicon Generator","url":"https://localtools.co.in/tools/image/favicon.html"},{"@type":"ListItem","position":23,"name":"Word Counter","url":"https://localtools.co.in/tools/text/word-counter.html"},{"@type":"ListItem","position":24,"name":"Case Converter","url":"https://localtools.co.in/tools/text/case-converter.html"},{"@type":"ListItem","position":25,"name":"Percentage Calculator","url":"https://localtools.co.in/tools/calc/percentage.html"},{"@type":"ListItem","position":26,"name":"Scientific Calculator","url":"https://localtools.co.in/tools/calc/scientific-calculator.html"},{"@type":"ListItem","position":27,"name":"Age Calculator","url":"https://localtools.co.in/tools/calc/age.html"},{"@type":"ListItem","position":28,"name":"BMI Calculator","url":"https://localtools.co.in/tools/calc/bmi.html"},{"@type":"ListItem","position":29,"name":"Loan / EMI Calculator","url":"https://localtools.co.in/tools/calc/loan.html"},{"@type":"ListItem","position":30,"name":"Date Difference","url":"https://localtools.co.in/tools/calc/date-diff.html"},{"@type":"ListItem","position":31,"name":"Compound Interest","url":"https://localtools.co.in/tools/calc/compound.html"},{"@type":"ListItem","position":32,"name":"GST Calculator","url":"https://localtools.co.in/tools/calc/gst.html"},{"@type":"ListItem","position":33,"name":"Tip & Bill Splitter","url":"https://localtools.co.in/tools/calc/tip.html"},{"@type":"ListItem","position":34,"name":"Calorie / TDEE Calculator","url":"https://localtools.co.in/tools/calc/calorie.html"},{"@type":"ListItem","position":35,"name":"JSON Formatter","url":"https://localtools.co.in/tools/dev/json-format.html"},{"@type":"ListItem","position":36,"name":"JSON ↔ CSV","url":"https://localtools.co.in/tools/convert/json-csv.html"},{"@type":"ListItem","position":37,"name":"Units Converter","url":"https://localtools.co.in/tools/convert/units-converter.html"},{"@type":"ListItem","position":38,"name":"Password Generator","url":"https://localtools.co.in/tools/security/password.html"},{"@type":"ListItem","position":39,"name":"QR Code Scanner","url":"https://localtools.co.in/tools/qrscanner/scan.html"},{"@type":"ListItem","position":40,"name":"QR Code Generator","url":"https://localtools.co.in/tools/qrscanner/generate.html"},{"@type":"ListItem","position":41,"name":"Currency Converter","url":"https://localtools.co.in/tools/finance/currency-converter.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. LocalTools tools process your files inside your browser."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. There is no signup, email or password."}},{"@type":"Question","name":"Is LocalTools really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. All tools are free with no watermarks. The site is supported by ads."}},{"@type":"Question","name":"Can I use it offline?","acceptedAnswer":{"@type":"Answer","text":"Install LocalTools from your browser menu and most tools keep working without internet. Live currency rates need a connection."}},{"@type":"Question","name":"Will compression reduce quality?","acceptedAnswer":{"@type":"Answer","text":"It can. Compression re-encodes images, so check the result and keep your original."}},{"@type":"Question","name":"Does it work on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes, in modern mobile browsers. Very large files may be slow on older phones."}}]}]}
-</script>
-
-<script>
-(function(){
-  var done;
-  function load(){
-    if(done)return; done=1;
-    var s=document.createElement('script');
-    s.async=true; s.crossOrigin='anonymous';
-    s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3576991570329575';
-    document.head.appendChild(s);
-  }
-  ['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,load,{once:true,passive:true})});
-  setTimeout(load,6000);
-})();
-</script>
 </head>
-
 <body>
 
 <div class="aurora" aria-hidden="true">
@@ -825,290 +514,197 @@ footer{
   <span class="blob b2"></span>
   <span class="blob b3"></span>
 </div>
-<div class="grain" aria-hidden="true"></div>
 
-<header class="site-head">
-  <div class="head-inner">
+<div class="app-container">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
     <a class="brand" href="/">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14h9"/></svg>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14h9"/></svg>
       </span>
-      <span class="brand-word">Local<span>Tools</span></span>
+      LocalTools
     </a>
 
-    <nav class="head-nav" aria-label="Main">
-      <a href="#tools">Tools</a>
-      <a href="#faq">FAQ</a>
-      <a href="/pages/about.html">About</a>
-    </nav>
-
-    <div class="head-actions">
-      <button id="theme" class="icon-btn" type="button" aria-label="Switch light or dark theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
-      </button>
-    </div>
-  </div>
-</header>
-
-<main>
-
-  <!-- ================= HERO ================= -->
-  <section class="hero">
-    <span class="pill"><i aria-hidden="true"></i> Runs entirely in your browser</span>
-
-    <h1>All your tools.<br><em>None</em> of the uploads.</h1>
-
-    <p class="sub">41 free tools for PDFs, images, text, calculators and QR codes. No signup, no watermarks — every file is processed right on your device.</p>
-
-    <div class="search">
+    <div class="side-search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-      <input id="q" type="search" placeholder="Search 41 tools, e.g. merge pdf" aria-label="Search tools" autocomplete="off">
+      <input id="q" type="search" placeholder="Search tools..." aria-label="Search tools" autocomplete="off">
       <kbd>⌘K</kbd>
     </div>
 
-    <ul class="facts">
-      <li><b>41</b> tools</li>
-      <li><b>9</b> categories</li>
-      <li><b>0</b> signups</li>
-      <li><b>100%</b> on-device</li>
-    </ul>
-  </section>
-
-  <!-- ================= DROP ================= -->
-  <label class="drop" id="drop">
-    <span class="drop-plus" aria-hidden="true">+</span>
-    <span class="drop-text">
-      <b>Drop a file to find the right tool</b>
-      <small>PDF · Image · JSON · CSV — nothing is uploaded, ever.</small>
-    </span>
-    <span class="drop-btn">Browse files</span>
-    <input id="file" type="file" hidden>
-  </label>
-
-  <!-- ================= FILTERS ================= -->
-  <div class="filterbar">
-    <div class="chips" role="group" aria-label="Categories">
-      <button type="button" data-f="all" aria-pressed="true">✨ All <em>41</em></button>
-      <button type="button" data-f="fav" aria-pressed="false">⭐ Favourites</button>
-      <button type="button" data-f="pdf" aria-pressed="false">📄 PDF <em>13</em></button>
-      <button type="button" data-f="image" aria-pressed="false">🖼️ Image <em>9</em></button>
-      <button type="button" data-f="text" aria-pressed="false">✍️ Text <em>2</em></button>
-      <button type="button" data-f="calc" aria-pressed="false">🧮 Calculators <em>10</em></button>
-      <button type="button" data-f="dev" aria-pressed="false">💻 Developer <em>1</em></button>
-      <button type="button" data-f="convert" aria-pressed="false">🔁 Convert <em>2</em></button>
-      <button type="button" data-f="security" aria-pressed="false">🔐 Security <em>1</em></button>
-      <button type="button" data-f="generate" aria-pressed="false">🔳 QR Codes <em>2</em></button>
-      <button type="button" data-f="finance" aria-pressed="false">💱 Finance <em>1</em></button>
+    <div class="side-label">Categories</div>
+    <div class="nav-list" role="group" aria-label="Filter by category">
+      <button type="button" class="nav-btn" data-f="all" aria-pressed="true">✨ All Tools <em>41</em></button>
+      <button type="button" class="nav-btn" data-f="fav" aria-pressed="false">⭐ Favourites</button>
+      <button type="button" class="nav-btn" data-f="pdf" aria-pressed="false">📄 PDF <em>13</em></button>
+      <button type="button" class="nav-btn" data-f="image" aria-pressed="false">🖼️ Image <em>9</em></button>
+      <button type="button" class="nav-btn" data-f="calc" aria-pressed="false">🧮 Calculators <em>10</em></button>
+      <button type="button" class="nav-btn" data-f="text" aria-pressed="false">✍️ Text <em>2</em></button>
+      <button type="button" class="nav-btn" data-f="generate" aria-pressed="false">🔳 QR Codes <em>2</em></button>
+      <button type="button" class="nav-btn" data-f="convert" aria-pressed="false">🔁 Convert <em>2</em></button>
+      <button type="button" class="nav-btn" data-f="dev" aria-pressed="false">💻 Developer <em>1</em></button>
+      <button type="button" class="nav-btn" data-f="security" aria-pressed="false">🔐 Security <em>1</em></button>
+      <button type="button" class="nav-btn" data-f="finance" aria-pressed="false">💱 Finance <em>1</em></button>
     </div>
-  </div>
+  </aside>
 
-  <!-- ================= POPULAR ================= -->
-  <section id="popular">
-    <div class="sec-head">
-      <h2>Most used</h2>
-      <span class="sec-note">Popular this week</span>
-    </div>
-    <div class="grid">
-      <div class="card" data-cat="pdf" data-id="pdf/pdf-editor" style="--c:#ff6b81">
-        <a href="/tools/pdf/pdf-editor.html"><span class="ico" aria-hidden="true">📄</span><span class="meta"><b>PDF Editor</b><small>Add text, highlights, images and signatures</small></span></a>
-        <button class="star" type="button" aria-label="Favourite PDF Editor" aria-pressed="false">☆</button>
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-content">
+    
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="top-shortcuts">
+        <span><kbd>Ctrl K</kbd> search</span>
+        <span><kbd>Ctrl O</kbd> open</span>
+        <span><kbd>Ctrl V</kbd> paste</span>
       </div>
-      <div class="card" data-cat="pdf" data-id="pdf/pdf-merge" style="--c:#ff6b81">
-        <a href="/tools/pdf/pdf-merge.html"><span class="ico" aria-hidden="true">📄</span><span class="meta"><b>Merge PDF</b><small>Combine multiple PDFs into one file</small></span></a>
-        <button class="star" type="button" aria-label="Favourite Merge PDF" aria-pressed="false">☆</button>
-      </div>
-      <div class="card" data-cat="pdf" data-id="pdf/pdf-compress" style="--c:#ff6b81">
-        <a href="/tools/pdf/pdf-compress.html"><span class="ico" aria-hidden="true">📄</span><span class="meta"><b>Compress PDF</b><small>Reduce PDF size by re-encoding images</small></span></a>
-        <button class="star" type="button" aria-label="Favourite Compress PDF" aria-pressed="false">☆</button>
-      </div>
-      <div class="card" data-cat="image" data-id="image/background-remover" style="--c:#3ff0c9">
-        <a href="/tools/image/background-remover.html"><span class="ico" aria-hidden="true">🖼️</span><span class="meta"><b>Remove Image Background</b><small>Cut out backgrounds with AI</small></span></a>
-        <button class="star" type="button" aria-label="Favourite Remove Image Background" aria-pressed="false">☆</button>
-      </div>
-      <div class="card" data-cat="image" data-id="image/image-compress" style="--c:#3ff0c9">
-        <a href="/tools/image/image-compress.html"><span class="ico" aria-hidden="true">🖼️</span><span class="meta"><b>Compress Image</b><small>Make image files smaller</small></span></a>
-        <button class="star" type="button" aria-label="Favourite Compress Image" aria-pressed="false">☆</button>
-      </div>
-      <div class="card" data-cat="generate" data-id="qrscanner/scan" style="--c:#ff8ad4">
-        <a href="/tools/qrscanner/scan.html"><span class="ico" aria-hidden="true">🔳</span><span class="meta"><b>QR Code Scanner</b><small>Scan with camera or image</small></span></a>
-        <button class="star" type="button" aria-label="Favourite QR Code Scanner" aria-pressed="false">☆</button>
-      </div>
-      <div class="card" data-cat="calc" data-id="calc/gst" style="--c:#b28dff">
-        <a href="/tools/calc/gst.html"><span class="ico" aria-hidden="true">🧮</span><span class="meta"><b>GST Calculator</b><small>Add or remove Indian GST</small></span></a>
-        <button class="star" type="button" aria-label="Favourite GST Calculator" aria-pressed="false">☆</button>
-      </div>
-      <div class="card" data-cat="calc" data-id="calc/loan" style="--c:#b28dff">
-        <a href="/tools/calc/loan.html"><span class="ico" aria-hidden="true">🧮</span><span class="meta"><b>Loan / EMI Calculator</b><small>Monthly payment and schedule</small></span></a>
-        <button class="star" type="button" aria-label="Favourite Loan / EMI Calculator" aria-pressed="false">☆</button>
-      </div>
-    </div>
-  </section>
+      <button id="theme" class="icon-btn" type="button" aria-label="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+      </button>
+    </header>
 
-  <!-- ================= TOOLS ================= -->
-  <section id="tools" style="scroll-margin-top:calc(var(--head-h) + 80px)">
-    <p id="note" role="status"></p>
+    <!-- Hero Grid -->
+    <section class="hero-grid">
+      
+      <!-- Left: Text, Dropzone, Stats -->
+      <div class="hero-left">
+        <span class="pill"><i></i> Runs entirely in your browser</span>
+        <h1>All your tools.<br><em>None</em> of the uploads.</h1>
+        <p class="hero-sub">41 free tools for PDFs, images, text, calculators and QR codes. No signup, no watermarks — every file is processed right on your device.</p>
+        
+        <label class="drop" id="drop">
+          <span class="drop-plus" aria-hidden="true">+</span>
+          <span class="drop-text">
+            <b>Drop a file to find the right tool</b>
+            <small>PDF · Image · JSON · CSV — nothing is uploaded.</small>
+          </span>
+          <span class="drop-btn">Browse files</span>
+          <input id="file" type="file" hidden>
+        </label>
 
-    <div id="grid">
-
-      <!-- PDF -->
-      <div class="sec">
-        <div class="sec-head"><h2>PDF</h2><span class="sec-count">13</span></div>
-        <div class="grid">
-          <div class="card" data-cat="pdf" data-id="pdf/pdf-editor" style="--c:#ff6b81"><a href="/tools/pdf/pdf-editor.html"><span class="ico" aria-hidden="true">📄</span><span class="meta"><b>PDF Editor</b><small>Add text, highlights, images and signatures</small></span></a><button class="star" type="button" aria-label="Favourite PDF Editor" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="pdf" data-id="pdf/organize-pdf" style="--c:#ff6b81"><a href="/tools/pdf/organize-pdf.html"><span class="ico" aria-hidden="true">📄</span><span class="meta"><b>Organize PDF</b><small>Reorder, rotate, delete and duplicate pages</small></span></a><button class="star" type="button" aria-label="Favourite Organize PDF" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="pdf" data-id="pdf/pdf-merge" style="--c:#ff6b81"><a href="/tools/pdf/pdf-merge.html"><span class="ico" aria-hidden="true">📄</span><span class="meta"><b>Merge PDF</b><small>Combine multiple PDFs into one file</small></span></a><button class="star" type="button" aria-label="Favourite Merge PDF" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="pdf" data-id="pdf/pdf-split" style="--c:#ff6b81"><a href="/tools/pdf/pdf-split.html"><span class="ico" aria-hidden="true">📄</span><span class="meta"><b>Split PDF</b><small>Split by page, range or every N pages</small></span></a><button class="star" type="button" aria-label="Favourite Split PDF" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="pdf" data-id="pdf/pdf-compress" style="--c:#ff6b81"><a href="/tools/pdf/pdf-compress.html"><span class="ico" aria-hidden="true">📄</span><span class="meta"><b>Compress PDF</b><small>Reduce PDF size by re-encoding images</small></span></a><button class="star" type="button" aria-label="Favourite Compress PDF" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="pdf" data-id="pdf/delete-pages" style="--c:#ff6b81"><a href="/tools/pdf/delete-pages.html"><span class="ico" aria-hidden="true">📄</span><span class="meta"><b>Delete PDF Pages</b><small>Remove unwanted pages</small></span></a><button class="star" type="button" aria-label="Favourite Delete PDF Pages" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="pdf" data-id="pdf/pdf-rotate" style="--c:#ff6b81"><a href="/tools/pdf/pdf-rotate.html"><span class="ico" aria-hidden="true">📄</span><span class="meta"><b>Rotate PDF</b><small>Rotate pages and save</small></span></a><button class="star" type="button" aria-label="Favourite Rotate PDF" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="pdf" data-id="pdf/pdf-to-img" style="--c:#ff6b81"><a href="/tools/pdf/pdf-to-img.html"><span class="ico" aria-hidden="true">📄</span><span class="meta"><b>PDF to JPG</b><small>Render PDF pages as JPG or PNG</small></span></a><button class="star" type="button" aria-label="Favourite PDF to JPG" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="pdf" data-id="pdf/img-to-pdf" style="--c:#ff6b81"><a href="/tools/pdf/img-to-pdf.html"><span class="ico" aria-hidden="true">📄</span><span class="meta"><b>JPG to PDF</b><small>Combine images into a single PDF</small></span></a><button class="star" type="button" aria-label="Favourite JPG to PDF" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="pdf" data-id="pdf/pdf-text" style="--c:#ff6b81"><a href="/tools/pdf/pdf-text.html"><span class="ico" aria-hidden="true">📄</span><span class="meta"><b>Extract PDF Text</b><small>Copy or download text from a PDF</small></span></a><button class="star" type="button" aria-label="Favourite Extract PDF Text" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="pdf" data-id="pdf/add-page-numbers" style="--c:#ff6b81"><a href="/tools/pdf/add-page-numbers.html"><span class="ico" aria-hidden="true">📄</span><span class="meta"><b>Add Page Numbers</b><small>Number every page</small></span></a><button class="star" type="button" aria-label="Favourite Add Page Numbers" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="pdf" data-id="pdf/unlock-pdf" style="--c:#ff6b81"><a href="/tools/pdf/unlock-pdf.html"><span class="ico" aria-hidden="true">📄</span><span class="meta"><b>Unlock PDF</b><small>Remove the password from your own PDFs</small></span></a><button class="star" type="button" aria-label="Favourite Unlock PDF" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="pdf" data-id="pdf/pdf-protect" style="--c:#ff6b81"><a href="/tools/pdf/pdf-protect.html"><span class="ico" aria-hidden="true">📄</span><span class="meta"><b>Protect PDF</b><small>Add a password and permissions</small></span></a><button class="star" type="button" aria-label="Favourite Protect PDF" aria-pressed="false">☆</button></div>
+        <div class="stats">
+          <div class="stat-item"><b>41</b><span>Tools</span></div>
+          <div class="stat-item"><b>9</b><span>Categories</span></div>
+          <div class="stat-item"><b>0</b><span>Uploads</span></div>
+          <div class="stat-item"><b>100%</b><span>Private</span></div>
         </div>
       </div>
 
-      <!-- IMAGE -->
-      <div class="sec">
-        <div class="sec-head"><h2>Image</h2><span class="sec-count">9</span></div>
-        <div class="grid">
-          <div class="card" data-cat="image" data-id="image/background-remover" style="--c:#3ff0c9"><a href="/tools/image/background-remover.html"><span class="ico" aria-hidden="true">🖼️</span><span class="meta"><b>Remove Image Background</b><small>Cut out backgrounds with AI</small></span></a><button class="star" type="button" aria-label="Favourite Remove Image Background" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="image" data-id="image/image-compress" style="--c:#3ff0c9"><a href="/tools/image/image-compress.html"><span class="ico" aria-hidden="true">🖼️</span><span class="meta"><b>Compress Image</b><small>Make image files smaller</small></span></a><button class="star" type="button" aria-label="Favourite Compress Image" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="image" data-id="image/image-resize" style="--c:#3ff0c9"><a href="/tools/image/image-resize.html"><span class="ico" aria-hidden="true">🖼️</span><span class="meta"><b>Resize Image</b><small>Resize by pixels or percentage</small></span></a><button class="star" type="button" aria-label="Favourite Resize Image" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="image" data-id="image/image-to-text" style="--c:#3ff0c9"><a href="/tools/image/image-to-text.html"><span class="ico" aria-hidden="true">🖼️</span><span class="meta"><b>Image to Text (OCR)</b><small>Read text from images in 17 languages</small></span></a><button class="star" type="button" aria-label="Favourite Image to Text (OCR)" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="image" data-id="image/image-convert" style="--c:#3ff0c9"><a href="/tools/image/image-convert.html"><span class="ico" aria-hidden="true">🖼️</span><span class="meta"><b>Convert Image</b><small>PNG, JPG, WebP and BMP</small></span></a><button class="star" type="button" aria-label="Favourite Convert Image" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="image" data-id="image/image-crop" style="--c:#3ff0c9"><a href="/tools/image/image-crop.html"><span class="ico" aria-hidden="true">🖼️</span><span class="meta"><b>Crop Image</b><small>Square, 16:9, 4:3, story or custom</small></span></a><button class="star" type="button" aria-label="Favourite Crop Image" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="image" data-id="image/image-base64" style="--c:#3ff0c9"><a href="/tools/image/image-base64.html"><span class="ico" aria-hidden="true">🖼️</span><span class="meta"><b>Image to Base64</b><small>Encode or decode data URLs</small></span></a><button class="star" type="button" aria-label="Favourite Image to Base64" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="image" data-id="image/exif" style="--c:#3ff0c9"><a href="/tools/image/exif.html"><span class="ico" aria-hidden="true">🖼️</span><span class="meta"><b>EXIF Viewer</b><small>View and strip GPS and camera data</small></span></a><button class="star" type="button" aria-label="Favourite EXIF Viewer" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="image" data-id="image/favicon" style="--c:#3ff0c9"><a href="/tools/image/favicon.html"><span class="ico" aria-hidden="true">🖼️</span><span class="meta"><b>Favicon Generator</b><small>Every favicon size from one image</small></span></a><button class="star" type="button" aria-label="Favourite Favicon Generator" aria-pressed="false">☆</button></div>
+      <!-- Right: Widgets / Popular Tools -->
+      <div class="hero-right">
+        <div class="widget">
+          <h3>Most Used Tools</h3>
+          <div class="widget-list">
+            <a href="/tools/pdf/pdf-merge.html" class="widget-item" style="--c:#ff6b81">
+              <span class="ico">📄</span>
+              <span class="txt"><b>Merge PDF</b><small>Combine multiple files</small></span>
+            </a>
+            <a href="/tools/pdf/pdf-editor.html" class="widget-item" style="--c:#ff6b81">
+              <span class="ico">📄</span>
+              <span class="txt"><b>PDF Editor</b><small>Add text & signatures</small></span>
+            </a>
+            <a href="/tools/image/image-compress.html" class="widget-item" style="--c:#3ff0c9">
+              <span class="ico">🖼️</span>
+              <span class="txt"><b>Compress Image</b><small>Reduce file size</small></span>
+            </a>
+            <a href="/tools/calc/gst.html" class="widget-item" style="--c:#b28dff">
+              <span class="ico">🧮</span>
+              <span class="txt"><b>GST Calculator</b><small>Add or remove GST</small></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="widget">
+          <h3>Private by design</h3>
+          <p style="font-size:0.85rem; color:var(--mute); margin:0; line-height:1.5;">Your files are processed inside your browser and never leave your device.</p>
         </div>
       </div>
 
-      <!-- TEXT -->
-      <div class="sec">
-        <div class="sec-head"><h2>Text</h2><span class="sec-count">2</span></div>
-        <div class="grid">
-          <div class="card" data-cat="text" data-id="text/word-counter" style="--c:#ffc857"><a href="/tools/text/word-counter.html"><span class="ico" aria-hidden="true">✍️</span><span class="meta"><b>Word Counter</b><small>Words, characters and reading time</small></span></a><button class="star" type="button" aria-label="Favourite Word Counter" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="text" data-id="text/case-converter" style="--c:#ffc857"><a href="/tools/text/case-converter.html"><span class="ico" aria-hidden="true">✍️</span><span class="meta"><b>Case Converter</b><small>UPPER, lower, Title and Sentence case</small></span></a><button class="star" type="button" aria-label="Favourite Case Converter" aria-pressed="false">☆</button></div>
-        </div>
+    </section>
+
+    <!-- Tools Grid -->
+    <section id="tools">
+      <div class="tools-header">
+        <h2>Explore Tools</h2>
+        <p id="note" role="status"></p>
       </div>
 
-      <!-- CALCULATORS -->
-      <div class="sec">
-        <div class="sec-head"><h2>Calculators</h2><span class="sec-count">10</span></div>
-        <div class="grid">
-          <div class="card" data-cat="calc" data-id="calc/percentage" style="--c:#b28dff"><a href="/tools/calc/percentage.html"><span class="ico" aria-hidden="true">🧮</span><span class="meta"><b>Percentage Calculator</b><small>Percentage change and X% of Y</small></span></a><button class="star" type="button" aria-label="Favourite Percentage Calculator" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="calc" data-id="calc/scientific-calculator" style="--c:#b28dff"><a href="/tools/calc/scientific-calculator.html"><span class="ico" aria-hidden="true">🧮</span><span class="meta"><b>Scientific Calculator</b><small>Trig, logs, powers and more</small></span></a><button class="star" type="button" aria-label="Favourite Scientific Calculator" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="calc" data-id="calc/age" style="--c:#b28dff"><a href="/tools/calc/age.html"><span class="ico" aria-hidden="true">🧮</span><span class="meta"><b>Age Calculator</b><small>Exact age in years, months and days</small></span></a><button class="star" type="button" aria-label="Favourite Age Calculator" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="calc" data-id="calc/bmi" style="--c:#b28dff"><a href="/tools/calc/bmi.html"><span class="ico" aria-hidden="true">🧮</span><span class="meta"><b>BMI Calculator</b><small>Body Mass Index with range</small></span></a><button class="star" type="button" aria-label="Favourite BMI Calculator" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="calc" data-id="calc/loan" style="--c:#b28dff"><a href="/tools/calc/loan.html"><span class="ico" aria-hidden="true">🧮</span><span class="meta"><b>Loan / EMI Calculator</b><small>Monthly payment and schedule</small></span></a><button class="star" type="button" aria-label="Favourite Loan / EMI Calculator" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="calc" data-id="calc/date-diff" style="--c:#b28dff"><a href="/tools/calc/date-diff.html"><span class="ico" aria-hidden="true">🧮</span><span class="meta"><b>Date Difference</b><small>Time between two dates</small></span></a><button class="star" type="button" aria-label="Favourite Date Difference" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="calc" data-id="calc/compound" style="--c:#b28dff"><a href="/tools/calc/compound.html"><span class="ico" aria-hidden="true">🧮</span><span class="meta"><b>Compound Interest</b><small>Project savings growth</small></span></a><button class="star" type="button" aria-label="Favourite Compound Interest" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="calc" data-id="calc/gst" style="--c:#b28dff"><a href="/tools/calc/gst.html"><span class="ico" aria-hidden="true">🧮</span><span class="meta"><b>GST Calculator</b><small>Add or remove Indian GST</small></span></a><button class="star" type="button" aria-label="Favourite GST Calculator" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="calc" data-id="calc/tip" style="--c:#b28dff"><a href="/tools/calc/tip.html"><span class="ico" aria-hidden="true">🧮</span><span class="meta"><b>Tip &amp; Bill Splitter</b><small>Calculate tip and split the bill</small></span></a><button class="star" type="button" aria-label="Favourite Tip &amp; Bill Splitter" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="calc" data-id="calc/calorie" style="--c:#b28dff"><a href="/tools/calc/calorie.html"><span class="ico" aria-hidden="true">🧮</span><span class="meta"><b>Calorie / TDEE Calculator</b><small>Daily energy estimate</small></span></a><button class="star" type="button" aria-label="Favourite Calorie / TDEE Calculator" aria-pressed="false">☆</button></div>
-        </div>
+      <div id="grid" class="grid">
+        
+        <!-- PDF SECTION -->
+        <div class="sec-header" data-section="pdf">📄 PDF Tools</div>
+        <div class="card" data-cat="pdf" data-id="pdf/pdf-editor" style="--c:#ff6b81"><a href="/tools/pdf/pdf-editor.html"><span class="ico">📄</span><span><b>PDF Editor</b><small>Add text, highlights and signatures</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="pdf" data-id="pdf/organize-pdf" style="--c:#ff6b81"><a href="/tools/pdf/organize-pdf.html"><span class="ico">📄</span><span><b>Organize PDF</b><small>Reorder, rotate, delete pages</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="pdf" data-id="pdf/pdf-merge" style="--c:#ff6b81"><a href="/tools/pdf/pdf-merge.html"><span class="ico">📄</span><span><b>Merge PDF</b><small>Combine multiple PDFs</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="pdf" data-id="pdf/pdf-split" style="--c:#ff6b81"><a href="/tools/pdf/pdf-split.html"><span class="ico">📄</span><span><b>Split PDF</b><small>Split by page or range</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="pdf" data-id="pdf/pdf-compress" style="--c:#ff6b81"><a href="/tools/pdf/pdf-compress.html"><span class="ico">📄</span><span><b>Compress PDF</b><small>Reduce PDF size</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="pdf" data-id="pdf/delete-pages" style="--c:#ff6b81"><a href="/tools/pdf/delete-pages.html"><span class="ico">📄</span><span><b>Delete PDF Pages</b><small>Remove unwanted pages</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="pdf" data-id="pdf/pdf-rotate" style="--c:#ff6b81"><a href="/tools/pdf/pdf-rotate.html"><span class="ico">📄</span><span><b>Rotate PDF</b><small>Rotate pages and save</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="pdf" data-id="pdf/pdf-to-img" style="--c:#ff6b81"><a href="/tools/pdf/pdf-to-img.html"><span class="ico">📄</span><span><b>PDF to JPG</b><small>Render pages as images</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="pdf" data-id="pdf/img-to-pdf" style="--c:#ff6b81"><a href="/tools/pdf/img-to-pdf.html"><span class="ico">📄</span><span><b>JPG to PDF</b><small>Combine images into PDF</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="pdf" data-id="pdf/pdf-text" style="--c:#ff6b81"><a href="/tools/pdf/pdf-text.html"><span class="ico">📄</span><span><b>Extract PDF Text</b><small>Copy or download text</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="pdf" data-id="pdf/add-page-numbers" style="--c:#ff6b81"><a href="/tools/pdf/add-page-numbers.html"><span class="ico">📄</span><span><b>Add Page Numbers</b><small>Number every page</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="pdf" data-id="pdf/unlock-pdf" style="--c:#ff6b81"><a href="/tools/pdf/unlock-pdf.html"><span class="ico">📄</span><span><b>Unlock PDF</b><small>Remove password</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="pdf" data-id="pdf/pdf-protect" style="--c:#ff6b81"><a href="/tools/pdf/pdf-protect.html"><span class="ico">📄</span><span><b>Protect PDF</b><small>Add password</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+
+        <!-- IMAGE SECTION -->
+        <div class="sec-header" data-section="image">🖼️ Image Tools</div>
+        <div class="card" data-cat="image" data-id="image/background-remover" style="--c:#3ff0c9"><a href="/tools/image/background-remover.html"><span class="ico">🖼️</span><span><b>Remove Background</b><small>Cut out with AI</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="image" data-id="image/image-compress" style="--c:#3ff0c9"><a href="/tools/image/image-compress.html"><span class="ico">🖼️</span><span><b>Compress Image</b><small>Make files smaller</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="image" data-id="image/image-resize" style="--c:#3ff0c9"><a href="/tools/image/image-resize.html"><span class="ico">🖼️</span><span><b>Resize Image</b><small>Pixels or percentage</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="image" data-id="image/image-to-text" style="--c:#3ff0c9"><a href="/tools/image/image-to-text.html"><span class="ico">🖼️</span><span><b>Image to Text</b><small>OCR in 17 languages</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="image" data-id="image/image-convert" style="--c:#3ff0c9"><a href="/tools/image/image-convert.html"><span class="ico">🖼️</span><span><b>Convert Image</b><small>PNG, JPG, WebP</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="image" data-id="image/image-crop" style="--c:#3ff0c9"><a href="/tools/image/image-crop.html"><span class="ico">🖼️</span><span><b>Crop Image</b><small>Square, 16:9, custom</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="image" data-id="image/image-base64" style="--c:#3ff0c9"><a href="/tools/image/image-base64.html"><span class="ico">🖼️</span><span><b>Image to Base64</b><small>Encode/decode data URLs</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="image" data-id="image/exif" style="--c:#3ff0c9"><a href="/tools/image/exif.html"><span class="ico">🖼️</span><span><b>EXIF Viewer</b><small>View/strip GPS data</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="image" data-id="image/favicon" style="--c:#3ff0c9"><a href="/tools/image/favicon.html"><span class="ico">🖼️</span><span><b>Favicon Generator</b><small>Every size</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+
+        <!-- CALCULATORS SECTION -->
+        <div class="sec-header" data-section="calc">🧮 Calculators</div>
+        <div class="card" data-cat="calc" data-id="calc/percentage" style="--c:#b28dff"><a href="/tools/calc/percentage.html"><span class="ico">🧮</span><span><b>Percentage</b><small>Change and X% of Y</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="calc" data-id="calc/scientific-calculator" style="--c:#b28dff"><a href="/tools/calc/scientific-calculator.html"><span class="ico">🧮</span><span><b>Scientific</b><small>Trig, logs, powers</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="calc" data-id="calc/age" style="--c:#b28dff"><a href="/tools/calc/age.html"><span class="ico">🧮</span><span><b>Age Calculator</b><small>Years, months, days</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="calc" data-id="calc/bmi" style="--c:#b28dff"><a href="/tools/calc/bmi.html"><span class="ico">🧮</span><span><b>BMI Calculator</b><small>Body Mass Index</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="calc" data-id="calc/loan" style="--c:#b28dff"><a href="/tools/calc/loan.html"><span class="ico">🧮</span><span><b>Loan / EMI</b><small>Monthly payment</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="calc" data-id="calc/date-diff" style="--c:#b28dff"><a href="/tools/calc/date-diff.html"><span class="ico">🧮</span><span><b>Date Difference</b><small>Between two dates</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="calc" data-id="calc/compound" style="--c:#b28dff"><a href="/tools/calc/compound.html"><span class="ico">🧮</span><span><b>Compound Interest</b><small>Project growth</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="calc" data-id="calc/gst" style="--c:#b28dff"><a href="/tools/calc/gst.html"><span class="ico">🧮</span><span><b>GST Calculator</b><small>Add or remove GST</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="calc" data-id="calc/tip" style="--c:#b28dff"><a href="/tools/calc/tip.html"><span class="ico">🧮</span><span><b>Tip Splitter</b><small>Calculate tip</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="calc" data-id="calc/calorie" style="--c:#b28dff"><a href="/tools/calc/calorie.html"><span class="ico">🧮</span><span><b>Calorie / TDEE</b><small>Daily energy</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+
+        <!-- OTHERS SECTION -->
+        <div class="sec-header" data-section="other">✨ More Tools</div>
+        <div class="card" data-cat="text" data-id="text/word-counter" style="--c:#ffc857"><a href="/tools/text/word-counter.html"><span class="ico">✍️</span><span><b>Word Counter</b><small>Words, characters</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="text" data-id="text/case-converter" style="--c:#ffc857"><a href="/tools/text/case-converter.html"><span class="ico">✍️</span><span><b>Case Converter</b><small>UPPER, lower, Title</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="generate" data-id="qrscanner/scan" style="--c:#ff8ad4"><a href="/tools/qrscanner/scan.html"><span class="ico">🔳</span><span><b>QR Scanner</b><small>Camera or image</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="generate" data-id="qrscanner/generate" style="--c:#ff8ad4"><a href="/tools/qrscanner/generate.html"><span class="ico">🔳</span><span><b>QR Generator</b><small>URLs, Wi-Fi, UPI</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="convert" data-id="convert/json-csv" style="--c:#6ee7ff"><a href="/tools/convert/json-csv.html"><span class="ico">🔁</span><span><b>JSON ↔ CSV</b><small>Convert both ways</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="convert" data-id="convert/units-converter" style="--c:#6ee7ff"><a href="/tools/convert/units-converter.html"><span class="ico">🔁</span><span><b>Units Converter</b><small>Length, weight</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="dev" data-id="dev/json-format" style="--c:#6fa8ff"><a href="/tools/dev/json-format.html"><span class="ico">💻</span><span><b>JSON Formatter</b><small>Beautify, minify</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="security" data-id="security/password" style="--c:#ff9f68"><a href="/tools/security/password.html"><span class="ico">🔐</span><span><b>Password Gen</b><small>Strong random</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+        <div class="card" data-cat="finance" data-id="finance/currency-converter" style="--c:#7cf59a"><a href="/tools/finance/currency-converter.html"><span class="ico">💱</span><span><b>Currency</b><small>Live rates</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+
       </div>
 
-      <!-- DEVELOPER -->
-      <div class="sec">
-        <div class="sec-head"><h2>Developer</h2><span class="sec-count">1</span></div>
-        <div class="grid">
-          <div class="card" data-cat="dev" data-id="dev/json-format" style="--c:#6fa8ff"><a href="/tools/dev/json-format.html"><span class="ico" aria-hidden="true">💻</span><span class="meta"><b>JSON Formatter</b><small>Beautify, minify and validate</small></span></a><button class="star" type="button" aria-label="Favourite JSON Formatter" aria-pressed="false">☆</button></div>
-        </div>
-      </div>
+      <p id="empty" hidden>No tools found. Try another search.</p>
+    </section>
 
-      <!-- CONVERT -->
-      <div class="sec">
-        <div class="sec-head"><h2>Convert</h2><span class="sec-count">2</span></div>
-        <div class="grid">
-          <div class="card" data-cat="convert" data-id="convert/json-csv" style="--c:#6ee7ff"><a href="/tools/convert/json-csv.html"><span class="ico" aria-hidden="true">🔁</span><span class="meta"><b>JSON ↔ CSV</b><small>Convert both ways</small></span></a><button class="star" type="button" aria-label="Favourite JSON ↔ CSV" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="convert" data-id="convert/units-converter" style="--c:#6ee7ff"><a href="/tools/convert/units-converter.html"><span class="ico" aria-hidden="true">🔁</span><span class="meta"><b>Units Converter</b><small>Length, weight, temperature and more</small></span></a><button class="star" type="button" aria-label="Favourite Units Converter" aria-pressed="false">☆</button></div>
-        </div>
-      </div>
-
-      <!-- SECURITY -->
-      <div class="sec">
-        <div class="sec-head"><h2>Security</h2><span class="sec-count">1</span></div>
-        <div class="grid">
-          <div class="card" data-cat="security" data-id="security/password" style="--c:#ff9f68"><a href="/tools/security/password.html"><span class="ico" aria-hidden="true">🔐</span><span class="meta"><b>Password Generator</b><small>Strong random passwords</small></span></a><button class="star" type="button" aria-label="Favourite Password Generator" aria-pressed="false">☆</button></div>
-        </div>
-      </div>
-
-      <!-- QR -->
-      <div class="sec">
-        <div class="sec-head"><h2>QR Codes</h2><span class="sec-count">2</span></div>
-        <div class="grid">
-          <div class="card" data-cat="generate" data-id="qrscanner/scan" style="--c:#ff8ad4"><a href="/tools/qrscanner/scan.html"><span class="ico" aria-hidden="true">🔳</span><span class="meta"><b>QR Code Scanner</b><small>Scan with camera or image</small></span></a><button class="star" type="button" aria-label="Favourite QR Code Scanner" aria-pressed="false">☆</button></div>
-          <div class="card" data-cat="generate" data-id="qrscanner/generate" style="--c:#ff8ad4"><a href="/tools/qrscanner/generate.html"><span class="ico" aria-hidden="true">🔳</span><span class="meta"><b>QR Code Generator</b><small>URLs, Wi-Fi, UPI and contacts</small></span></a><button class="star" type="button" aria-label="Favourite QR Code Generator" aria-pressed="false">☆</button></div>
-        </div>
-      </div>
-
-      <!-- FINANCE -->
-      <div class="sec">
-        <div class="sec-head"><h2>Finance</h2><span class="sec-count">1</span></div>
-        <div class="grid">
-          <div class="card" data-cat="finance" data-id="finance/currency-converter" style="--c:#7cf59a"><a href="/tools/finance/currency-converter.html"><span class="ico" aria-hidden="true">💱</span><span class="meta"><b>Currency Converter</b><small>Live exchange rates (needs internet)</small></span></a><button class="star" type="button" aria-label="Favourite Currency Converter" aria-pressed="false">☆</button></div>
-        </div>
-      </div>
-
-    </div>
-
-    <p id="empty" hidden>No tools here. Try another search, or tap ☆ on a tool to save it.</p>
-  </section>
-
-  <!-- ================= WHY ================= -->
-  <section class="why">
-    <div><b><span>◈</span>Private by design</b><p>Files are processed inside your browser — never uploaded.</p></div>
-    <div><b><span>◈</span>Quick to start</b><p>No accounts, no waiting for uploads or downloads.</p></div>
-    <div><b><span>◈</span>Any screen</b><p>Built for your phone, tablet and desktop alike.</p></div>
-  </section>
-
-  <!-- ================= FAQ ================= -->
-  <section id="faq">
-    <h2>Frequently asked questions</h2>
-    <div class="faq">
-      <details><summary>Are my files uploaded to a server?</summary><p>No. LocalTools tools process your files inside your browser.</p></details>
-      <details><summary>Do I need an account?</summary><p>No. There is no signup, email or password.</p></details>
-      <details><summary>Is LocalTools really free?</summary><p>Yes. All tools are free with no watermarks. The site is supported by ads.</p></details>
-      <details><summary>Can I use it offline?</summary><p>Install LocalTools from your browser menu and most tools keep working without internet. Live currency rates need a connection.</p></details>
-      <details><summary>Will compression reduce quality?</summary><p>It can. Compression re-encodes images, so check the result and keep your original.</p></details>
-      <details><summary>Does it work on my phone?</summary><p>Yes, in modern mobile browsers. Very large files may be slow on older phones.</p></details>
-    </div>
-  </section>
-
-  <div class="contact">
-    <p>Found a bug or want a new tool?</p>
-    <a class="mail" href="mailto:admin@nbstudios.co.in">admin@nbstudios.co.in</a>
-  </div>
-
-</main>
-
-<footer>
-  <div class="foot-inner">
-    <div class="foot-links">
-      <a href="/pages/about.html">About</a>
-      <a href="/pages/privacy.html">Privacy</a>
-      <a href="mailto:admin@nbstudios.co.in">Contact</a>
-    </div>
-    <span class="foot-copy">© LocalTools — files never leave your device.</span>
-  </div>
-</footer>
+  </main>
+</div>
 
 <script>
 (function(){
   var $ = function(s){ return document.querySelector(s); };
   var all = [].slice.call(document.querySelectorAll('#grid .card'));
+  var headers = [].slice.call(document.querySelectorAll('.sec-header'));
 
-  function get(){
+  function getFavs(){
     try { return JSON.parse(localStorage.getItem('lt-fav')) || []; }
     catch(e){ return []; }
   }
 
-  var fav = get(), filter = 'all', types = null, q = $('#q');
+  var fav = getFavs(), filter = 'all', types = null, q = $('#q');
 
   function stars(){
     document.querySelectorAll('.card').forEach(function(c){
@@ -1133,36 +729,53 @@ footer{
       if(ok) n++;
     });
 
-    document.querySelectorAll('.sec').forEach(function(x){
-      x.hidden = !x.querySelector('.card:not([hidden])');
+    // Hide section headers if all their children are hidden
+    headers.forEach(function(h){
+      var cat = h.dataset.section;
+      var hasVisible = false;
+      
+      // If filtering by specific cat, show that header if there are visible cards
+      // If 'all' or 'fav', check if any card in that category is visible
+      
+      var next = h.nextElementSibling;
+      while(next && !next.classList.contains('sec-header')){
+        if(!next.hidden && next.classList.contains('card')){
+          hasVisible = true;
+          break;
+        }
+        next = next.nextElementSibling;
+      }
+      
+      // Also hide header if the active filter is a specific category and it doesn't match
+      if(filter !== 'all' && filter !== 'fav' && filter !== cat) {
+         // Need to map 'text', 'generate', 'convert', 'dev', 'security', 'finance' to 'other' header
+         if(!(cat === 'other' && ['text','generate','convert','dev','security','finance'].includes(filter))) {
+             hasVisible = false;
+         }
+      }
+
+      h.hidden = !hasVisible;
     });
 
     $('#empty').hidden = n > 0;
-    $('#popular').hidden = !!(q.value || types || filter !== 'all');
   }
 
-  document.addEventListener('click', function(e){
-    var s = e.target.closest('.star');
-    if(s){
-      var id = s.parentNode.dataset.id;
-      var i = fav.indexOf(id);
-      i > -1 ? fav.splice(i, 1) : fav.push(id);
-      try { localStorage.setItem('lt-fav', JSON.stringify(fav)); } catch(x){}
-      stars(); show();
-      return;
-    }
-
-    var f = e.target.closest('[data-f]');
-    if(f){
-      filter = f.dataset.f;
+  // Sidebar Category Clicks
+  document.querySelectorAll('.nav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filter = this.dataset.f;
       types = null;
       $('#note').textContent = '';
-      document.querySelectorAll('[data-f]').forEach(function(b){
-        b.setAttribute('aria-pressed', b === f);
+      
+      document.querySelectorAll('.nav-btn').forEach(function(b){
+        b.setAttribute('aria-pressed', b === btn);
       });
+      
       show();
-      if(filter !== 'all') $('#tools').scrollIntoView({behavior:'smooth', block:'start'});
-    }
+      if(window.innerWidth < 860) {
+        document.getElementById('tools').scrollIntoView({behavior:'smooth'});
+      }
+    });
   });
 
   q.addEventListener('input', function(){ types = null; show(); });
@@ -1180,6 +793,20 @@ footer{
     }
   });
 
+  // Favorite toggle
+  document.addEventListener('click', function(e){
+    var s = e.target.closest('.star');
+    if(s){
+      e.preventDefault();
+      var id = s.parentNode.dataset.id;
+      var i = fav.indexOf(id);
+      i > -1 ? fav.splice(i, 1) : fav.push(id);
+      try { localStorage.setItem('lt-fav', JSON.stringify(fav)); } catch(x){}
+      stars(); show();
+    }
+  });
+
+  // File Drag & Drop logic
   function suggest(file){
     if(!file) return;
     var n = file.name.toLowerCase(), list = null;
@@ -1202,10 +829,10 @@ footer{
     show();
 
     $('#note').textContent = list
-      ? 'Tools that fit ' + file.name + ' — pick one, then choose the file again there.'
-      : 'No specific tool for that file type. Showing all tools.';
+      ? 'Tools for ' + file.name + ' — pick one, then choose the file again.'
+      : 'No specific tool for that file type. Showing all.';
 
-    $('#tools').scrollIntoView({behavior:'smooth', block:'start'});
+    document.getElementById('tools').scrollIntoView({behavior:'smooth', block:'start'});
   }
 
   var d = $('#drop');
@@ -1230,6 +857,7 @@ footer{
     if(f){ e.preventDefault(); suggest(f); }
   });
 
+  // Theme Toggle
   $('#theme').addEventListener('click', function(){
     var r = document.documentElement;
     var t = r.dataset.theme === 'dark' ? 'light' : 'dark';
