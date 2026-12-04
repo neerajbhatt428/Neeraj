@@ -6,7 +6,7 @@
 <title>Free Online Tools - PDF, Image, Text, QR &amp; Calculators | LocalTools</title>
 <meta name="description" content="41 free browser tools for PDFs, images, text, QR codes and calculators. No signup. Your files are processed on your device.">
 <link rel="canonical" href="https://localtools.co.in/">
-<meta name="sitemap" type="application/xml" href="https://localtools.co.in/sitemap.xml">
+<link rel="sitemap" type="application/xml" href="https://localtools.co.in/sitemap.xml">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#05060c" media="(prefers-color-scheme: dark)">
@@ -27,18 +27,43 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dar
 
 <style>
 /* ============================================================
-   LocalTools — "Aurora Glass" Dashboard Layout
+   LocalTools — Dense Dashboard Layout
    ============================================================ */
 
 :root{
   --sidebar-w: 260px;
+  --rightbar-w: 320px;
   --topbar-h: 64px;
 
+  --bg:#f4f6fb;
+  --surface:#ffffff;
+  --surface-hover:#f8f9fc;
+  --stroke:#e2e6f0;
+  --stroke-strong:#cbd2e1;
+  --ink:#0b0e26;
+  --mute:#5d6382;
+  --dim:#8b91a8;
+
+  --a1:#4a5cff;
+  --a2:#9d4dff;
+  --a3:#00b894;
+  --grad:linear-gradient(135deg,#4a5cff 0%,#9d4dff 48%,#00c9a0 100%);
+
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --r-sm:10px;
+  --r:14px;
+  --r-lg:20px;
+  
+  --grid-line:rgba(14,18,48,.03);
+  color-scheme:light;
+}
+
+[data-theme="dark"]{
   --bg:#05060c;
-  --surface:rgba(255,255,255,.04);
-  --surface-hover:rgba(255,255,255,.08);
-  --stroke:rgba(255,255,255,.08);
-  --stroke-strong:rgba(255,255,255,.16);
+  --surface:#0d101a;
+  --surface-hover:#141826;
+  --stroke:#1e2436;
+  --stroke-strong:#2a324b;
   --ink:#eceffe;
   --mute:#98a0c4;
   --dim:#6d7599;
@@ -47,55 +72,29 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dar
   --a2:#c07dff;
   --a3:#3ff0c9;
   --grad:linear-gradient(135deg,#7c8cff 0%,#c07dff 48%,#3ff0c9 100%);
-
-  --blob-1:#2f45ff;
-  --blob-2:#8b3bff;
-  --blob-3:#00e6b8;
-  --blob-op:.4;
-
-  --sidebar-bg:rgba(5,6,12,.7);
-  --ease:cubic-bezier(.22,.61,.36,1);
-  --r-sm:12px;
-  --r:16px;
-
+  
+  --grid-line:rgba(255,255,255,.03);
   color-scheme:dark;
-}
-
-[data-theme="light"]{
-  --bg:#eef0fa;
-  --surface:rgba(255,255,255,.6);
-  --surface-hover:rgba(255,255,255,.9);
-  --stroke:rgba(14,18,48,.08);
-  --stroke-strong:rgba(14,18,48,.18);
-  --ink:#0b0e26;
-  --mute:#565e85;
-  --dim:#767ea4;
-
-  --a1:#4a5cff;
-  --a2:#9d4dff;
-  --a3:#00b894;
-  --grad:linear-gradient(135deg,#4a5cff 0%,#9d4dff 48%,#00c9a0 100%);
-
-  --blob-1:#b6c3ff;
-  --blob-2:#e3c8ff;
-  --blob-3:#a8f5e2;
-  --blob-op:.6;
-
-  --sidebar-bg:rgba(238,240,250,.8);
-  color-scheme:light;
 }
 
 /* ---------- reset ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth;}
+html{
+  -webkit-text-size-adjust:100%;
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:32px 32px;
+  scroll-behavior:smooth;
+}
 body{
   margin:0;
   min-height:100vh;
-  font-family:"Inter Tight",system-ui,-apple-system,sans-serif;
+  font-family:"Inter Tight",system-ui,sans-serif;
   font-size:15px;
   line-height:1.5;
   color:var(--ink);
-  display:flex;
+  display:grid;
+  grid-template-columns:var(--sidebar-w) minmax(0,1fr) var(--rightbar-w);
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
@@ -109,51 +108,50 @@ button{cursor:pointer}
 /* ---------- ambient background ---------- */
 .aurora{
   position:fixed;inset:0;z-index:0;
-  pointer-events:none;overflow:hidden;
+  pointer-events:none;overflow:hidden;opacity:0.6;
 }
 .blob{
-  position:absolute;border-radius:50%;filter:blur(100px);opacity:var(--blob-op);
+  position:absolute;border-radius:50%;filter:blur(120px);
   animation:drift 25s var(--ease) infinite alternate;
 }
-.blob.b1{width:50vw;height:50vw;left:-10vw;top:-10vw;background:radial-gradient(circle,var(--blob-1),transparent 70%);}
-.blob.b2{width:45vw;height:45vw;right:-5vw;top:10vh;background:radial-gradient(circle,var(--blob-2),transparent 70%);animation-duration:35s;animation-delay:-5s;}
-.blob.b3{width:40vw;height:40vw;left:20vw;bottom:-20vh;background:radial-gradient(circle,var(--blob-3),transparent 70%);animation-duration:45s;animation-delay:-10s;}
+.blob.b1{width:60vw;height:60vw;left:-15vw;top:-15vw;background:radial-gradient(circle,var(--a1),transparent 60%);}
+.blob.b2{width:50vw;height:50vw;right:-10vw;top:10vh;background:radial-gradient(circle,var(--a2),transparent 60%);animation-duration:35s;animation-delay:-5s;}
 @keyframes drift{
   0%{transform:translate3d(0,0,0) scale(1)}
-  100%{transform:translate3d(5vw,5vh,0) scale(1.1)}
+  100%{transform:translate3d(3vw,3vh,0) scale(1.1)}
 }
 
-/* ---------- App Layout ---------- */
-.app-container{
-  display:grid;
-  grid-template-columns:var(--sidebar-w) minmax(0,1fr);
-  width:100%;
-  position:relative;z-index:1;
-  min-height:100vh;
+/* ============================================================
+   LAYOUT COLUMNS
+   ============================================================ */
+.app-layout{
+  display:contents;
 }
 
-/* ---------- Sidebar ---------- */
+/* ---------- 1. SIDEBAR (Left) ---------- */
 .sidebar{
-  background:var(--sidebar-bg);
+  background:var(--surface);
   border-right:1px solid var(--stroke);
-  -webkit-backdrop-filter:blur(24px);
-  backdrop-filter:blur(24px);
   height:100vh;
   position:sticky;top:0;
   display:flex;flex-direction:column;
+  z-index:10;
+}
+.sidebar-inner{
   padding:20px 16px;
+  display:flex;flex-direction:column;height:100%;
   overflow-y:auto;
 }
 .brand{
   display:flex;align-items:center;gap:10px;
-  font-weight:800;font-size:1.1rem;letter-spacing:-.03em;
-  padding:0 8px 24px;
+  font-weight:800;font-size:1.15rem;letter-spacing:-.03em;
+  padding:0 8px 20px;
 }
 .brand-mark{
   width:28px;height:28px;border-radius:8px;
-  background:var(--grad);color:#05060c;
+  background:var(--grad);color:#fff;
   display:grid;place-items:center;
-  box-shadow:0 6px 20px -8px var(--a1);
+  box-shadow:0 4px 12px -4px var(--a1);
 }
 [data-theme="light"] .brand-mark{color:#fff}
 
@@ -166,80 +164,75 @@ button{cursor:pointer}
   width:16px;height:16px;color:var(--dim);
 }
 .side-search input{
-  width:100%;height:40px;
-  padding:0 12px 0 38px;
-  border-radius:10px;
+  width:100%;height:38px;
+  padding:0 12px 0 36px;
+  border-radius:8px;
   border:1px solid var(--stroke);
-  background:var(--surface);
+  background:var(--bg);
   color:var(--ink);
-  font-size:.875rem;
+  font-size:.85rem;
   transition:.2s;
 }
 .side-search input:focus{
-  border-color:var(--a1);
-  background:var(--surface-hover);
+  border-color:var(--a1);background:var(--surface);
   box-shadow:0 0 0 3px rgba(124,140,255,.15);
 }
 .side-search kbd{
-  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
   font-family:inherit;font-size:.65rem;font-weight:600;
   border:1px solid var(--stroke-strong);
-  padding:2px 6px;border-radius:4px;
-  color:var(--dim);
+  padding:2px 5px;border-radius:4px;color:var(--dim);
 }
 
 .side-label{
   font-size:.7rem;font-weight:700;text-transform:uppercase;
   letter-spacing:.05em;color:var(--dim);
-  padding:0 8px;margin-bottom:8px;
+  padding:0 8px;margin:16px 0 8px;
 }
 
-/* Sidebar Navigation List */
 .nav-list{
   display:flex;flex-direction:column;gap:2px;
 }
 .nav-btn{
   display:flex;align-items:center;gap:10px;
-  width:100%;padding:8px 12px;
-  border-radius:8px;
-  font-size:.875rem;font-weight:500;color:var(--mute);
-  transition:.15s;
-  text-align:left;
+  width:100%;padding:8px 10px;
+  border-radius:6px;
+  font-size:.85rem;font-weight:500;color:var(--mute);
+  transition:.15s;text-align:left;
 }
-.nav-btn:hover{
-  background:var(--surface-hover);color:var(--ink);
-}
+.nav-btn:hover{background:var(--bg);color:var(--ink);}
 .nav-btn[aria-pressed="true"]{
-  background:var(--grad);color:#05060c;font-weight:600;
-  box-shadow:0 4px 12px -4px var(--a1);
+  background:var(--surface-hover);color:var(--ink);font-weight:600;
+  border:1px solid var(--stroke);
 }
-[data-theme="light"] .nav-btn[aria-pressed="true"]{color:#fff}
-.nav-btn em{
-  margin-left:auto;font-style:normal;font-size:.75rem;
-  opacity:.6;font-weight:600;
-}
-.nav-btn[aria-pressed="true"] em{opacity:.9}
+.nav-btn em{margin-left:auto;font-style:normal;font-size:.75rem;opacity:.6;font-weight:600;}
 
-/* ---------- Main Content ---------- */
+.side-footer{
+  margin-top:auto;padding-top:20px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.side-footer a{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 10px;border-radius:6px;
+  font-size:.85rem;color:var(--mute);font-weight:500;
+}
+.side-footer a:hover{background:var(--bg);color:var(--ink);}
+
+/* ---------- 2. MAIN CONTENT (Middle) ---------- */
 .main-content{
+  padding:0 32px 64px;
   display:flex;flex-direction:column;
-  padding:0 clamp(20px, 4vw, 48px) 64px;
-  max-width:1400px;
-  margin:0 auto;
-  width:100%;
+  min-width:0; /* prevents grid blowout */
 }
 
-/* ---------- Top Utility Bar ---------- */
+/* Topbar */
 .topbar{
   height:var(--topbar-h);
-  display:flex;align-items:center;justify-content:flex-end;
-  gap:16px;
-  margin-bottom:24px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--stroke);
+  margin-bottom:32px;
 }
-.top-shortcuts{
-  display:flex;gap:16px;
-  margin-right:auto;
-}
+.top-shortcuts{display:flex;gap:16px;}
 .top-shortcuts span{
   font-size:.75rem;font-weight:500;color:var(--dim);
   display:flex;align-items:center;gap:6px;
@@ -247,54 +240,38 @@ button{cursor:pointer}
 .top-shortcuts kbd{
   font-family:inherit;font-size:.65rem;
   border:1px solid var(--stroke-strong);
-  padding:2px 6px;border-radius:4px;
-  color:var(--mute);background:var(--surface);
+  padding:2px 6px;border-radius:4px;color:var(--mute);
 }
-.icon-btn{
-  width:36px;height:36px;
-  display:grid;place-items:center;
-  border-radius:10px;
-  border:1px solid var(--stroke);
-  background:var(--surface);
-  transition:.2s;
+.theme-toggle{
+  width:36px;height:36px;display:grid;place-items:center;
+  border-radius:8px;border:1px solid var(--stroke);background:var(--surface);
 }
-.icon-btn:hover{background:var(--surface-hover);border-color:var(--stroke-strong)}
-.icon-btn svg{width:16px;height:16px}
-.icon-moon{display:none}
-[data-theme="light"] .icon-moon{display:block}
-[data-theme="light"] .icon-sun{display:none}
+.theme-toggle:hover{background:var(--surface-hover);}
+.theme-toggle svg{width:16px;height:16px;}
+.icon-moon{display:none;}
+[data-theme="dark"] .icon-moon{display:block;}
+[data-theme="dark"] .icon-sun{display:none;}
 
-/* ---------- Hero Grid ---------- */
-.hero-grid{
-  display:grid;
-  grid-template-columns:minmax(0, 1.3fr) minmax(300px, 0.7fr);
-  gap:clamp(24px, 4vw, 48px);
-  align-items:start;
-  margin-bottom:48px;
-}
-
-/* Hero Left */
-.hero-left{
-  display:flex;flex-direction:column;
+/* Hero */
+.hero{
+  margin-bottom:40px;
 }
 .pill{
   display:inline-flex;align-items:center;gap:8px;
-  align-self:flex-start;
   font-size:.75rem;font-weight:600;
   padding:6px 12px;border-radius:999px;
-  border:1px solid var(--stroke-strong);
+  border:1px solid var(--stroke);
   background:var(--surface);
   color:var(--mute);
-  margin-bottom:20px;
+  margin-bottom:16px;
 }
 .pill i{
   width:6px;height:6px;border-radius:50%;
-  background:var(--a3);box-shadow:0 0 10px var(--a3);
+  background:var(--a3);box-shadow:0 0 8px var(--a3);
 }
 h1{
-  font-size:clamp(2.4rem, 4.5vw, 3.8rem);
-  line-height:1.02;
-  font-weight:800;letter-spacing:-.04em;
+  font-size:clamp(2.2rem, 4vw, 3.6rem);
+  line-height:1.05;font-weight:800;letter-spacing:-.04em;
   margin:0 0 16px;
 }
 h1 em{
@@ -306,8 +283,7 @@ h1 em{
 }
 .hero-sub{
   font-size:1.05rem;color:var(--mute);
-  max-width:48ch;line-height:1.6;
-  margin:0 0 32px;
+  max-width:52ch;line-height:1.6;margin:0 0 32px;
 }
 
 /* Dropzone */
@@ -317,193 +293,189 @@ h1 em{
   border-radius:var(--r);
   border:1px dashed var(--stroke-strong);
   background:var(--surface);
-  cursor:pointer;
-  transition:.2s var(--ease);
+  cursor:pointer;transition:.2s var(--ease);
   margin-bottom:24px;
 }
 .drop:hover, .drop.over{
-  border-color:var(--a1);
-  background:var(--surface-hover);
-  box-shadow:0 8px 30px -20px var(--a1);
+  border-color:var(--a1);background:var(--surface-hover);
+  box-shadow:0 4px 20px -10px var(--a1);
 }
 .drop-plus{
   width:42px;height:42px;flex:none;
-  border-radius:12px;display:grid;place-items:center;
-  font-size:1.4rem;background:var(--grad);color:#05060c;
+  border-radius:10px;display:grid;place-items:center;
+  font-size:1.4rem;background:var(--grad);color:#fff;
 }
-[data-theme="light"] .drop-plus{color:#fff}
 .drop-text{flex:1;min-width:0;}
 .drop-text b{display:block;font-size:.95rem;font-weight:700;}
 .drop-text small{display:block;font-size:.8rem;color:var(--mute);margin-top:2px;}
 .drop-btn{
   flex:none;font-size:.8rem;font-weight:600;
-  padding:8px 16px;border-radius:8px;
+  padding:8px 16px;border-radius:6px;
   border:1px solid var(--stroke-strong);
-  background:var(--surface-hover);
+  background:var(--surface);
 }
+.drop-btn:hover{background:var(--bg);}
 
 /* Stats */
-.stats{
-  display:flex;flex-wrap:wrap;gap:20px;
-  padding-top:20px;border-top:1px solid var(--stroke);
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4, 1fr);
+  gap:1px;background:var(--stroke);
+  border:1px solid var(--stroke);border-radius:var(--r);
+  overflow:hidden;
 }
-.stat-item{display:flex;flex-direction:column;}
-.stat-item b{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;line-height:1;}
-.stat-item span{font-size:.75rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-top:4px;}
+.stat-box{
+  background:var(--surface);padding:16px;
+  display:flex;flex-direction:column;
+}
+.stat-box b{font-size:1.6rem;font-weight:800;letter-spacing:-.03em;line-height:1;}
+.stat-box span{font-size:.7rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-top:6px;font-weight:600;}
 
-/* Hero Right (Widgets) */
-.hero-right{
-  display:flex;flex-direction:column;gap:16px;
-}
-.widget{
-  padding:20px;
-  border-radius:var(--r);
-  border:1px solid var(--stroke);
-  background:var(--surface);
-  -webkit-backdrop-filter:blur(16px);
-  backdrop-filter:blur(16px);
-}
-.widget h3{
-  margin:0 0 16px;font-size:.85rem;font-weight:700;
-  text-transform:uppercase;letter-spacing:.05em;color:var(--dim);
-}
-.widget-list{
-  display:flex;flex-direction:column;gap:12px;
-}
-.widget-item{
-  display:flex;align-items:center;gap:12px;
-  padding:10px;border-radius:10px;
-  border:1px solid transparent;
-  transition:.15s;
-}
-.widget-item:hover{
-  background:var(--surface-hover);border-color:var(--stroke);
-}
-.widget-item .ico{
-  width:36px;height:36px;flex:none;
-  border-radius:10px;display:grid;place-items:center;
-  font-size:1rem;
-  background:color-mix(in srgb,var(--c) 15%,transparent);
-  border:1px solid color-mix(in srgb,var(--c) 30%,transparent);
-  color:var(--c);
-}
-.widget-item .txt b{
-  display:block;font-size:.85rem;font-weight:600;color:var(--ink);
-}
-.widget-item .txt small{
-  display:block;font-size:.75rem;color:var(--mute);
-}
-
-/* ---------- Tools Section ---------- */
+/* Tools Section */
 .tools-header{
   display:flex;align-items:center;justify-content:space-between;
   margin-bottom:20px;padding-bottom:12px;
   border-bottom:1px solid var(--stroke);
 }
-.tools-header h2{
-  font-size:1.2rem;font-weight:800;letter-spacing:-.02em;margin:0;
-}
+.tools-header h2{font-size:1.15rem;font-weight:800;margin:0;letter-spacing:-.02em;}
 #note{font-size:.85rem;color:var(--a1);font-weight:500;margin-right:auto;margin-left:16px;}
 
 .grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
   gap:12px;
 }
-.card{
-  position:relative;
-  border-radius:var(--r-sm);
-  border:1px solid var(--stroke);
-  background:var(--surface);
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
-  transition:transform .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease);
-}
-.card:hover{
-  transform:translateY(-2px);
-  border-color:color-mix(in srgb,var(--c) 50%,var(--stroke));
-  box-shadow:0 12px 30px -20px var(--c);
-  background:var(--surface-hover);
-}
-.card a{
-  display:flex;align-items:center;gap:12px;
-  padding:12px 40px 12px 12px;
-  height:100%;
-}
-.card .ico{
-  width:38px;height:38px;flex:none;
-  border-radius:10px;display:grid;place-items:center;
-  font-size:1.1rem;
-  background:color-mix(in srgb,var(--c) 15%,transparent);
-  border:1px solid color-mix(in srgb,var(--c) 30%,transparent);
-}
-.card b{
-  display:block;font-size:.9rem;font-weight:600;line-height:1.3;
-}
-.card small{
-  display:block;font-size:.75rem;color:var(--mute);margin-top:2px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.star{
-  position:absolute;top:6px;right:6px;
-  width:30px;height:30px;display:grid;place-items:center;
-  border-radius:8px;color:var(--dim);font-size:.95rem;
-  opacity:.6;transition:.15s;
-}
-.card:hover .star{opacity:1;}
-.star:hover{background:var(--surface-hover);color:var(--ink);}
-.star[aria-pressed="true"]{opacity:1;color:#ffc857;text-shadow:0 0 12px rgba(255,200,87,.5);}
-
-/* Section Subheaders in Grid */
 .sec-header{
   grid-column:1 / -1;
-  font-size:.9rem;font-weight:700;color:var(--mute);
-  margin:24px 0 8px;padding-bottom:8px;
+  font-size:.85rem;font-weight:700;color:var(--mute);
+  margin:24px 0 4px;padding-bottom:8px;
   border-bottom:1px solid var(--stroke);
   display:flex;align-items:center;gap:8px;
 }
 .sec-header:first-child{margin-top:0;}
 
-#empty{
-  padding:40px;text-align:center;color:var(--mute);
-  border:1px dashed var(--stroke-strong);border-radius:var(--r);
+.card{
+  position:relative;
+  border-radius:var(--r-sm);
+  border:1px solid var(--stroke);
+  background:var(--surface);
+  transition:transform .15s var(--ease), border-color .15s var(--ease);
+  display:flex;flex-direction:column;
+}
+.card:hover{
+  transform:translateY(-2px);
+  border-color:var(--stroke-strong);
+  box-shadow:0 8px 24px -16px rgba(0,0,0,.2);
+}
+.card a{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 36px 12px 12px;
+  height:100%;text-decoration:none;
+}
+.card .ico{
+  width:36px;height:36px;flex:none;
+  border-radius:8px;display:grid;place-items:center;
+  font-size:1.05rem;background:var(--bg);
+  border:1px solid var(--stroke);
+}
+.card b{display:block;font-size:.85rem;font-weight:600;line-height:1.3;}
+.card small{
+  display:block;font-size:.75rem;color:var(--mute);margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.star{
+  position:absolute;top:8px;right:8px;
+  width:26px;height:26px;display:grid;place-items:center;
+  border-radius:6px;color:var(--dim);font-size:.85rem;
+  opacity:0;transition:.15s;
+}
+.card:hover .star{opacity:1;}
+.star:hover{background:var(--bg);color:var(--ink);}
+.star[aria-pressed="true"]{opacity:1;color:#ffc857;}
+
+#empty{padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--stroke-strong);border-radius:var(--r);}
+
+/* ---------- 3. RIGHT SIDEBAR (Widgets) ---------- */
+.rightbar{
+  background:var(--surface);
+  border-left:1px solid var(--stroke);
+  height:100vh;
+  position:sticky;top:0;
+  padding:24px;
+  display:flex;flex-direction:column;gap:24px;
+  overflow-y:auto;
+}
+.widget{
+  border:1px solid var(--stroke);
+  border-radius:var(--r);
+  background:var(--bg);
+  padding:16px;
+}
+.widget h3{
+  margin:0 0 12px;font-size:.75rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.05em;color:var(--dim);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.widget-list{display:flex;flex-direction:column;gap:8px;}
+.widget-item{
+  display:flex;align-items:center;gap:10px;
+  padding:8px;border-radius:8px;border:1px solid transparent;
+  transition:.15s;cursor:pointer;
+}
+.widget-item:hover{background:var(--surface);border-color:var(--stroke);}
+.widget-item .ico{
+  width:32px;height:32px;flex:none;
+  border-radius:8px;display:grid;place-items:center;
+  font-size:.9rem;background:var(--surface);
+  border:1px solid var(--stroke);
+}
+.widget-item .txt b{display:block;font-size:.8rem;font-weight:600;}
+.widget-item .txt small{display:block;font-size:.7rem;color:var(--mute);}
+
+.sponsor-box{
+  border:1px dashed var(--stroke-strong);
+  border-radius:var(--r);
+  padding:24px 16px;text-align:center;
+  background:repeating-linear-gradient(45deg, var(--bg), var(--bg) 10px, var(--surface) 10px, var(--surface) 20px);
+}
+.sponsor-box h4{margin:0 0 8px;font-size:.85rem;font-weight:700;}
+.sponsor-box p{margin:0;font-size:.75rem;color:var(--mute);}
+.sponsor-box a{
+  display:inline-block;margin-top:12px;
+  font-size:.75rem;font-weight:600;padding:6px 12px;
+  background:var(--ink);color:var(--bg);border-radius:6px;
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width:1100px){
-  .hero-grid{grid-template-columns:1fr;}
-  .hero-right{display:none;} /* Hide widgets on smaller screens */
+@media (max-width: 1280px){
+  body{grid-template-columns:var(--sidebar-w) minmax(0,1fr);}
+  .rightbar{display:none;}
 }
-@media (max-width:860px){
-  .app-container{display:block;}
+@media (max-width: 860px){
+  body{display:flex;flex-direction:column;}
   .sidebar{
     height:auto;position:static;
     border-right:0;border-bottom:1px solid var(--stroke);
-    padding:16px;
-    display:block;
   }
-  .brand{padding-bottom:16px;}
-  .side-search{margin-bottom:16px;}
+  .sidebar-inner{padding:16px;}
+  .side-search{margin-bottom:12px;}
   .nav-list{
-    flex-direction:row;overflow-x:auto;
-    padding-bottom:8px;scrollbar-width:none;
+    flex-direction:row;overflow-x:auto;padding-bottom:8px;
+    scrollbar-width:none;
   }
   .nav-list::-webkit-scrollbar{display:none;}
-  .nav-btn{
-    flex:none;width:auto;border:1px solid var(--stroke);
-    border-radius:999px;padding:8px 16px;
-  }
+  .nav-btn{flex:none;width:auto;border:1px solid var(--stroke);border-radius:999px;padding:6px 14px;}
   .nav-btn em{display:none;}
+  .side-label{display:none;}
+  .side-footer{display:none;}
+  
+  .main-content{padding:16px 16px 48px;}
   .top-shortcuts{display:none;}
-  .main-content{padding:0 16px 48px;}
-}
-@media (max-width:560px){
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .grid{grid-template-columns:1fr;}
   .drop{flex-wrap:wrap;}
   .drop-text{flex:1 1 100%;order:2;margin-top:8px;}
   .drop-btn{order:3;width:100%;text-align:center;margin-top:8px;}
   .drop-plus{order:1;}
-  .stats{justify-content:space-between;}
-  .grid{grid-template-columns:1fr;}
 }
 </style>
 </head>
@@ -512,30 +484,34 @@ h1 em{
 <div class="aurora" aria-hidden="true">
   <span class="blob b1"></span>
   <span class="blob b2"></span>
-  <span class="blob b3"></span>
 </div>
 
-<div class="app-container">
-
-  <!-- ================= SIDEBAR ================= -->
-  <aside class="sidebar">
+<!-- 1. SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-inner">
     <a class="brand" href="/">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14h9"/></svg>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14h9"/></svg>
       </span>
       LocalTools
     </a>
 
     <div class="side-search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-      <input id="q" type="search" placeholder="Search tools..." aria-label="Search tools" autocomplete="off">
+      <input id="q" type="search" placeholder="Search everything..." aria-label="Search" autocomplete="off">
       <kbd>⌘K</kbd>
+    </div>
+
+    <div class="side-label">Navigation</div>
+    <div class="nav-list" style="margin-bottom:12px;">
+      <button class="nav-btn" aria-pressed="true">🏠 Home</button>
+      <button class="nav-btn">🕒 Recent</button>
+      <button class="nav-btn">⭐ Favourites</button>
     </div>
 
     <div class="side-label">Categories</div>
     <div class="nav-list" role="group" aria-label="Filter by category">
       <button type="button" class="nav-btn" data-f="all" aria-pressed="true">✨ All Tools <em>41</em></button>
-      <button type="button" class="nav-btn" data-f="fav" aria-pressed="false">⭐ Favourites</button>
       <button type="button" class="nav-btn" data-f="pdf" aria-pressed="false">📄 PDF <em>13</em></button>
       <button type="button" class="nav-btn" data-f="image" aria-pressed="false">🖼️ Image <em>9</em></button>
       <button type="button" class="nav-btn" data-f="calc" aria-pressed="false">🧮 Calculators <em>10</em></button>
@@ -546,152 +522,168 @@ h1 em{
       <button type="button" class="nav-btn" data-f="security" aria-pressed="false">🔐 Security <em>1</em></button>
       <button type="button" class="nav-btn" data-f="finance" aria-pressed="false">💱 Finance <em>1</em></button>
     </div>
-  </aside>
 
-  <!-- ================= MAIN CONTENT ================= -->
-  <main class="main-content">
+    <div class="side-footer">
+      <a href="mailto:admin@nbstudios.co.in">☕ Buy me a coffee</a>
+      <a href="/pages/about.html">📖 About</a>
+      <a href="/pages/privacy.html">🔒 Privacy</a>
+    </div>
+  </div>
+</aside>
+
+<!-- 2. MAIN CONTENT -->
+<main class="main-content">
+  
+  <header class="topbar">
+    <div class="top-shortcuts">
+      <span><kbd>Ctrl K</kbd> search</span>
+      <span><kbd>Ctrl O</kbd> open file</span>
+      <span><kbd>Ctrl V</kbd> paste</span>
+    </div>
+    <button id="theme" class="theme-toggle" type="button" aria-label="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+    </button>
+  </header>
+
+  <section class="hero">
+    <span class="pill"><i></i> Runs entirely in your browser</span>
+    <h1>All your tools.<br><em>None</em> of the uploads.</h1>
+    <p class="hero-sub">41 free tools for PDFs, images, text, calculators and QR codes. No signup, no watermarks — every file is processed right on your device.</p>
     
-    <!-- Topbar -->
-    <header class="topbar">
-      <div class="top-shortcuts">
-        <span><kbd>Ctrl K</kbd> search</span>
-        <span><kbd>Ctrl O</kbd> open</span>
-        <span><kbd>Ctrl V</kbd> paste</span>
-      </div>
-      <button id="theme" class="icon-btn" type="button" aria-label="Switch theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
-      </button>
-    </header>
+    <label class="drop" id="drop">
+      <span class="drop-plus" aria-hidden="true">+</span>
+      <span class="drop-text">
+        <b>Drop a file to find the right tool</b>
+        <small>PDF · Image · JSON · CSV — nothing is uploaded.</small>
+      </span>
+      <span class="drop-btn">Choose file</span>
+      <input id="file" type="file" hidden>
+    </label>
 
-    <!-- Hero Grid -->
-    <section class="hero-grid">
+    <div class="stats-grid">
+      <div class="stat-box"><b>41</b><span>Tools Available</span></div>
+      <div class="stat-box"><b>9</b><span>Categories</span></div>
+      <div class="stat-box"><b>0</b><span>Signups Required</span></div>
+      <div class="stat-box"><b>100%</b><span>Private & Local</span></div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="tools-header">
+      <h2>Explore Tools</h2>
+      <p id="note" role="status"></p>
+    </div>
+
+    <div id="grid" class="grid">
       
-      <!-- Left: Text, Dropzone, Stats -->
-      <div class="hero-left">
-        <span class="pill"><i></i> Runs entirely in your browser</span>
-        <h1>All your tools.<br><em>None</em> of the uploads.</h1>
-        <p class="hero-sub">41 free tools for PDFs, images, text, calculators and QR codes. No signup, no watermarks — every file is processed right on your device.</p>
-        
-        <label class="drop" id="drop">
-          <span class="drop-plus" aria-hidden="true">+</span>
-          <span class="drop-text">
-            <b>Drop a file to find the right tool</b>
-            <small>PDF · Image · JSON · CSV — nothing is uploaded.</small>
-          </span>
-          <span class="drop-btn">Browse files</span>
-          <input id="file" type="file" hidden>
-        </label>
+      <div class="sec-header" data-section="pdf">📄 PDF Tools</div>
+      <div class="card" data-cat="pdf" data-id="pdf/pdf-editor" style="--c:#ff6b81"><a href="/tools/pdf/pdf-editor.html"><span class="ico">📄</span><span><b>PDF Editor</b><small>Add text, highlights and signatures</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="pdf" data-id="pdf/organize-pdf" style="--c:#ff6b81"><a href="/tools/pdf/organize-pdf.html"><span class="ico">📄</span><span><b>Organize PDF</b><small>Reorder, rotate, delete pages</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="pdf" data-id="pdf/pdf-merge" style="--c:#ff6b81"><a href="/tools/pdf/pdf-merge.html"><span class="ico">📄</span><span><b>Merge PDF</b><small>Combine multiple PDFs</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="pdf" data-id="pdf/pdf-split" style="--c:#ff6b81"><a href="/tools/pdf/pdf-split.html"><span class="ico">📄</span><span><b>Split PDF</b><small>Split by page or range</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="pdf" data-id="pdf/pdf-compress" style="--c:#ff6b81"><a href="/tools/pdf/pdf-compress.html"><span class="ico">📄</span><span><b>Compress PDF</b><small>Reduce PDF size</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="pdf" data-id="pdf/delete-pages" style="--c:#ff6b81"><a href="/tools/pdf/delete-pages.html"><span class="ico">📄</span><span><b>Delete Pages</b><small>Remove unwanted pages</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="pdf" data-id="pdf/pdf-rotate" style="--c:#ff6b81"><a href="/tools/pdf/pdf-rotate.html"><span class="ico">📄</span><span><b>Rotate PDF</b><small>Rotate pages and save</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="pdf" data-id="pdf/pdf-to-img" style="--c:#ff6b81"><a href="/tools/pdf/pdf-to-img.html"><span class="ico">📄</span><span><b>PDF to JPG</b><small>Render pages as images</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="pdf" data-id="pdf/img-to-pdf" style="--c:#ff6b81"><a href="/tools/pdf/img-to-pdf.html"><span class="ico">📄</span><span><b>JPG to PDF</b><small>Combine images into PDF</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="pdf" data-id="pdf/pdf-text" style="--c:#ff6b81"><a href="/tools/pdf/pdf-text.html"><span class="ico">📄</span><span><b>Extract Text</b><small>Copy or download text</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="pdf" data-id="pdf/add-page-numbers" style="--c:#ff6b81"><a href="/tools/pdf/add-page-numbers.html"><span class="ico">📄</span><span><b>Page Numbers</b><small>Number every page</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="pdf" data-id="pdf/unlock-pdf" style="--c:#ff6b81"><a href="/tools/pdf/unlock-pdf.html"><span class="ico">📄</span><span><b>Unlock PDF</b><small>Remove password</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="pdf" data-id="pdf/pdf-protect" style="--c:#ff6b81"><a href="/tools/pdf/pdf-protect.html"><span class="ico">📄</span><span><b>Protect PDF</b><small>Add password</small></span></a><button class="star" aria-pressed="false">☆</button></div>
 
-        <div class="stats">
-          <div class="stat-item"><b>41</b><span>Tools</span></div>
-          <div class="stat-item"><b>9</b><span>Categories</span></div>
-          <div class="stat-item"><b>0</b><span>Uploads</span></div>
-          <div class="stat-item"><b>100%</b><span>Private</span></div>
-        </div>
-      </div>
+      <div class="sec-header" data-section="image">🖼️ Image Tools</div>
+      <div class="card" data-cat="image" data-id="image/background-remover" style="--c:#3ff0c9"><a href="/tools/image/background-remover.html"><span class="ico">🖼️</span><span><b>Remove Background</b><small>Cut out with AI</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="image" data-id="image/image-compress" style="--c:#3ff0c9"><a href="/tools/image/image-compress.html"><span class="ico">🖼️</span><span><b>Compress Image</b><small>Make files smaller</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="image" data-id="image/image-resize" style="--c:#3ff0c9"><a href="/tools/image/image-resize.html"><span class="ico">🖼️</span><span><b>Resize Image</b><small>Pixels or percentage</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="image" data-id="image/image-to-text" style="--c:#3ff0c9"><a href="/tools/image/image-to-text.html"><span class="ico">🖼️</span><span><b>Image to Text</b><small>OCR in 17 languages</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="image" data-id="image/image-convert" style="--c:#3ff0c9"><a href="/tools/image/image-convert.html"><span class="ico">🖼️</span><span><b>Convert Image</b><small>PNG, JPG, WebP</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="image" data-id="image/image-crop" style="--c:#3ff0c9"><a href="/tools/image/image-crop.html"><span class="ico">🖼️</span><span><b>Crop Image</b><small>Square, 16:9, custom</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="image" data-id="image/image-base64" style="--c:#3ff0c9"><a href="/tools/image/image-base64.html"><span class="ico">🖼️</span><span><b>Image to Base64</b><small>Encode/decode</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="image" data-id="image/exif" style="--c:#3ff0c9"><a href="/tools/image/exif.html"><span class="ico">🖼️</span><span><b>EXIF Viewer</b><small>View/strip GPS data</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="image" data-id="image/favicon" style="--c:#3ff0c9"><a href="/tools/image/favicon.html"><span class="ico">🖼️</span><span><b>Favicon Gen</b><small>Every size</small></span></a><button class="star" aria-pressed="false">☆</button></div>
 
-      <!-- Right: Widgets / Popular Tools -->
-      <div class="hero-right">
-        <div class="widget">
-          <h3>Most Used Tools</h3>
-          <div class="widget-list">
-            <a href="/tools/pdf/pdf-merge.html" class="widget-item" style="--c:#ff6b81">
-              <span class="ico">📄</span>
-              <span class="txt"><b>Merge PDF</b><small>Combine multiple files</small></span>
-            </a>
-            <a href="/tools/pdf/pdf-editor.html" class="widget-item" style="--c:#ff6b81">
-              <span class="ico">📄</span>
-              <span class="txt"><b>PDF Editor</b><small>Add text & signatures</small></span>
-            </a>
-            <a href="/tools/image/image-compress.html" class="widget-item" style="--c:#3ff0c9">
-              <span class="ico">🖼️</span>
-              <span class="txt"><b>Compress Image</b><small>Reduce file size</small></span>
-            </a>
-            <a href="/tools/calc/gst.html" class="widget-item" style="--c:#b28dff">
-              <span class="ico">🧮</span>
-              <span class="txt"><b>GST Calculator</b><small>Add or remove GST</small></span>
-            </a>
-          </div>
-        </div>
+      <div class="sec-header" data-section="calc">🧮 Calculators</div>
+      <div class="card" data-cat="calc" data-id="calc/percentage" style="--c:#b28dff"><a href="/tools/calc/percentage.html"><span class="ico">🧮</span><span><b>Percentage</b><small>Change and X% of Y</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="calc" data-id="calc/scientific-calculator" style="--c:#b28dff"><a href="/tools/calc/scientific-calculator.html"><span class="ico">🧮</span><span><b>Scientific</b><small>Trig, logs, powers</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="calc" data-id="calc/age" style="--c:#b28dff"><a href="/tools/calc/age.html"><span class="ico">🧮</span><span><b>Age Calculator</b><small>Years, months, days</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="calc" data-id="calc/bmi" style="--c:#b28dff"><a href="/tools/calc/bmi.html"><span class="ico">🧮</span><span><b>BMI Calculator</b><small>Body Mass Index</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="calc" data-id="calc/loan" style="--c:#b28dff"><a href="/tools/calc/loan.html"><span class="ico">🧮</span><span><b>Loan / EMI</b><small>Monthly payment</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="calc" data-id="calc/date-diff" style="--c:#b28dff"><a href="/tools/calc/date-diff.html"><span class="ico">🧮</span><span><b>Date Difference</b><small>Between two dates</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="calc" data-id="calc/compound" style="--c:#b28dff"><a href="/tools/calc/compound.html"><span class="ico">🧮</span><span><b>Compound Int.</b><small>Project growth</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="calc" data-id="calc/gst" style="--c:#b28dff"><a href="/tools/calc/gst.html"><span class="ico">🧮</span><span><b>GST Calculator</b><small>Add or remove GST</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="calc" data-id="calc/tip" style="--c:#b28dff"><a href="/tools/calc/tip.html"><span class="ico">🧮</span><span><b>Tip Splitter</b><small>Calculate tip</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="calc" data-id="calc/calorie" style="--c:#b28dff"><a href="/tools/calc/calorie.html"><span class="ico">🧮</span><span><b>Calorie / TDEE</b><small>Daily energy</small></span></a><button class="star" aria-pressed="false">☆</button></div>
 
-        <div class="widget">
-          <h3>Private by design</h3>
-          <p style="font-size:0.85rem; color:var(--mute); margin:0; line-height:1.5;">Your files are processed inside your browser and never leave your device.</p>
-        </div>
-      </div>
+      <div class="sec-header" data-section="other">✨ More Tools</div>
+      <div class="card" data-cat="text" data-id="text/word-counter" style="--c:#ffc857"><a href="/tools/text/word-counter.html"><span class="ico">✍️</span><span><b>Word Counter</b><small>Words, characters</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="text" data-id="text/case-converter" style="--c:#ffc857"><a href="/tools/text/case-converter.html"><span class="ico">✍️</span><span><b>Case Converter</b><small>UPPER, lower, Title</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="generate" data-id="qrscanner/scan" style="--c:#ff8ad4"><a href="/tools/qrscanner/scan.html"><span class="ico">🔳</span><span><b>QR Scanner</b><small>Camera or image</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="generate" data-id="qrscanner/generate" style="--c:#ff8ad4"><a href="/tools/qrscanner/generate.html"><span class="ico">🔳</span><span><b>QR Generator</b><small>URLs, Wi-Fi, UPI</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="convert" data-id="convert/json-csv" style="--c:#6ee7ff"><a href="/tools/convert/json-csv.html"><span class="ico">🔁</span><span><b>JSON ↔ CSV</b><small>Convert both ways</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="convert" data-id="convert/units-converter" style="--c:#6ee7ff"><a href="/tools/convert/units-converter.html"><span class="ico">🔁</span><span><b>Units Converter</b><small>Length, weight</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="dev" data-id="dev/json-format" style="--c:#6fa8ff"><a href="/tools/dev/json-format.html"><span class="ico">💻</span><span><b>JSON Formatter</b><small>Beautify, minify</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="security" data-id="security/password" style="--c:#ff9f68"><a href="/tools/security/password.html"><span class="ico">🔐</span><span><b>Password Gen</b><small>Strong random</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="finance" data-id="finance/currency-converter" style="--c:#7cf59a"><a href="/tools/finance/currency-converter.html"><span class="ico">💱</span><span><b>Currency</b><small>Live rates</small></span></a><button class="star" aria-pressed="false">☆</button></div>
 
-    </section>
+    </div>
+    <p id="empty" hidden>No tools found. Try another search.</p>
+  </section>
+</main>
 
-    <!-- Tools Grid -->
-    <section id="tools">
-      <div class="tools-header">
-        <h2>Explore Tools</h2>
-        <p id="note" role="status"></p>
-      </div>
+<!-- 3. RIGHT SIDEBAR -->
+<aside class="rightbar">
+  
+  <div class="widget">
+    <h3>Most Used</h3>
+    <div class="widget-list">
+      <a href="/tools/pdf/pdf-merge.html" class="widget-item">
+        <span class="ico">📄</span>
+        <span class="txt"><b>Merge PDF</b><small>Combine files</small></span>
+      </a>
+      <a href="/tools/pdf/pdf-editor.html" class="widget-item">
+        <span class="ico">📄</span>
+        <span class="txt"><b>PDF Editor</b><small>Add text & signatures</small></span>
+      </a>
+      <a href="/tools/image/image-compress.html" class="widget-item">
+        <span class="ico">🖼️</span>
+        <span class="txt"><b>Compress Image</b><small>Reduce file size</small></span>
+      </a>
+      <a href="/tools/calc/gst.html" class="widget-item">
+        <span class="ico">🧮</span>
+        <span class="txt"><b>GST Calculator</b><small>Add or remove GST</small></span>
+      </a>
+    </div>
+  </div>
 
-      <div id="grid" class="grid">
-        
-        <!-- PDF SECTION -->
-        <div class="sec-header" data-section="pdf">📄 PDF Tools</div>
-        <div class="card" data-cat="pdf" data-id="pdf/pdf-editor" style="--c:#ff6b81"><a href="/tools/pdf/pdf-editor.html"><span class="ico">📄</span><span><b>PDF Editor</b><small>Add text, highlights and signatures</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="pdf" data-id="pdf/organize-pdf" style="--c:#ff6b81"><a href="/tools/pdf/organize-pdf.html"><span class="ico">📄</span><span><b>Organize PDF</b><small>Reorder, rotate, delete pages</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="pdf" data-id="pdf/pdf-merge" style="--c:#ff6b81"><a href="/tools/pdf/pdf-merge.html"><span class="ico">📄</span><span><b>Merge PDF</b><small>Combine multiple PDFs</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="pdf" data-id="pdf/pdf-split" style="--c:#ff6b81"><a href="/tools/pdf/pdf-split.html"><span class="ico">📄</span><span><b>Split PDF</b><small>Split by page or range</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="pdf" data-id="pdf/pdf-compress" style="--c:#ff6b81"><a href="/tools/pdf/pdf-compress.html"><span class="ico">📄</span><span><b>Compress PDF</b><small>Reduce PDF size</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="pdf" data-id="pdf/delete-pages" style="--c:#ff6b81"><a href="/tools/pdf/delete-pages.html"><span class="ico">📄</span><span><b>Delete PDF Pages</b><small>Remove unwanted pages</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="pdf" data-id="pdf/pdf-rotate" style="--c:#ff6b81"><a href="/tools/pdf/pdf-rotate.html"><span class="ico">📄</span><span><b>Rotate PDF</b><small>Rotate pages and save</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="pdf" data-id="pdf/pdf-to-img" style="--c:#ff6b81"><a href="/tools/pdf/pdf-to-img.html"><span class="ico">📄</span><span><b>PDF to JPG</b><small>Render pages as images</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="pdf" data-id="pdf/img-to-pdf" style="--c:#ff6b81"><a href="/tools/pdf/img-to-pdf.html"><span class="ico">📄</span><span><b>JPG to PDF</b><small>Combine images into PDF</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="pdf" data-id="pdf/pdf-text" style="--c:#ff6b81"><a href="/tools/pdf/pdf-text.html"><span class="ico">📄</span><span><b>Extract PDF Text</b><small>Copy or download text</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="pdf" data-id="pdf/add-page-numbers" style="--c:#ff6b81"><a href="/tools/pdf/add-page-numbers.html"><span class="ico">📄</span><span><b>Add Page Numbers</b><small>Number every page</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="pdf" data-id="pdf/unlock-pdf" style="--c:#ff6b81"><a href="/tools/pdf/unlock-pdf.html"><span class="ico">📄</span><span><b>Unlock PDF</b><small>Remove password</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="pdf" data-id="pdf/pdf-protect" style="--c:#ff6b81"><a href="/tools/pdf/pdf-protect.html"><span class="ico">📄</span><span><b>Protect PDF</b><small>Add password</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+  <div class="widget">
+    <h3>Trending Now</h3>
+    <div class="widget-list">
+      <a href="/tools/image/background-remover.html" class="widget-item">
+        <span class="ico">🖼️</span>
+        <span class="txt"><b>Remove Background</b><small>AI cutout</small></span>
+      </a>
+      <a href="/tools/security/password.html" class="widget-item">
+        <span class="ico">🔐</span>
+        <span class="txt"><b>Password Generator</b><small>Strong passwords</small></span>
+      </a>
+    </div>
+  </div>
 
-        <!-- IMAGE SECTION -->
-        <div class="sec-header" data-section="image">🖼️ Image Tools</div>
-        <div class="card" data-cat="image" data-id="image/background-remover" style="--c:#3ff0c9"><a href="/tools/image/background-remover.html"><span class="ico">🖼️</span><span><b>Remove Background</b><small>Cut out with AI</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="image" data-id="image/image-compress" style="--c:#3ff0c9"><a href="/tools/image/image-compress.html"><span class="ico">🖼️</span><span><b>Compress Image</b><small>Make files smaller</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="image" data-id="image/image-resize" style="--c:#3ff0c9"><a href="/tools/image/image-resize.html"><span class="ico">🖼️</span><span><b>Resize Image</b><small>Pixels or percentage</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="image" data-id="image/image-to-text" style="--c:#3ff0c9"><a href="/tools/image/image-to-text.html"><span class="ico">🖼️</span><span><b>Image to Text</b><small>OCR in 17 languages</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="image" data-id="image/image-convert" style="--c:#3ff0c9"><a href="/tools/image/image-convert.html"><span class="ico">🖼️</span><span><b>Convert Image</b><small>PNG, JPG, WebP</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="image" data-id="image/image-crop" style="--c:#3ff0c9"><a href="/tools/image/image-crop.html"><span class="ico">🖼️</span><span><b>Crop Image</b><small>Square, 16:9, custom</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="image" data-id="image/image-base64" style="--c:#3ff0c9"><a href="/tools/image/image-base64.html"><span class="ico">🖼️</span><span><b>Image to Base64</b><small>Encode/decode data URLs</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="image" data-id="image/exif" style="--c:#3ff0c9"><a href="/tools/image/exif.html"><span class="ico">🖼️</span><span><b>EXIF Viewer</b><small>View/strip GPS data</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="image" data-id="image/favicon" style="--c:#3ff0c9"><a href="/tools/image/favicon.html"><span class="ico">🖼️</span><span><b>Favicon Generator</b><small>Every size</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+  <div class="widget" style="background:var(--bg);">
+    <h3 style="color:var(--a1)">Private by design</h3>
+    <p style="font-size:0.8rem; color:var(--mute); margin:0; line-height:1.5;">
+      All tools run 100% in your browser. Your files never leave your device, guaranteeing complete privacy.
+    </p>
+  </div>
 
-        <!-- CALCULATORS SECTION -->
-        <div class="sec-header" data-section="calc">🧮 Calculators</div>
-        <div class="card" data-cat="calc" data-id="calc/percentage" style="--c:#b28dff"><a href="/tools/calc/percentage.html"><span class="ico">🧮</span><span><b>Percentage</b><small>Change and X% of Y</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="calc" data-id="calc/scientific-calculator" style="--c:#b28dff"><a href="/tools/calc/scientific-calculator.html"><span class="ico">🧮</span><span><b>Scientific</b><small>Trig, logs, powers</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="calc" data-id="calc/age" style="--c:#b28dff"><a href="/tools/calc/age.html"><span class="ico">🧮</span><span><b>Age Calculator</b><small>Years, months, days</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="calc" data-id="calc/bmi" style="--c:#b28dff"><a href="/tools/calc/bmi.html"><span class="ico">🧮</span><span><b>BMI Calculator</b><small>Body Mass Index</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="calc" data-id="calc/loan" style="--c:#b28dff"><a href="/tools/calc/loan.html"><span class="ico">🧮</span><span><b>Loan / EMI</b><small>Monthly payment</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="calc" data-id="calc/date-diff" style="--c:#b28dff"><a href="/tools/calc/date-diff.html"><span class="ico">🧮</span><span><b>Date Difference</b><small>Between two dates</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="calc" data-id="calc/compound" style="--c:#b28dff"><a href="/tools/calc/compound.html"><span class="ico">🧮</span><span><b>Compound Interest</b><small>Project growth</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="calc" data-id="calc/gst" style="--c:#b28dff"><a href="/tools/calc/gst.html"><span class="ico">🧮</span><span><b>GST Calculator</b><small>Add or remove GST</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="calc" data-id="calc/tip" style="--c:#b28dff"><a href="/tools/calc/tip.html"><span class="ico">🧮</span><span><b>Tip Splitter</b><small>Calculate tip</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="calc" data-id="calc/calorie" style="--c:#b28dff"><a href="/tools/calc/calorie.html"><span class="ico">🧮</span><span><b>Calorie / TDEE</b><small>Daily energy</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+  <div class="sponsor-box">
+    <h4>Your brand here</h4>
+    <p>Reach thousands of daily users.</p>
+    <a href="mailto:admin@nbstudios.co.in">Sponsor</a>
+  </div>
 
-        <!-- OTHERS SECTION -->
-        <div class="sec-header" data-section="other">✨ More Tools</div>
-        <div class="card" data-cat="text" data-id="text/word-counter" style="--c:#ffc857"><a href="/tools/text/word-counter.html"><span class="ico">✍️</span><span><b>Word Counter</b><small>Words, characters</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="text" data-id="text/case-converter" style="--c:#ffc857"><a href="/tools/text/case-converter.html"><span class="ico">✍️</span><span><b>Case Converter</b><small>UPPER, lower, Title</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="generate" data-id="qrscanner/scan" style="--c:#ff8ad4"><a href="/tools/qrscanner/scan.html"><span class="ico">🔳</span><span><b>QR Scanner</b><small>Camera or image</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="generate" data-id="qrscanner/generate" style="--c:#ff8ad4"><a href="/tools/qrscanner/generate.html"><span class="ico">🔳</span><span><b>QR Generator</b><small>URLs, Wi-Fi, UPI</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="convert" data-id="convert/json-csv" style="--c:#6ee7ff"><a href="/tools/convert/json-csv.html"><span class="ico">🔁</span><span><b>JSON ↔ CSV</b><small>Convert both ways</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="convert" data-id="convert/units-converter" style="--c:#6ee7ff"><a href="/tools/convert/units-converter.html"><span class="ico">🔁</span><span><b>Units Converter</b><small>Length, weight</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="dev" data-id="dev/json-format" style="--c:#6fa8ff"><a href="/tools/dev/json-format.html"><span class="ico">💻</span><span><b>JSON Formatter</b><small>Beautify, minify</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="security" data-id="security/password" style="--c:#ff9f68"><a href="/tools/security/password.html"><span class="ico">🔐</span><span><b>Password Gen</b><small>Strong random</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-        <div class="card" data-cat="finance" data-id="finance/currency-converter" style="--c:#7cf59a"><a href="/tools/finance/currency-converter.html"><span class="ico">💱</span><span><b>Currency</b><small>Live rates</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-
-      </div>
-
-      <p id="empty" hidden>No tools found. Try another search.</p>
-    </section>
-
-  </main>
-</div>
+</aside>
 
 <script>
 (function(){
@@ -729,15 +721,11 @@ h1 em{
       if(ok) n++;
     });
 
-    // Hide section headers if all their children are hidden
     headers.forEach(function(h){
       var cat = h.dataset.section;
       var hasVisible = false;
-      
-      // If filtering by specific cat, show that header if there are visible cards
-      // If 'all' or 'fav', check if any card in that category is visible
-      
       var next = h.nextElementSibling;
+      
       while(next && !next.classList.contains('sec-header')){
         if(!next.hidden && next.classList.contains('card')){
           hasVisible = true;
@@ -746,9 +734,7 @@ h1 em{
         next = next.nextElementSibling;
       }
       
-      // Also hide header if the active filter is a specific category and it doesn't match
       if(filter !== 'all' && filter !== 'fav' && filter !== cat) {
-         // Need to map 'text', 'generate', 'convert', 'dev', 'security', 'finance' to 'other' header
          if(!(cat === 'other' && ['text','generate','convert','dev','security','finance'].includes(filter))) {
              hasVisible = false;
          }
@@ -760,14 +746,13 @@ h1 em{
     $('#empty').hidden = n > 0;
   }
 
-  // Sidebar Category Clicks
-  document.querySelectorAll('.nav-btn').forEach(function(btn){
+  document.querySelectorAll('.nav-btn[data-f]').forEach(function(btn){
     btn.addEventListener('click', function(){
       filter = this.dataset.f;
       types = null;
       $('#note').textContent = '';
       
-      document.querySelectorAll('.nav-btn').forEach(function(b){
+      document.querySelectorAll('.nav-btn[data-f]').forEach(function(b){
         b.setAttribute('aria-pressed', b === btn);
       });
       
@@ -793,7 +778,6 @@ h1 em{
     }
   });
 
-  // Favorite toggle
   document.addEventListener('click', function(e){
     var s = e.target.closest('.star');
     if(s){
@@ -806,7 +790,6 @@ h1 em{
     }
   });
 
-  // File Drag & Drop logic
   function suggest(file){
     if(!file) return;
     var n = file.name.toLowerCase(), list = null;
@@ -824,7 +807,7 @@ h1 em{
     }
 
     q.value = '';
-    document.querySelector('[data-f=all]').click();
+    document.querySelector('.nav-btn[data-f="all"]').click();
     types = list;
     show();
 
@@ -857,7 +840,6 @@ h1 em{
     if(f){ e.preventDefault(); suggest(f); }
   });
 
-  // Theme Toggle
   $('#theme').addEventListener('click', function(){
     var r = document.documentElement;
     var t = r.dataset.theme === 'dark' ? 'light' : 'dark';
