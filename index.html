@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free Online Tools - PDF, Image, Text, QR &amp; Calculators | LocalTools</title>
-<meta name="description" content="41 free browser tools for PDFs, images, text, QR codes and calculators. No signup. Your files are processed on your device.">
+<meta name="description" content="70 free browser tools for PDFs, images, text, QR codes and calculators. No signup. Your files are processed on your device.">
 <link rel="canonical" href="https://localtools.co.in/">
 <link rel="sitemap" type="application/xml" href="https://localtools.co.in/sitemap.xml">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -22,7 +22,8 @@
 
 <script>
 (function(){var t;try{t=localStorage.getItem('lt-theme')}catch(e){}
-document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')})();
+document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+try{if(localStorage.getItem('lt-nav')==='closed')document.documentElement.dataset.nav='closed'}catch(e){}})();
 </script>
 
 <style>
@@ -477,6 +478,18 @@ h1 em{
   .drop-btn{order:3;width:100%;text-align:center;margin-top:8px;}
   .drop-plus{order:1;}
 }
+
+/* ---------- sidebar open / close ---------- */
+.brand-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.icon-btn{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:8px;border:1px solid var(--stroke);background:var(--surface);font-size:1.1rem;line-height:1}
+.icon-btn:hover{background:var(--surface-hover)}
+.brand-row .icon-btn{width:30px;height:30px}
+.top-left{display:flex;align-items:center;gap:16px}
+#navOpen{display:none}
+html[data-nav="closed"] #navOpen{display:grid}
+html[data-nav="closed"] .sidebar{display:none}
+html[data-nav="closed"] body{grid-template-columns:minmax(0,1fr) var(--rightbar-w)}
+@media (max-width:1280px){html[data-nav="closed"] body{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -487,14 +500,17 @@ h1 em{
 </div>
 
 <!-- 1. SIDEBAR -->
-<aside class="sidebar">
+<aside class="sidebar" id="sidebar">
   <div class="sidebar-inner">
+    <div class="brand-row">
     <a class="brand" href="/">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14h9"/></svg>
       </span>
       LocalTools
     </a>
+      <button id="navClose" class="icon-btn" type="button" aria-label="Close sidebar" title="Close sidebar">✕</button>
+    </div>
 
     <div class="side-search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
@@ -511,15 +527,15 @@ h1 em{
 
     <div class="side-label">Categories</div>
     <div class="nav-list" role="group" aria-label="Filter by category">
-      <button type="button" class="nav-btn" data-f="all" aria-pressed="true">✨ All Tools <em>41</em></button>
+      <button type="button" class="nav-btn" data-f="all" aria-pressed="true">✨ All Tools <em>70</em></button>
       <button type="button" class="nav-btn" data-f="pdf" aria-pressed="false">📄 PDF <em>13</em></button>
       <button type="button" class="nav-btn" data-f="image" aria-pressed="false">🖼️ Image <em>9</em></button>
       <button type="button" class="nav-btn" data-f="calc" aria-pressed="false">🧮 Calculators <em>10</em></button>
-      <button type="button" class="nav-btn" data-f="text" aria-pressed="false">✍️ Text <em>2</em></button>
+      <button type="button" class="nav-btn" data-f="text" aria-pressed="false">✍️ Text <em>13</em></button>
       <button type="button" class="nav-btn" data-f="generate" aria-pressed="false">🔳 QR Codes <em>2</em></button>
-      <button type="button" class="nav-btn" data-f="convert" aria-pressed="false">🔁 Convert <em>2</em></button>
-      <button type="button" class="nav-btn" data-f="dev" aria-pressed="false">💻 Developer <em>1</em></button>
-      <button type="button" class="nav-btn" data-f="security" aria-pressed="false">🔐 Security <em>1</em></button>
+      <button type="button" class="nav-btn" data-f="convert" aria-pressed="false">🔁 Convert <em>7</em></button>
+      <button type="button" class="nav-btn" data-f="dev" aria-pressed="false">💻 Developer <em>11</em></button>
+      <button type="button" class="nav-btn" data-f="security" aria-pressed="false">🔐 Security <em>4</em></button>
       <button type="button" class="nav-btn" data-f="finance" aria-pressed="false">💱 Finance <em>1</em></button>
     </div>
 
@@ -535,10 +551,13 @@ h1 em{
 <main class="main-content">
   
   <header class="topbar">
+    <div class="top-left">
+    <button id="navOpen" class="icon-btn" type="button" aria-label="Open sidebar" aria-controls="sidebar" title="Open sidebar">☰</button>
     <div class="top-shortcuts">
       <span><kbd>Ctrl K</kbd> search</span>
       <span><kbd>Ctrl O</kbd> open file</span>
       <span><kbd>Ctrl V</kbd> paste</span>
+    </div>
     </div>
     <button id="theme" class="theme-toggle" type="button" aria-label="Toggle theme">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
@@ -549,7 +568,7 @@ h1 em{
   <section class="hero">
     <span class="pill"><i></i> Runs entirely in your browser</span>
     <h1>All your tools.<br><em>None</em> of the uploads.</h1>
-    <p class="hero-sub">41 free tools for PDFs, images, text, calculators and QR codes. No signup, no watermarks — every file is processed right on your device.</p>
+    <p class="hero-sub">70 free tools for PDFs, images, text, calculators and QR codes. No signup, no watermarks — every file is processed right on your device.</p>
     
     <label class="drop" id="drop">
       <span class="drop-plus" aria-hidden="true">+</span>
@@ -562,7 +581,7 @@ h1 em{
     </label>
 
     <div class="stats-grid">
-      <div class="stat-box"><b>41</b><span>Tools Available</span></div>
+      <div class="stat-box"><b>70</b><span>Tools Available</span></div>
       <div class="stat-box"><b>9</b><span>Categories</span></div>
       <div class="stat-box"><b>0</b><span>Signups Required</span></div>
       <div class="stat-box"><b>100%</b><span>Private & Local</span></div>
@@ -615,15 +634,54 @@ h1 em{
       <div class="card" data-cat="calc" data-id="calc/tip" style="--c:#b28dff"><a href="/tools/calc/tip.html"><span class="ico">🧮</span><span><b>Tip Splitter</b><small>Calculate tip</small></span></a><button class="star" aria-pressed="false">☆</button></div>
       <div class="card" data-cat="calc" data-id="calc/calorie" style="--c:#b28dff"><a href="/tools/calc/calorie.html"><span class="ico">🧮</span><span><b>Calorie / TDEE</b><small>Daily energy</small></span></a><button class="star" aria-pressed="false">☆</button></div>
 
-      <div class="sec-header" data-section="other">✨ More Tools</div>
+      <div class="sec-header" data-section="text">✍️ Text Tools</div>
       <div class="card" data-cat="text" data-id="text/word-counter" style="--c:#ffc857"><a href="/tools/text/word-counter.html"><span class="ico">✍️</span><span><b>Word Counter</b><small>Words, characters</small></span></a><button class="star" aria-pressed="false">☆</button></div>
       <div class="card" data-cat="text" data-id="text/case-converter" style="--c:#ffc857"><a href="/tools/text/case-converter.html"><span class="ico">✍️</span><span><b>Case Converter</b><small>UPPER, lower, Title</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-      <div class="card" data-cat="generate" data-id="qrscanner/scan" style="--c:#ff8ad4"><a href="/tools/qrscanner/scan.html"><span class="ico">🔳</span><span><b>QR Scanner</b><small>Camera or image</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-      <div class="card" data-cat="generate" data-id="qrscanner/generate" style="--c:#ff8ad4"><a href="/tools/qrscanner/generate.html"><span class="ico">🔳</span><span><b>QR Generator</b><small>URLs, Wi-Fi, UPI</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="text" data-id="text/remove-duplicate-lines" style="--c:#ffc857"><a href="/tools/text/remove-duplicate-lines.html"><span class="ico">✍️</span><span><b>Remove Duplicate Lines</b><small>Keep unique lines</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="text" data-id="text/sort-lines" style="--c:#ffc857"><a href="/tools/text/sort-lines.html"><span class="ico">✍️</span><span><b>Sort Lines</b><small>A-Z or by length</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="text" data-id="text/find-replace" style="--c:#ffc857"><a href="/tools/text/find-replace.html"><span class="ico">✍️</span><span><b>Find and Replace</b><small>Plain text replace</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="text" data-id="text/lorem-ipsum" style="--c:#ffc857"><a href="/tools/text/lorem-ipsum.html"><span class="ico">✍️</span><span><b>Lorem Ipsum Generator</b><small>Placeholder text</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="text" data-id="text/remove-extra-spaces" style="--c:#ffc857"><a href="/tools/text/remove-extra-spaces.html"><span class="ico">✍️</span><span><b>Remove Extra Spaces</b><small>Tidy pasted text</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="text" data-id="text/reverse-text" style="--c:#ffc857"><a href="/tools/text/reverse-text.html"><span class="ico">✍️</span><span><b>Reverse Text</b><small>Letters, words, lines</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="text" data-id="text/slug-generator" style="--c:#ffc857"><a href="/tools/text/slug-generator.html"><span class="ico">✍️</span><span><b>Slug Generator</b><small>Clean URL slugs</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="text" data-id="text/extract-emails-urls" style="--c:#ffc857"><a href="/tools/text/extract-emails-urls.html"><span class="ico">✍️</span><span><b>Extract Emails and URLs</b><small>Pull out links</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="text" data-id="text/line-numbers" style="--c:#ffc857"><a href="/tools/text/line-numbers.html"><span class="ico">✍️</span><span><b>Add Line Numbers</b><small>Number each line</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="text" data-id="text/morse-code" style="--c:#ffc857"><a href="/tools/text/morse-code.html"><span class="ico">✍️</span><span><b>Morse Code Translator</b><small>Encode and decode</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="text" data-id="text/character-frequency" style="--c:#ffc857"><a href="/tools/text/character-frequency.html"><span class="ico">✍️</span><span><b>Character Frequency</b><small>Count characters</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+
+      <div class="sec-header" data-section="dev">💻 Developer Tools</div>
+      <div class="card" data-cat="dev" data-id="dev/json-format" style="--c:#6fa8ff"><a href="/tools/dev/json-format.html"><span class="ico">💻</span><span><b>JSON Formatter</b><small>Beautify, minify</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="dev" data-id="dev/base64-text" style="--c:#6fa8ff"><a href="/tools/dev/base64-text.html"><span class="ico">💻</span><span><b>Base64 Encode and Decode</b><small>Encode and decode</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="dev" data-id="dev/url-encoder" style="--c:#6fa8ff"><a href="/tools/dev/url-encoder.html"><span class="ico">💻</span><span><b>URL Encoder and Decoder</b><small>Encode and decode</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="dev" data-id="dev/html-entities" style="--c:#6fa8ff"><a href="/tools/dev/html-entities.html"><span class="ico">💻</span><span><b>HTML Entity Encoder</b><small>Escape HTML</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="dev" data-id="dev/jwt-decoder" style="--c:#6fa8ff"><a href="/tools/dev/jwt-decoder.html"><span class="ico">💻</span><span><b>JWT Decoder</b><small>Read token claims</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="dev" data-id="dev/uuid-generator" style="--c:#6fa8ff"><a href="/tools/dev/uuid-generator.html"><span class="ico">💻</span><span><b>UUID Generator</b><small>Random v4 IDs</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="dev" data-id="dev/contrast-checker" style="--c:#6fa8ff"><a href="/tools/dev/contrast-checker.html"><span class="ico">💻</span><span><b>Color Contrast Checker</b><small>WCAG ratio</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="dev" data-id="dev/chmod-calculator" style="--c:#6fa8ff"><a href="/tools/dev/chmod-calculator.html"><span class="ico">💻</span><span><b>Chmod Calculator</b><small>Linux permissions</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="dev" data-id="dev/subnet-calculator" style="--c:#6fa8ff"><a href="/tools/dev/subnet-calculator.html"><span class="ico">💻</span><span><b>IPv4 Subnet Calculator</b><small>IPv4 CIDR</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="dev" data-id="dev/robots-txt" style="--c:#6fa8ff"><a href="/tools/dev/robots-txt.html"><span class="ico">💻</span><span><b>Robots.txt Generator</b><small>Crawler rules</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="dev" data-id="dev/meta-tags" style="--c:#6fa8ff"><a href="/tools/dev/meta-tags.html"><span class="ico">💻</span><span><b>Meta Tag Generator</b><small>SEO and social tags</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+
+      <div class="sec-header" data-section="convert">🔁 Converters</div>
       <div class="card" data-cat="convert" data-id="convert/json-csv" style="--c:#6ee7ff"><a href="/tools/convert/json-csv.html"><span class="ico">🔁</span><span><b>JSON ↔ CSV</b><small>Convert both ways</small></span></a><button class="star" aria-pressed="false">☆</button></div>
       <div class="card" data-cat="convert" data-id="convert/units-converter" style="--c:#6ee7ff"><a href="/tools/convert/units-converter.html"><span class="ico">🔁</span><span><b>Units Converter</b><small>Length, weight</small></span></a><button class="star" aria-pressed="false">☆</button></div>
-      <div class="card" data-cat="dev" data-id="dev/json-format" style="--c:#6fa8ff"><a href="/tools/dev/json-format.html"><span class="ico">💻</span><span><b>JSON Formatter</b><small>Beautify, minify</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="convert" data-id="convert/number-base" style="--c:#6ee7ff"><a href="/tools/convert/number-base.html"><span class="ico">🔁</span><span><b>Number Base Converter</b><small>Binary, hex, decimal</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="convert" data-id="convert/roman-numerals" style="--c:#6ee7ff"><a href="/tools/convert/roman-numerals.html"><span class="ico">🔁</span><span><b>Roman Numeral Converter</b><small>Both directions</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="convert" data-id="convert/unix-timestamp" style="--c:#6ee7ff"><a href="/tools/convert/unix-timestamp.html"><span class="ico">🔁</span><span><b>Unix Timestamp Converter</b><small>Epoch to date</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="convert" data-id="convert/text-binary" style="--c:#6ee7ff"><a href="/tools/convert/text-binary.html"><span class="ico">🔁</span><span><b>Text and Binary Converter</b><small>UTF-8 bytes</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="convert" data-id="convert/color-converter" style="--c:#6ee7ff"><a href="/tools/convert/color-converter.html"><span class="ico">🔁</span><span><b>Color Converter</b><small>HEX, RGB, HSL</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+
+      <div class="sec-header" data-section="security">🔐 Security Tools</div>
       <div class="card" data-cat="security" data-id="security/password" style="--c:#ff9f68"><a href="/tools/security/password.html"><span class="ico">🔐</span><span><b>Password Gen</b><small>Strong random</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="security" data-id="security/file-checksum" style="--c:#ff9f68"><a href="/tools/security/file-checksum.html"><span class="ico">🔐</span><span><b>File Checksum</b><small>SHA hashes</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="security" data-id="security/encrypt-text" style="--c:#ff9f68"><a href="/tools/security/encrypt-text.html"><span class="ico">🔐</span><span><b>Encrypt Text</b><small>AES-256 with password</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+      <div class="card" data-cat="security" data-id="security/hmac-generator" style="--c:#ff9f68"><a href="/tools/security/hmac-generator.html"><span class="ico">🔐</span><span><b>HMAC Generator</b><small>Sign messages</small></span></a><button class="star" aria-pressed="false" aria-label="Favourite">☆</button></div>
+
+      <div class="sec-header" data-section="generate">🔳 QR Codes</div>
+      <div class="card" data-cat="generate" data-id="qrscanner/scan" style="--c:#ff8ad4"><a href="/tools/qrscanner/scan.html"><span class="ico">🔳</span><span><b>QR Scanner</b><small>Camera or image</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+      <div class="card" data-cat="generate" data-id="qrscanner/generate" style="--c:#ff8ad4"><a href="/tools/qrscanner/generate.html"><span class="ico">🔳</span><span><b>QR Generator</b><small>URLs, Wi-Fi, UPI</small></span></a><button class="star" aria-pressed="false">☆</button></div>
+
+      <div class="sec-header" data-section="finance">💱 Finance</div>
       <div class="card" data-cat="finance" data-id="finance/currency-converter" style="--c:#7cf59a"><a href="/tools/finance/currency-converter.html"><span class="ico">💱</span><span><b>Currency</b><small>Live rates</small></span></a><button class="star" aria-pressed="false">☆</button></div>
 
     </div>
@@ -722,7 +780,6 @@ h1 em{
     });
 
     headers.forEach(function(h){
-      var cat = h.dataset.section;
       var hasVisible = false;
       var next = h.nextElementSibling;
       
@@ -734,12 +791,6 @@ h1 em{
         next = next.nextElementSibling;
       }
       
-      if(filter !== 'all' && filter !== 'fav' && filter !== cat) {
-         if(!(cat === 'other' && ['text','generate','convert','dev','security','finance'].includes(filter))) {
-             hasVisible = false;
-         }
-      }
-
       h.hidden = !hasVisible;
     });
 
@@ -772,9 +823,17 @@ h1 em{
     }
   });
 
+  function setNav(open){
+    var r = document.documentElement;
+    if(open) delete r.dataset.nav; else r.dataset.nav = 'closed';
+    try { localStorage.setItem('lt-nav', open ? 'open' : 'closed'); } catch(e){}
+  }
+  $('#navClose').addEventListener('click', function(){ setNav(false); $('#navOpen').focus(); });
+  $('#navOpen').addEventListener('click', function(){ setNav(true); $('#navClose').focus(); });
+
   document.addEventListener('keydown', function(e){
     if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){
-      e.preventDefault(); q.focus(); q.select();
+      e.preventDefault(); setNav(true); q.focus(); q.select();
     }
   });
 
