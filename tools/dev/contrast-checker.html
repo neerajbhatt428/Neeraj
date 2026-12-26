@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color Contrast Checker (WCAG) - Free &amp; Private | LocalTools</title><meta name="description" content="WCAG contrast ratio between two hex colors. Free color contrast checker that runs in your browser: no signup and no uploads.">
+<link rel="canonical" href="https://localtools.co.in/tools/dev/contrast-checker.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Color Contrast Checker (WCAG)"><meta property="og:description" content="WCAG contrast ratio between two hex colors. Free color contrast checker that runs in your browser: no signup and no uploads."><meta property="og:url" content="https://localtools.co.in/tools/dev/contrast-checker.html">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<style>.wrap-wide{max-width:1180px}.masthead a{display:flex;align-items:center;gap:10px}.masthead a.nav-right{display:block}.mark{border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.work{display:grid;grid-template-columns:1fr;gap:20px;margin-top:8px}@media(min-width:900px){.work{grid-template-columns:1fr 1fr}}
+.panel{background:var(--surface);border-radius:var(--radius-lg);padding:var(--pad-y);box-shadow:0 18px 50px -34px rgba(25,23,20,.45);display:flex;flex-direction:column;min-width:0}
+.panel h2{font-size:1.05rem;margin-bottom:4px}.panel label{display:block;margin:14px 0 6px;font-weight:600;font-size:.875rem}.panel label input[type=checkbox]{margin-right:8px;vertical-align:-2px}
+.panel textarea{background:var(--paper);min-height:180px}#out{flex:1;min-height:300px}
+input[type=password],input[type=file]{width:100%;font:inherit;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:10px 12px}
+#err{color:var(--red);margin:10px 0 0;min-height:1.5em;font-weight:500}.badge{display:inline-block;background:var(--blue-soft);color:var(--blue-deep);border-radius:99px;padding:4px 12px;font-size:.8125rem;font-weight:600;margin-bottom:12px}
+.info{display:grid;gap:40px;margin-top:48px}@media(min-width:1000px){.info{grid-template-columns:minmax(0,1fr) 340px}}.info .article{margin:0}.info h2{font-size:1.35rem}aside .related-list li{display:block}aside .related-list a{color:var(--ink);font-weight:600;text-decoration:none}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Color Contrast Checker","url":"https://localtools.co.in/tools/dev/contrast-checker.html","description":"WCAG contrast ratio between two hex colors. Free color contrast checker that runs in your browser: no signup and no uploads.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What ratio do I need?","acceptedAnswer":{"@type":"Answer","text":"AA asks for 4.5:1 for normal text and 3:1 for large text."}},{"@type":"Question","name":"What counts as large text?","acceptedAnswer":{"@type":"Answer","text":"About 18pt, or 14pt bold, and above."}},{"@type":"Question","name":"Does transparency count?","acceptedAnswer":{"@type":"Answer","text":"No. Enter the solid colors as they appear."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://localtools.co.in/"},{"@type":"ListItem","position":2,"name":"Color Contrast Checker","item":"https://localtools.co.in/tools/dev/contrast-checker.html"}]}]</script></head><body>
+<div class="wrap-wide">
+<header class="masthead"><a href="/"><span class="mark" aria-hidden="true">L</span><span class="wordmark">LocalTools</span></a><a class="nav-right" href="/">All tools</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Developer / <span>Color Contrast Checker</span></nav>
+<span class="badge">Runs in your browser</span>
+<h1 class="lede">Color Contrast Checker</h1><p class="sub">WCAG contrast ratio between two hex colors.</p>
+<main class="work">
+<section class="panel"><h2>Input</h2>
+<label for="a">Text color</label><input type="text" id="a" value="#111111">
+<label for="b">Background</label><input type="text" id="b" value="#ffffff">
+<div class="btnrow"><button id="clear" type="button">Clear</button></div>
+<div id="err" role="alert"></div></section>
+<section class="panel"><h2><label for="out" style="margin:0 0 10px;font-size:inherit">Result</label></h2><textarea id="out" readonly spellcheck="false"></textarea>
+<div class="btnrow"><button id="copy" type="button" class="primary">Copy result</button><button id="dl" type="button">Download .txt</button></div></section>
+</main>
+<div class="info"><article class="article">
+<h2>About the Color Contrast Checker</h2><p>Check whether text is readable on its background against WCAG AA and AAA thresholds.</p>
+<h2>When is it useful?</h2><p>Low contrast is hard to read on phones in sunlight and for people with low vision. Check body text, buttons and captions while choosing a palette, before the colors spread through your design.</p>
+<h2>How to use it</h2><p>Enter two hex colors to get the ratio and pass or fail results.</p>
+<h2>Is it private?</h2><p>Yes. Your input is processed by JavaScript on your own device and is not uploaded.</p>
+<h2>Frequently asked questions</h2><div class="faq"><details><summary>What ratio do I need?</summary><p>AA asks for 4.5:1 for normal text and 3:1 for large text.</p></details><details><summary>What counts as large text?</summary><p>About 18pt, or 14pt bold, and above.</p></details><details><summary>Does transparency count?</summary><p>No. Enter the solid colors as they appear.</p></details></div>
+</article>
+<aside><h2>Related tools</h2><ul class="related-list"><li><a href="../dev/chmod-calculator.html">Chmod Calculator</a></li><li><a href="../dev/subnet-calculator.html">IPv4 Subnet Calculator</a></li><li><a href="../dev/robots-txt.html">Robots.txt Generator</a></li><li><a href="../dev/meta-tags.html">Meta Tag Generator</a></li><li><a href="../dev/base64-text.html">Base64 Encode and Decode</a></li></ul></aside></div>
+<footer><a href="/">Home</a> · <a href="/pages/about.html">About</a> · <a href="/pages/privacy.html">Privacy</a></footer>
+</div>
+<div class="toast" id="toast" role="status">Copied</div>
+<script>
+const run=v=>{const L=h=>{let m=h.trim().replace('#','');if(/^[0-9a-f]{3}$/i.test(m))m=[...m].map(c=>c+c).join('');if(!/^[0-9a-f]{6}$/i.test(m))throw Error('Use hex colors such as #1a2b3c.');const [r,g,b]=[0,2,4].map(i=>{const c=parseInt(m.slice(i,i+2),16)/255;return c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};const x=L(v.a),y=L(v.b),r=(Math.max(x,y)+.05)/(Math.min(x,y)+.05),p=n=>r>=n?'Pass':'Fail';return `Ratio ${(Math.floor(r*100)/100).toFixed(2)}:1\nAA normal text: ${p(4.5)}\nAA large text: ${p(3)}\nAAA normal text: ${p(7)}\nAAA large text: ${p(4.5)}`};
+const ids=[["a","text"],["b","text"]],$=id=>document.getElementById(id);
+let seq=0;
+async function update(){const n=++seq,v={};for(const [id,type] of ids)v[id]=type==='checkbox'?$(id).checked:type==='file'?$(id).files[0]:$(id).value;
+try{const r=await run(v);if(n!==seq)return;$('out').value=r;$('err').textContent=''}catch(e){if(n!==seq)return;$('out').value='';$('err').textContent=e.message}}
+for(const [id] of ids){$(id).addEventListener('input',update);$(id).addEventListener('change',update)}update();
+$('clear').onclick=()=>{seq++;for(const [id,type] of ids){const e=$(id);if(type==='textarea'||type==='text'||type==='password'||type==='file')e.value=''}$('out').value='';$('err').textContent=''};
+let tm;const say=m=>{$('toast').textContent=m;$('toast').classList.add('show');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('show'),1600)};
+$('copy').onclick=async()=>{if(!$('out').value)return say('Nothing to copy');try{await navigator.clipboard.writeText($('out').value)}catch{$('out').select();if(!document.execCommand('copy'))return say('Copy failed')}say('Copied')};
+$('dl').onclick=()=>{if(!$('out').value)return say('Nothing to download');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('out').value],{type:'text/plain'}));a.download='contrast-checker.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+</script></body></html>
