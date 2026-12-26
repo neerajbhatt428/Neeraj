@@ -16,9 +16,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%237c8cff'/%3E%3Cpath d='M8 6v12h9' fill='none' stroke='%2305060c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="manifest" href="/manifest.json">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <script>
 (function(){var t;try{t=localStorage.getItem('lt-theme')}catch(e){}
@@ -27,6 +24,18 @@ try{if(localStorage.getItem('lt-nav')==='closed')document.documentElement.datase
 </script>
 
 <style>
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-tight-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-tight-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/inter-tight-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/inter-tight-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/inter-tight-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/inter-tight-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/inter-tight-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/inter-tight-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/inter-tight-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/inter-tight-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/instrument-serif-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
 /* ============================================================
    LocalTools — Dense Dashboard Layout
    ============================================================ */
@@ -490,6 +499,17 @@ html[data-nav="closed"] #navOpen{display:grid}
 html[data-nav="closed"] .sidebar{display:none}
 html[data-nav="closed"] body{grid-template-columns:minmax(0,1fr) var(--rightbar-w)}
 @media (max-width:1280px){html[data-nav="closed"] body{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- compact hero, touch stars, shortcuts ---------- */
+.topbar{margin-bottom:20px}
+.hero{margin-bottom:28px}
+.hero .pill{margin-bottom:10px}
+h1{font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:8px}
+.hero-sub{max-width:70ch;margin-bottom:16px}
+.drop{margin-bottom:0;padding:12px 16px}
+#tools{scroll-margin-top:12px}
+.star:focus-visible{opacity:1}
+@media (hover:none){.star{opacity:1;width:36px;height:36px;top:50%;margin-top:-18px;right:4px}.card a{padding-right:44px}.side-search kbd,.top-shortcuts{display:none}}
 </style>
 </head>
 <body>
@@ -515,14 +535,14 @@ html[data-nav="closed"] body{grid-template-columns:minmax(0,1fr) var(--rightbar-
     <div class="side-search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
       <input id="q" type="search" placeholder="Search everything..." aria-label="Search" autocomplete="off">
-      <kbd>⌘K</kbd>
+      <kbd id="kmod">Ctrl K</kbd>
     </div>
 
     <div class="side-label">Navigation</div>
     <div class="nav-list" style="margin-bottom:12px;">
-      <button class="nav-btn" aria-pressed="true">🏠 Home</button>
-      <button class="nav-btn">🕒 Recent</button>
-      <button class="nav-btn">⭐ Favourites</button>
+      <button type="button" class="nav-btn" data-f="all" data-home aria-pressed="true">🏠 Home</button>
+      <button type="button" class="nav-btn" data-f="recent" aria-pressed="false">🕒 Recent</button>
+      <button type="button" class="nav-btn" data-f="fav" aria-pressed="false">⭐ Favourites</button>
     </div>
 
     <div class="side-label">Categories</div>
@@ -567,7 +587,7 @@ html[data-nav="closed"] body{grid-template-columns:minmax(0,1fr) var(--rightbar-
 
   <section class="hero">
     <span class="pill"><i></i> Runs entirely in your browser</span>
-    <h1>All your tools.<br><em>None</em> of the uploads.</h1>
+    <h1>All your tools. <em>None</em> of the uploads.</h1>
     <p class="hero-sub">70 free tools for PDFs, images, text, calculators and QR codes. No signup, no watermarks — every file is processed right on your device.</p>
     
     <label class="drop" id="drop">
@@ -580,12 +600,6 @@ html[data-nav="closed"] body{grid-template-columns:minmax(0,1fr) var(--rightbar-
       <input id="file" type="file" hidden>
     </label>
 
-    <div class="stats-grid">
-      <div class="stat-box"><b>70</b><span>Tools Available</span></div>
-      <div class="stat-box"><b>9</b><span>Categories</span></div>
-      <div class="stat-box"><b>0</b><span>Signups Required</span></div>
-      <div class="stat-box"><b>100%</b><span>Private & Local</span></div>
-    </div>
   </section>
 
   <section id="tools">
@@ -731,7 +745,7 @@ html[data-nav="closed"] body{grid-template-columns:minmax(0,1fr) var(--rightbar-
   <div class="widget" style="background:var(--bg);">
     <h3 style="color:var(--a1)">Private by design</h3>
     <p style="font-size:0.8rem; color:var(--mute); margin:0; line-height:1.5;">
-      All tools run 100% in your browser. Your files never leave your device, guaranteeing complete privacy.
+      Tools run in your browser and your files are not uploaded. Currency rates need an internet connection.
     </p>
   </div>
 
@@ -754,6 +768,23 @@ html[data-nav="closed"] body{grid-template-columns:minmax(0,1fr) var(--rightbar-
     catch(e){ return []; }
   }
 
+  function getRecent(){
+    try { var r = JSON.parse(localStorage.getItem('lt-recent')); return Array.isArray(r) ? r : []; }
+    catch(e){ return []; }
+  }
+  var recent = getRecent();
+  function remember(e){
+    var a = e.target.closest('a[href*="/tools/"]');
+    if(!a || e.button > 1) return;
+    var m = a.getAttribute('href').match(/\/tools\/(.+)\.html$/);
+    if(!m) return;
+    recent = [m[1]].concat(getRecent().filter(function(x){ return x !== m[1]; })).slice(0, 12);
+    try { localStorage.setItem('lt-recent', JSON.stringify(recent)); } catch(x){}
+  }
+  document.addEventListener('click', remember);
+  document.addEventListener('auxclick', remember);
+  window.addEventListener('pageshow', function(){ recent = getRecent(); show(); });
+
   var fav = getFavs(), filter = 'all', types = null, q = $('#q');
 
   function stars(){
@@ -773,7 +804,7 @@ html[data-nav="closed"] body{grid-template-columns:minmax(0,1fr) var(--rightbar-
     all.forEach(function(c){
       var t = (c.textContent + ' ' + c.dataset.cat + ' ' + c.dataset.id).toLowerCase();
       var ok = words.every(function(w){ return t.indexOf(w) > -1; })
-        && (filter === 'all' || (filter === 'fav' ? fav.indexOf(c.dataset.id) > -1 : c.dataset.cat === filter))
+        && (filter === 'all' || (filter === 'fav' ? fav.indexOf(c.dataset.id) > -1 : filter === 'recent' ? recent.indexOf(c.dataset.id) > -1 : c.dataset.cat === filter))
         && (!types || types.indexOf(c.dataset.id) > -1);
       c.hidden = !ok;
       if(ok) n++;
@@ -794,6 +825,9 @@ html[data-nav="closed"] body{grid-template-columns:minmax(0,1fr) var(--rightbar-
       h.hidden = !hasVisible;
     });
 
+    $('#empty').textContent = !q.value && filter === 'fav' ? 'No favourites yet. Press ☆ on any tool to save it here.'
+      : !q.value && filter === 'recent' ? 'No recent tools yet. Tools you open from this page appear here.'
+      : 'No tools found. Try another search.';
     $('#empty').hidden = n > 0;
   }
 
@@ -804,11 +838,13 @@ html[data-nav="closed"] body{grid-template-columns:minmax(0,1fr) var(--rightbar-
       $('#note').textContent = '';
       
       document.querySelectorAll('.nav-btn[data-f]').forEach(function(b){
-        b.setAttribute('aria-pressed', b === btn);
+        b.setAttribute('aria-pressed', b.dataset.f === filter);
       });
       
       show();
-      if(window.innerWidth < 860) {
+      if(this.hasAttribute('data-home')) {
+        q.value = ''; show(); window.scrollTo({top:0, behavior:'smooth'});
+      } else if(window.innerWidth <= 860 || filter === 'fav' || filter === 'recent') {
         document.getElementById('tools').scrollIntoView({behavior:'smooth'});
       }
     });
@@ -905,6 +941,11 @@ html[data-nav="closed"] body{grid-template-columns:minmax(0,1fr) var(--rightbar-
     r.dataset.theme = t;
     try { localStorage.setItem('lt-theme', t); } catch(e){}
   });
+
+  if(/Mac|iPhone|iPad/.test(navigator.platform)){
+    $('#kmod').textContent = '⌘K';
+    document.querySelectorAll('.top-shortcuts kbd').forEach(function(k){ k.textContent = k.textContent.replace('Ctrl ', '⌘'); });
+  }
 
   stars();
   show();
