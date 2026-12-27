@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attendance Percentage Calculator - Free &amp; Private | LocalTools</title><meta name="description" content="Your attendance and how many classes you need or can miss. Free attendance calculator that runs in your browser: no signup and no uploads.">
+<link rel="canonical" href="https://localtools.co.in/tools/calc/attendance.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Attendance Percentage Calculator"><meta property="og:description" content="Your attendance and how many classes you need or can miss. Free attendance calculator that runs in your browser: no signup and no uploads."><meta property="og:url" content="https://localtools.co.in/tools/calc/attendance.html">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<style>.wrap-wide{max-width:1180px}.masthead a{display:flex;align-items:center;gap:10px}.masthead a.nav-right{display:block}.mark{border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.work{display:grid;grid-template-columns:1fr;gap:20px;margin-top:8px}@media(min-width:900px){.work{grid-template-columns:1fr 1fr}}
+.panel{background:var(--surface);border-radius:var(--radius-lg);padding:var(--pad-y);box-shadow:0 18px 50px -34px rgba(25,23,20,.45);display:flex;flex-direction:column;min-width:0}
+.panel h2{font-size:1.05rem;margin-bottom:4px}.panel label{display:block;margin:14px 0 6px;font-weight:600;font-size:.875rem}.panel label input[type=checkbox]{margin-right:8px;vertical-align:-2px}
+.panel textarea{background:var(--paper);min-height:180px}#out{flex:1;min-height:300px}
+input[type=password],input[type=file],input[type=date],input[type=time],input[type=datetime-local]{width:100%;font:inherit;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:10px 12px}
+#err{color:var(--red);margin:10px 0 0;min-height:1.5em;font-weight:500}.badge{display:inline-block;background:var(--blue-soft);color:var(--blue-deep);border-radius:99px;padding:4px 12px;font-size:.8125rem;font-weight:600;margin-bottom:12px}
+.info{display:grid;gap:40px;margin-top:48px}@media(min-width:1000px){.info{grid-template-columns:minmax(0,1fr) 340px}}.info .article{margin:0}.info h2{font-size:1.35rem}aside .related-list li{display:block}aside .related-list a{color:var(--ink);font-weight:600;text-decoration:none}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Attendance Calculator","url":"https://localtools.co.in/tools/calc/attendance.html","description":"Your attendance and how many classes you need or can miss. Free attendance calculator that runs in your browser: no signup and no uploads.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the percentage found?","acceptedAnswer":{"@type":"Answer","text":"Attended divided by held, times 100."}},{"@type":"Question","name":"Do cancelled classes count?","acceptedAnswer":{"@type":"Answer","text":"Leave them out of both numbers."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://localtools.co.in/"},{"@type":"ListItem","position":2,"name":"Attendance Calculator","item":"https://localtools.co.in/tools/calc/attendance.html"}]}]</script></head><body>
+<div class="wrap-wide">
+<header class="masthead"><a href="/"><span class="mark" aria-hidden="true">L</span><span class="wordmark">LocalTools</span></a><a class="nav-right" href="/">All tools</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Calculators / <span>Attendance Calculator</span></nav>
+<span class="badge">Runs in your browser</span>
+<h1 class="lede">Attendance Calculator</h1><p class="sub">Your attendance and how many classes you need or can miss.</p>
+<main class="work">
+<section class="panel"><h2>Input</h2>
+<label for="a">Classes attended</label><input type="number" id="a" value="30">
+<label for="t">Classes held</label><input type="number" id="t" value="45">
+<label for="g">Required %</label><input type="number" id="g" value="75">
+<div class="btnrow"><button id="clear" type="button">Clear</button></div>
+<div id="err" role="alert"></div></section>
+<section class="panel"><h2><label for="out" style="margin:0 0 10px;font-size:inherit">Result</label></h2><textarea id="out" readonly spellcheck="false"></textarea>
+<div class="btnrow"><button id="copy" type="button" class="primary">Copy result</button><button id="dl" type="button">Download .txt</button></div></section>
+</main>
+<div class="info"><article class="article">
+<h2>About the Attendance Calculator</h2><p>Know your attendance, and how many classes you must attend or may skip to meet a minimum.</p>
+<h2>When is it useful?</h2><p>Plan leave without falling below your college or course requirement.</p>
+<h2>How to use it</h2><p>Enter classes attended, classes held and the required percentage.</p>
+<h2>Is it private?</h2><p>Yes. Your input is processed by JavaScript on your own device and is not uploaded.</p>
+<h2>Frequently asked questions</h2><div class="faq"><details><summary>How is the percentage found?</summary><p>Attended divided by held, times 100.</p></details><details><summary>Do cancelled classes count?</summary><p>Leave them out of both numbers.</p></details></div>
+</article>
+<aside><h2>Related tools</h2><ul class="related-list"><li><a href="../calc/fuel-cost.html">Fuel Cost Calculator</a></li><li><a href="../calc/electricity-bill.html">Electricity Bill Calculator</a></li><li><a href="../calc/time-duration.html">Time Duration Calculator</a></li><li><a href="../calc/due-date.html">Pregnancy Due Date Calculator</a></li><li><a href="../calc/discount.html">Discount Calculator</a></li></ul></aside></div>
+<footer><a href="/">Home</a> · <a href="/pages/about.html">About</a> · <a href="/pages/privacy.html">Privacy</a></footer>
+</div>
+<div class="toast" id="toast" role="status">Copied</div>
+<script>
+const N=(x,n,min=0,max=1e15)=>{const v=String(x).trim()===''?NaN:Number(x);if(!Number.isFinite(v)||v<min||v>max)throw Error(n+': enter a number'+(max<1e15?` from ${min} to ${max}.`:` of at least ${min}.`));return v};
+const F=n=>n.toLocaleString('en-IN',{maximumFractionDigits:2});
+const run=v=>{const a=N(v.a,'Attended'),t=N(v.t,'Held',1),g=N(v.g,'Required %',1,100);if(a>t||!Number.isInteger(a)||!Number.isInteger(t))throw Error('Use whole numbers, with attended not above held.');const o=`Attendance: ${F(a/t*100)}%\n`;if(a*100>=g*t)return o+`You can miss ${Math.floor((a*100-g*t)/g+1e-9)} more classes.`;if(g===100)return o+'100% can no longer be reached.';return o+`Attend the next ${Math.ceil((g*t-a*100)/(100-g)-1e-9)} classes in a row.`};
+const ids=[["a","number"],["t","number"],["g","number"]],$=id=>document.getElementById(id);
+let seq=0;
+async function update(){const n=++seq,v={};for(const [id,type] of ids)v[id]=type==='checkbox'?$(id).checked:type==='file'?$(id).files[0]:$(id).value;
+try{const r=await run(v);if(n!==seq)return;$('out').value=r;$('err').textContent=''}catch(e){if(n!==seq)return;$('out').value='';$('err').textContent=e.message}}
+for(const [id] of ids){$(id).addEventListener('input',update);$(id).addEventListener('change',update)}update();
+$('clear').onclick=()=>{seq++;for(const [id,type] of ids){const e=$(id);if(type!=='select'&&type!=='checkbox')e.value=''}$('out').value='';$('err').textContent=''};
+let tm;const say=m=>{$('toast').textContent=m;$('toast').classList.add('show');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('show'),1600)};
+$('copy').onclick=async()=>{if(!$('out').value)return say('Nothing to copy');try{await navigator.clipboard.writeText($('out').value)}catch{$('out').select();if(!document.execCommand('copy'))return say('Copy failed')}say('Copied')};
+$('dl').onclick=()=>{if(!$('out').value)return say('Nothing to download');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('out').value],{type:'text/plain'}));a.download='attendance.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+</script></body></html>
