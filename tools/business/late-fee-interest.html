@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Late Fee and Interest Calculator - Free &amp; Private | LocalTools</title><meta name="description" content="Interest on an overdue payment. Free late fee and interest calculator that runs in your browser: no signup and no uploads.">
+<link rel="canonical" href="https://localtools.co.in/tools/business/late-fee-interest.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Late Fee and Interest Calculator"><meta property="og:description" content="Interest on an overdue payment. Free late fee and interest calculator that runs in your browser: no signup and no uploads."><meta property="og:url" content="https://localtools.co.in/tools/business/late-fee-interest.html">
+<link rel="stylesheet" href="../../assets/css/tool.css"><link rel="stylesheet" href="../../assets/css/biz.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Late Fee and Interest Calculator","url":"https://localtools.co.in/tools/business/late-fee-interest.html","description":"Interest on an overdue payment. Free late fee and interest calculator that runs in your browser: no signup and no uploads.","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What rate can I charge?","acceptedAnswer":{"@type":"Answer","text":"Use the rate in your agreement. Some small-enterprise dues have statutory rates."}},{"@type":"Question","name":"Is interest compounded?","acceptedAnswer":{"@type":"Answer","text":"No, this uses simple interest on a 365-day year."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://localtools.co.in/"},{"@type":"ListItem","position":2,"name":"Late Fee and Interest Calculator","item":"https://localtools.co.in/tools/business/late-fee-interest.html"}]}]</script>
+<script>(function(){var d=document.documentElement,t,n;try{t=localStorage.getItem('lt-theme');n=localStorage.getItem('lt-nav')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(n==='closed')d.dataset.nav='closed'})()</script>
+</head><body class="biz">
+<aside class="side" id="side">
+<div class="brand-row"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14h9"/></svg></span>LocalTools</a><button id="navClose" class="icon-btn" type="button" aria-label="Close sidebar" title="Close sidebar">✕</button></div>
+<a class="back" href="/">← All tools</a>
+<nav class="nav" aria-label="Business tools"><span class="grp">Billing</span><a href="invoice-generator.html">Invoice</a><a href="quotation-maker.html">Quotation</a><a href="proforma-invoice.html">Proforma Invoice</a><a href="payment-receipt.html">Payment Receipt</a><a href="purchase-order.html">Purchase Order</a><a href="delivery-challan.html">Delivery Challan</a><a href="credit-debit-note.html">Credit and Debit Note</a><a href="packing-slip.html">Packing Slip</a><a href="upi-qr.html">UPI Payment QR</a><a href="amount-in-words.html">Amount in Words</a><span class="grp">Tax and compliance</span><a href="gstin-checker.html">GSTIN Format Checker</a><a href="tds-calculator.html">TDS</a><a href="late-fee-interest.html" aria-current="page">Late Fee and Interest</a><span class="grp">Pricing and finance</span><a href="markup-calculator.html">Markup</a><a href="marketplace-fee-calculator.html">Marketplace Fee</a><a href="unit-cost-pricing.html">Unit Cost and Pricing</a><a href="depreciation-calculator.html">Depreciation</a><a href="working-capital.html">Working Capital</a><a href="startup-runway.html">Startup Runway</a><span class="grp">HR and staff</span><a href="payslip-generator.html">Payslip</a><a href="timesheet-calculator.html">Timesheet</a><a href="gratuity-calculator.html">Gratuity</a><span class="grp">Documents</span><a href="offer-letter.html">Offer Letter</a><a href="experience-letter.html">Experience Letter</a><a href="letterhead-maker.html">Letterhead</a><a href="nda-template.html">NDA Template Filler</a><a href="meeting-minutes.html">Meeting Minutes</a><span class="grp">Marketing</span><a href="email-signature.html">Email Signature</a><a href="utm-builder.html">UTM Link Builder</a><a href="whatsapp-link.html">WhatsApp Link</a><a href="ad-roas-calculator.html">Ad ROAS and CPM</a><span class="grp">Planning</span><a href="swot-canvas.html">SWOT and Business Model Canvas</a></nav>
+<div class="side-foot"><a href="/pages/about.html">About</a><a href="/pages/privacy.html">Privacy</a></div>
+</aside>
+<div class="main">
+<header class="top">
+<button id="navOpen" class="icon-btn" type="button" aria-label="Open sidebar" title="Open sidebar">☰</button>
+<div class="title"><h1>Late Fee and Interest <em>Calculator</em></h1><p>Interest on an overdue payment.</p></div>
+<span class="pill"><i></i>Runs in your browser</span>
+<button id="theme" class="icon-btn" type="button" aria-label="Toggle theme" title="Light / dark">◐</button>
+</header>
+<main class="work">
+<section class="box formbox"><header><b>Details</b><button type="button" id="clear">Clear</button></header><form id="form" autocomplete="off"></form><div id="err" role="alert"></div></section>
+<section class="box"><header><b>Result</b><button type="button" id="copy" class="primary">Copy</button></header><div id="view" aria-live="polite"></div></section>
+</main>
+<div class="below">
+<div class="info"><article><h2>About the Late Fee and Interest Calculator</h2><p>Work out simple interest and a flat fee on a late invoice.</p><h2>How to use it</h2><p>Enter the amount, agreed rate and dates.</p><h2>Is it private?</h2><p>Yes. What you type is processed on your own device and is not uploaded. Nothing is saved after you close the page.</p><h2>Frequently asked questions</h2><div class="faq"><details><summary>What rate can I charge?</summary><p>Use the rate in your agreement. Some small-enterprise dues have statutory rates.</p></details><details><summary>Is interest compounded?</summary><p>No, this uses simple interest on a 365-day year.</p></details></div></article>
+<aside><h2>Related tools</h2><ul class="related-list"><li><a href="gstin-checker.html">GSTIN Format Checker</a></li><li><a href="tds-calculator.html">TDS Calculator</a></li><li><a href="invoice-generator.html">Invoice Generator</a></li><li><a href="quotation-maker.html">Quotation Maker</a></li><li><a href="proforma-invoice.html">Proforma Invoice Maker</a></li></ul></aside></div>
+<footer><a href="/">Home</a> · <a href="/pages/about.html">About</a> · <a href="/pages/privacy.html">Privacy</a></footer>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>// shared helpers, inlined into every page
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const br=s=>esc(s).replace(/\n/g,'<br>');
+const num=(x,label,min=0)=>{const n=x===''||x==null?0:Number(x);if(!Number.isFinite(n)||n<min)throw Error(label+' must be '+min+' or more.');return n};
+const F=n=>Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const R=n=>(n<0?'-₹':'₹')+F(Math.abs(n));
+const D=s=>s?new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'';
+function words(n,sys){
+ const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],t=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+ const two=x=>x<20?a[x]:t[x/10|0]+(x%10?' '+a[x%10]:'');
+ const three=x=>(x>99?a[x/100|0]+' Hundred'+(x%100?' ':''):'')+two(x%100);
+ const go=x=>{if(sys==='International'){const u=[[1e9,'Billion'],[1e6,'Million'],[1e3,'Thousand']];for(const [v,w] of u)if(x>=v)return go(Math.floor(x/v))+' '+w+(x%v?' '+go(x%v):'');return three(x)}
+  const u=[[1e7,'Crore'],[1e5,'Lakh'],[1e3,'Thousand']];for(const [v,w] of u)if(x>=v)return go(Math.floor(x/v))+' '+w+(x%v?' '+go(x%v):'');return three(x)};
+ const p=Math.round(n*100),r=Math.floor(p/100),c=p%100;
+ return (r?go(r):'Zero')+(c?' and '+two(c)+' Paise':'')}
+const inr=(n,sys)=>'Rupees '+words(n,sys)+' Only';
+const kv=a=>'<table class="kv">'+a.map(([k,v,s])=>`<tr${s?' class="strong"':''}><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')+'</table>';
+const tbl=(head,rows)=>'<table class="grid"><thead><tr>'+head.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
+const used=rows=>rows.filter(r=>Object.entries(r).some(([k,v])=>k!=='gst'&&k!=='qty'&&v!==''));
+const paper=h=>'<div class="paper">'+h+'</div>';
+const head=(v,title,meta)=>`<div class="dhead"><div><h2>${esc(v.biz)||'<span class="ph">Your business name</span>'}</h2><p>${br(v.addr)}</p>${v.gstin?`<p>GSTIN: ${esc(v.gstin)}</p>`:''}</div><div class="right"><h3>${esc(title)}</h3>${meta.filter(m=>m[1]).map(([k,x])=>`<p>${esc(k)}: <b>${esc(x)}</b></p>`).join('')}</div></div>`;
+const party=(label,v)=>`<div class="party"><small>${esc(label)}</small><b>${esc(v.to)||'<span class="ph">Name</span>'}</b><p>${br(v.toaddr)}</p>${v.togstin?`<p>GSTIN: ${esc(v.togstin)}</p>`:''}</div>`;
+const sign=name=>`<div class="sign"><span>For ${esc(name)||'________'}</span><b>Authorised signatory</b></div>`;
+function money(v){ // line items with GST
+ let tax=0,gst=0;const rows=used(v.items).map((r,i)=>{const q=num(r.qty,'Quantity'),p=num(r.rate,'Rate'),g=num(r.gst,'GST %'),base=Math.round(q*p*100)/100;tax+=base;gst+=base*g/100;return [i+1,r.desc,r.hsn,q,F(p),g+'%',F(base)]});
+ gst=Math.round(gst*100)/100;const total=Math.round((tax+gst)*100)/100;
+ const split=v.supply==='Other state (IGST)'?[['IGST',R(gst)]]:[['CGST',R(Math.round(gst/2*100)/100)],['SGST',R(Math.round((gst-Math.round(gst/2*100)/100)*100)/100)]];
+ return {total,html:tbl(['#','Description','HSN/SAC','Qty','Rate','GST','Amount'],rows)+`<div class="totals">${kv([['Taxable value',R(tax)],...split,['Total',R(total),1]])}</div><p class="words">${inr(total)}</p>`}}
+const notes=(v,l)=>v.notes?`<div class="notes"><small>${l||'Notes'}</small><p>${br(v.notes)}</p></div>`:'';
+const letter=0,FIELDS=[{"k":"p","l":"Overdue amount (₹)","t":"number","v":"50000"},{"k":"r","l":"Interest rate (% a year)","t":"number","v":"18"},{"k":"due","l":"Due date","t":"date","today":1},{"k":"paid","l":"Payment date","t":"date","today":1},{"k":"flat","l":"Flat late fee (₹)","t":"number","v":"0"}],RICH=false;const RUN=v=>{const p=num(v.p,'Amount'),r=num(v.r,'Rate'),f=num(v.flat,'Late fee');if(!v.due||!v.paid)throw Error('Choose both dates.');const d=Math.max(0,Math.round((Date.parse(v.paid)-Date.parse(v.due))/864e5)),i=p*r/100*d/365,fee=d?f:0;return kv([['Days late',d],['Interest',R(i)],['Late fee',R(fee)],['Total due',R(p+i+fee),1]])};
+// page runtime: builds the form from FIELDS, renders RUN(values) into #view
+const $=id=>document.getElementById(id),el=(t,p={})=>Object.assign(document.createElement(t),p);
+const files={},today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+function input(type,val){const e=el(type==='textarea'?'textarea':'input');if(type!=='textarea')e.type=type;if(type==='number'){e.min=0;e.step='any'}e.value=val??'';return e}
+function build(){const form=$('form');form.textContent='';for(const f of FIELDS){
+ const box=el('div',{className:'f'+(f.t==='textarea'||f.t==='rows'?' full':'')});box.dataset.k=f.k;
+ box.classList.toggle('full',['textarea','rows','checkbox'].includes(f.t));
+ if(f.t==='checkbox'){const e=el('input',{type:'checkbox',id:'f_'+f.k});const l=el('label',{className:'chk'});l.append(e,' '+f.l);box.append(l);form.append(box);continue}
+ if(f.t==='rows'){box.append(el('span',{className:'lab',textContent:f.l}));const list=el('div',{className:'rows'});
+  const addRow=()=>{const r=el('div',{className:'row'});for(const [k,l,type='text',def=''] of f.cols){const i=input(type,def);i.dataset.c=k;i.placeholder=l;i.setAttribute('aria-label',l);const w=el('label',{className:'c-'+k});w.append(el('small',{textContent:l}),i);r.append(w)}
+   const x=el('button',{type:'button',className:'x',textContent:'✕',title:'Remove row'});x.setAttribute('aria-label','Remove row');x.onclick=()=>{r.remove();update()};r.append(x);list.append(r)};
+  addRow();const b=el('button',{type:'button',className:'add',textContent:'+ Add row'});b.onclick=()=>{addRow();update()};box.append(list,b);form.append(box);continue}
+ const id='f_'+f.k;box.append(el('label',{htmlFor:id,textContent:f.l}));let e;
+ if(f.t==='select'){e=el('select');f.o.forEach((o,i)=>e.add(new Option(f.names?f.names[i]:o,o)));e.value=f.v}
+ else if(f.t==='file'){e=el('input',{type:'file',accept:'image/png,image/jpeg,image/webp,image/gif,image/svg+xml'});e.onchange=()=>{const file=e.files[0];if(!file){delete files[f.k];return update()}const rd=new FileReader();rd.onload=()=>{files[f.k]=rd.result;update()};rd.readAsDataURL(file)}}
+ else{e=input(f.t,f.today?today():f.v);if(f.ph)e.placeholder=f.ph;if(f.tall)e.rows=8}
+ e.id=id;box.append(e);form.append(box)}}
+function values(){const v={};for(const f of FIELDS){const box=document.querySelector(`.f[data-k="${f.k}"]`);if(f.when)box.hidden=$('f_'+f.when[0]).value!==f.when[1];
+ if(f.enable){const off=!$('f_'+f.enable).checked;$('f_'+f.k).disabled=off;box.classList.toggle('off',off)}
+ if(f.t==='checkbox'){v[f.k]=$('f_'+f.k).checked;continue}
+ if(f.t==='rows')v[f.k]=[...box.querySelectorAll('.row')].map(r=>Object.fromEntries([...r.querySelectorAll('[data-c]')].map(i=>[i.dataset.c,i.value])));
+ else v[f.k]=f.t==='file'?files[f.k]||'':$('f_'+f.k).value}return v}
+function update(){try{$('view').innerHTML=RUN(values());$('err').textContent=''}catch(e){$('view').innerHTML='';$('err').textContent=e.message}}
+let tm;const say=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),1600)};
+build();update();
+$('form').addEventListener('input',update);$('form').addEventListener('change',update);$('form').onsubmit=e=>e.preventDefault();
+$('clear').onclick=()=>{for(const k in files)delete files[k];build();for(const e of $('form').querySelectorAll('input,textarea'))if(e.type!=='date')e.value='';update()};
+if($('print'))$('print').onclick=()=>{if(!$('view').querySelector('.paper,table,.result'))return say('Nothing to print yet');window.print()};
+if($('copy'))$('copy').onclick=async()=>{const sig=$('sig'),n=$('view').querySelector('.result')||(RICH?sig:$('view'));if(!n||!n.innerText.trim())return say('Nothing to copy');
+ try{if(RICH&&window.ClipboardItem)await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([sig.outerHTML],{type:'text/html'}),'text/plain':new Blob([sig.innerText],{type:'text/plain'})})]);else await navigator.clipboard.writeText(n.innerText)}
+ catch{const r=document.createRange();r.selectNodeContents(n);getSelection().removeAllRanges();getSelection().addRange(r);if(!document.execCommand('copy'))return say('Copy failed')}say('Copied')};
+if($('png'))$('png').onclick=()=>{const i=$('qrimg');if(!i)return say('No QR yet');el('a',{href:i.src,download:'upi-qr.gif'}).click()};
+const cur=document.querySelector('.nav [aria-current]'),side=$('side');if(cur&&side.offsetParent&&cur.offsetTop>side.clientHeight-60)side.scrollTop=cur.offsetTop-side.clientHeight/2;
+</script>
+<script>(function(){var d=document.documentElement,q=function(i){return document.getElementById(i)},save=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+q('theme').onclick=function(){d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';save('lt-theme',d.dataset.theme)};
+q('navClose').onclick=function(){d.dataset.nav='closed';save('lt-nav','closed');q('navOpen').focus()};
+q('navOpen').onclick=function(){delete d.dataset.nav;save('lt-nav','open');q('navClose').focus()}})()</script>
+</body></html>
