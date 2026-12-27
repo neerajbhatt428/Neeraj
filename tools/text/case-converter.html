@@ -1,20 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Case Converter — UPPER, lower, Title, camelCase & More</title>
 <meta name="description" content="Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and more. Live preview of every case. Free, private, runs entirely in your browser.">
-<link rel="canonical" href="https://localtools.co.in/tools/text/case-converter.html">
-<link rel="sitemap" type="application/xml" href="https://localtools.co.in/sitemap.xml">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#1B4DFF">
-
 <meta property="og:type" content="website">
 <meta property="og:title" content="Case Converter — UPPER, lower, Title, camelCase & More">
 <meta property="og:description" content="Convert text case instantly in your browser. 17 transformations with live preview.">
 <meta property="og:url" content="https://localtools.co.in/tools/text/case-converter.html">
-
+<link rel="canonical" href="https://localtools.co.in/tools/text/case-converter.html">
+<link rel="sitemap" type="application/xml" href="https://localtools.co.in/sitemap.xml">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -66,259 +63,25 @@
   ]
 }
 </script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/base.css">
-
-<style>
-/* ============================================================
-   Case Converter — page-specific styles
-   ============================================================ */
-
-/* Compact stats bar */
-.cc-bar{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:1px;
-  background:var(--line);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  overflow:hidden;
-  margin:0 0 10px;
-}
-.cc-bar-cell{
-  background:var(--surface);
-  padding:10px 12px;
-}
-.cc-bar-cell .n{
-  font-family:var(--display);
-  font-weight:700;
-  font-size:1.25rem;
-  letter-spacing:-.02em;
-  line-height:1;
-  margin:0 0 3px;
-}
-.cc-bar-cell .l{
-  font-family:var(--mono);
-  font-size:.625rem;
-  text-transform:uppercase;
-  letter-spacing:.05em;
-  color:var(--muted);
-  margin:0;
-}
-
-/* Editor */
-.cc-editor{
-  position:relative;
-  margin:0 0 10px;
-}
-.cc-editor textarea{
-  width:100%;
-  min-height:150px;
-  font-family:var(--sans);
-  font-size:1rem;
-  line-height:1.6;
-  padding:14px 16px 34px;
-  border:1px solid var(--line);
-  background:var(--surface);
-  color:var(--ink);
-  border-radius:var(--radius);
-  outline:none;
-  resize:vertical;
-  transition:border-color .15s ease,box-shadow .15s ease;
-}
-.cc-editor textarea:focus{
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px rgba(27,77,255,.12);
-}
-.cc-editor textarea::placeholder{color:var(--muted);opacity:.7;}
-
-.cc-badge{
-  position:absolute;
-  right:10px;
-  bottom:8px;
-  font-family:var(--mono);
-  font-size:.6875rem;
-  color:var(--muted);
-  background:rgba(255,255,255,.92);
-  padding:3px 9px;
-  border-radius:100px;
-  border:1px solid var(--line);
-  pointer-events:none;
-}
-
-/* Action row */
-.cc-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:0 0 14px;
-}
-.cc-actions button{font-size:.875rem;padding:9px 13px}
-
-/* Case buttons */
-.cc-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
-  gap:6px;
-  margin:0 0 22px;
-}
-.cc-grid button{
-  font-size:.8125rem;
-  padding:9px 12px;
-  justify-content:center;
-}
-
-/* ============================================================
-   Live preview panel
-   ============================================================ */
-.cc-preview{
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  background:var(--surface);
-  overflow:hidden;
-  margin:0 0 22px;
-}
-.cc-preview-head{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:12px;
-  padding:14px 16px;
-  border-bottom:1px solid var(--line);
-}
-.cc-preview-head h2{
-  font-family:var(--display);
-  font-weight:700;
-  font-size:1.0625rem;
-  letter-spacing:-.01em;
-  margin:0;
-}
-.cc-preview-head .hint{
-  font-family:var(--mono);
-  font-size:.6875rem;
-  text-transform:uppercase;
-  letter-spacing:.06em;
-  color:var(--muted);
-}
-
-.cc-preview-row{
-  display:grid;
-  grid-template-columns:130px 1fr auto;
-  gap:12px;
-  align-items:center;
-  padding:10px 16px;
-  border:0;
-  border-bottom:1px solid var(--line);
-  background:transparent;
-  text-align:left;
-  font:inherit;
-  cursor:pointer;
-  transition:background .12s ease;
-  width:100%;
-}
-.cc-preview-row:last-child{border-bottom:0}
-.cc-preview-row:hover{background:#FBFBF8}
-.cc-preview-row:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
-
-.cc-preview-label{
-  font-family:var(--mono);
-  font-size:.6875rem;
-  text-transform:uppercase;
-  letter-spacing:.05em;
-  color:var(--muted);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.cc-preview-text{
-  font-family:var(--mono);
-  font-size:.8125rem;
-  color:var(--ink);
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-  min-width:0;
-}
-.cc-preview-empty{
-  color:var(--muted);
-  font-style:italic;
-  opacity:.6;
-}
-.cc-preview-copy{
-  font-family:var(--mono);
-  font-size:.6875rem;
-  color:var(--blue);
-  text-transform:uppercase;
-  letter-spacing:.05em;
-  padding:3px 8px;
-  border-radius:4px;
-  border:1px solid transparent;
-  transition:background .12s ease,border-color .12s ease;
-  white-space:nowrap;
-}
-.cc-preview-row:hover .cc-preview-copy{
-  background:rgba(27,77,255,.08);
-  border-color:rgba(27,77,255,.2);
-}
-
-@media(max-width:560px){
-  .cc-preview-row{
-    grid-template-columns:1fr auto;
-    gap:6px;
-    padding:12px 14px;
-  }
-  .cc-preview-text{
-    grid-column:1 / -1;
-    white-space:normal;
-    word-break:break-word;
-    font-size:.75rem;
-    max-height:3.6em;
-    overflow:hidden;
-    line-height:1.5;
-  }
-}
-
-/* Toast fallback */
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
-  background:var(--ink);color:#fff;padding:10px 18px;border-radius:100px;
-  font-size:.875rem;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:200}
-.toast.show{opacity:1}
-
-@media(max-width:600px){
-  .cc-editor textarea{min-height:120px;font-size:.9375rem}
-  .cc-bar-cell .n{font-size:1.0625rem}
-}
-</style>
-</head>
-<body>
-<div class="wrap">
-
-  <header class="masthead">
-    <a href="../../index.html" style="display:flex;align-items:center;gap:10px">
-      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="#14161A" d="M2 2h9v9H2V2zm2 2v5h5V4H4z"/>
-        <path fill="#14161A" d="M13 2h9v9h-9V2zm2 2v5h5V4h-5z"/>
-        <path fill="#14161A" d="M2 13h9v9H2v-9zm2 2v5h5v-5H4z"/>
-        <path fill="#1B4DFF" d="M5.5 5.5h2v2h-2zm11 0h2v2h-2zm-11 11h2v2h-2z"/>
-        <path fill="#14161A" d="M13 13h3v3h-3zm6 0h3v3h-3zm-6 6h3v3h-3zm6 0h3v3h-3zm-3-3h3v3h-3z"/>
-      </svg>
-      <span class="wordmark">LocalTools</span>
-    </a>
-    <a href="/" class="nav-right">Home →</a>
-  </header>
-
-  <nav class="crumbs" aria-label="Breadcrumb">
-    <a href="../../index.html">Home</a> › <a href="../index.html">Tools</a> › <span>Case Converter</span>
-  </nav>
-
-  <h1 class="lede">Case Converter</h1>
-  <p class="sub">Convert text between 17 different cases — UPPERCASE, lowercase, Title Case, camelCase, snake_case and more. Every transformation is previewed live below.</p>
-
-  <!-- ================= STATS BAR ================= -->
-  <div class="cc-bar">
+<link rel="stylesheet" href="../../assets/css/tool.css">
+<script>(function(){var d=document.documentElement,t,n;try{t=localStorage.getItem('lt-theme');n=localStorage.getItem('lt-nav')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(n==='closed')d.dataset.nav='closed'})()</script>
+</head><body class="rich case-converter">
+<aside class="side" id="side">
+<div class="brand-row"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14h9"/></svg></span>LocalTools</a><button id="navClose" class="icon-btn" type="button" aria-label="Close sidebar" title="Close sidebar">✕</button></div>
+<a class="back" href="/">← All tools</a>
+<div class="side-label">Text tools</div>
+<nav class="nav" aria-label="Text tools"><a href="word-counter.html">Word Counter</a><a href="case-converter.html" aria-current="page">Case Converter</a><a href="remove-duplicate-lines.html">Remove Duplicate Lines</a><a href="remove-extra-spaces.html">Remove Extra Spaces</a><a href="sort-lines.html">Sort Lines</a><a href="find-replace.html">Find and Replace</a><a href="line-numbers.html">Add Line Numbers</a><a href="reverse-text.html">Reverse Text</a><a href="extract-emails-urls.html">Extract Emails &amp; URLs</a><a href="character-frequency.html">Character Frequency</a><a href="readability-score.html">Readability Score</a><a href="slug-generator.html">Slug Generator</a><a href="fancy-text.html">Fancy Text</a><a href="lorem-ipsum.html">Lorem Ipsum</a><a href="morse-code.html">Morse Code</a></nav>
+<div class="side-foot"><a href="/pages/about.html">About</a><a href="/pages/privacy.html">Privacy</a></div>
+</aside>
+<div class="main">
+<header class="top">
+<button id="navOpen" class="icon-btn" type="button" aria-label="Open sidebar" title="Open sidebar">☰</button>
+<div class="title"><h1>Case <em>Converter</em></h1><p>Convert text between 17 different cases — UPPERCASE, lowercase, Title Case, camelCase, snake_case and more. Every transformation is previewed live below.</p></div>
+<span class="pill"><i></i>Runs in your browser</span>
+<button id="theme" class="icon-btn" type="button" aria-label="Toggle theme" title="Light / dark">◐</button>
+</header>
+<main class="work">
+<section class="col"><div class="cc-bar">
     <div class="cc-bar-cell">
       <p class="n" id="statChars">0</p>
       <p class="l">Characters</p>
@@ -333,13 +96,11 @@
     </div>
   </div>
 
-  <!-- ================= EDITOR ================= -->
   <div class="cc-editor">
     <textarea id="input" placeholder="Paste or type your text here…" spellcheck="false" autocomplete="off"></textarea>
     <span class="cc-badge" id="charBadge">0 chars</span>
   </div>
 
-  <!-- ================= ACTIONS ================= -->
   <div class="cc-actions">
     <button class="primary" id="copyBtn">Copy text</button>
     <button id="uploadBtn">Upload file</button>
@@ -349,11 +110,7 @@
     <input type="file" id="fileInput" accept=".txt,.md,.csv,.log,text/plain" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">
   </div>
 
-  <!-- ================= CASE BUTTONS ================= -->
-  <div class="cc-grid" id="caseGrid"></div>
-
-  <!-- ================= LIVE PREVIEW ================= -->
-  <div class="cc-preview">
+  <div class="cc-grid" id="caseGrid"></div></section><section class="col scroll card"><div class="cc-preview">
     <div class="cc-preview-head">
       <h2>Live preview</h2>
       <span class="hint">Click any row to copy</span>
@@ -361,8 +118,10 @@
     <div id="previewRows"></div>
   </div>
 
-  <!-- ================= ARTICLE ================= -->
-  <article class="article">
+  </section>
+</main>
+<div class="below">
+<div class="info one"><article class="article">
     <h2>How to use the case converter</h2>
     <p>Paste your text into the box above. Two ways to work with it:</p>
     <ul>
@@ -422,21 +181,11 @@
       <li><div class="txt"><a href="../dev/json-format.html">JSON Formatter</a><p>Beautify and validate JSON.</p></div><time>Dev</time></li>
       <li><div class="txt"><a href="../convert/json-csv.html">JSON ↔ CSV</a><p>Convert between JSON and CSV.</p></div><time>Convert</time></li>
     </ul>
-  </article>
-
-  <footer>
-    <p>
-      LocalTools ·
-      <a href="../../index.html">Home</a> ·
-      <a href="/">Home</a> ·
-      <a href="../../pages/about.html">About</a> ·
-      <a href="../../pages/privacy.html">Privacy</a>
-    </p>
-  </footer>
+  </article></div>
+<footer><a href="/">Home</a> · <a href="/pages/about.html">About</a> · <a href="/pages/privacy.html">Privacy</a></footer>
 </div>
-
-<div class="toast" id="toast"></div>
-
+</div>
+<div class="toast" id="toast" role="status">Copied</div>
 <script>
 (function(){
 "use strict";
@@ -830,5 +579,8 @@ update();
 
 })();
 </script>
-</body>
-</html>
+<script>(function(){var d=document.documentElement,q=function(i){return document.getElementById(i)},save=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+q('theme').onclick=function(){d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';save('lt-theme',d.dataset.theme)};
+q('navClose').onclick=function(){d.dataset.nav='closed';save('lt-nav','closed');q('navOpen').focus()};
+q('navOpen').onclick=function(){delete d.dataset.nav;save('lt-nav','open');q('navClose').focus()}})()</script>
+</body></html>
