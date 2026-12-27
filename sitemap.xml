@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  LocalTools Sitemap
-  Generated from homepage tool listing.
-  Update <lastmod> values whenever a page changes.
--->
+<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <!-- ===== Core pages ===== -->
   <url>
     <loc>https://localtools.co.in/</loc>
