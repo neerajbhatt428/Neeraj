@@ -6,7 +6,7 @@
   <url><loc>https://localtools.co.in/pages/about.html</loc></url>
   <url><loc>https://localtools.co.in/pages/privacy.html</loc></url>
 
-  <!-- PDF Tools (21) -->
+  <!-- PDF Tools (23) -->
   <url><loc>https://localtools.co.in/tools/pdf/pdf-editor.html</loc></url>
   <url><loc>https://localtools.co.in/tools/pdf/organize-pdf.html</loc></url>
   <url><loc>https://localtools.co.in/tools/pdf/pdf-merge.html</loc></url>
@@ -28,8 +28,10 @@
   <url><loc>https://localtools.co.in/tools/pdf/bates-numbering.html</loc></url>
   <url><loc>https://localtools.co.in/tools/pdf/pdf-metadata.html</loc></url>
   <url><loc>https://localtools.co.in/tools/pdf/text-to-pdf.html</loc></url>
+  <url><loc>https://localtools.co.in/tools/pdf/fill-pdf-forms.html</loc></url>
+  <url><loc>https://localtools.co.in/tools/pdf/redact-pdf.html</loc></url>
 
-  <!-- Image Tools (22) -->
+  <!-- Image Tools (23) -->
   <url><loc>https://localtools.co.in/tools/image/background-remover.html</loc></url>
   <url><loc>https://localtools.co.in/tools/image/image-compress.html</loc></url>
   <url><loc>https://localtools.co.in/tools/image/image-resize.html</loc></url>
@@ -52,6 +54,7 @@
   <url><loc>https://localtools.co.in/tools/image/round-corners.html</loc></url>
   <url><loc>https://localtools.co.in/tools/image/screenshot-beautifier.html</loc></url>
   <url><loc>https://localtools.co.in/tools/image/social-resizer.html</loc></url>
+  <url><loc>https://localtools.co.in/tools/image/passport-photo.html</loc></url>
 
   <!-- Calculators (29) -->
   <url><loc>https://localtools.co.in/tools/calc/percentage.html</loc></url>
@@ -141,13 +144,15 @@
   <url><loc>https://localtools.co.in/tools/convert/create-zip.html</loc></url>
   <url><loc>https://localtools.co.in/tools/convert/extract-zip.html</loc></url>
 
-  <!-- Security (6) -->
+  <!-- Security (8) -->
   <url><loc>https://localtools.co.in/tools/security/password.html</loc></url>
   <url><loc>https://localtools.co.in/tools/security/file-checksum.html</loc></url>
   <url><loc>https://localtools.co.in/tools/security/encrypt-text.html</loc></url>
   <url><loc>https://localtools.co.in/tools/security/hmac-generator.html</loc></url>
   <url><loc>https://localtools.co.in/tools/security/password-strength.html</loc></url>
   <url><loc>https://localtools.co.in/tools/security/passphrase-generator.html</loc></url>
+  <url><loc>https://localtools.co.in/tools/security/encrypt-files.html</loc></url>
+  <url><loc>https://localtools.co.in/tools/security/metadata-remover.html</loc></url>
 
   <!-- QR Scanner (2) -->
   <url><loc>https://localtools.co.in/tools/qrscanner/scan.html</loc></url>
@@ -206,7 +211,7 @@
   <url><loc>https://localtools.co.in/tools/video/screen-recorder.html</loc></url>
   <url><loc>https://localtools.co.in/tools/video/webcam-recorder.html</loc></url>
 
-  <!-- Productivity (7) -->
+  <!-- Productivity (8) -->
   <url><loc>https://localtools.co.in/tools/productivity/pomodoro-timer.html</loc></url>
   <url><loc>https://localtools.co.in/tools/productivity/stopwatch-timer.html</loc></url>
   <url><loc>https://localtools.co.in/tools/productivity/todo-list.html</loc></url>
@@ -214,6 +219,7 @@
   <url><loc>https://localtools.co.in/tools/productivity/picker-wheel.html</loc></url>
   <url><loc>https://localtools.co.in/tools/productivity/signature-maker.html</loc></url>
   <url><loc>https://localtools.co.in/tools/productivity/flashcards.html</loc></url>
+  <url><loc>https://localtools.co.in/tools/productivity/resume-builder.html</loc></url>
 
   <!-- Device Tests (6) -->
   <url><loc>https://localtools.co.in/tools/device/mic-test.html</loc></url>
