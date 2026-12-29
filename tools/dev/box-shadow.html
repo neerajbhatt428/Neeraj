@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src blob: mediastream:; frame-src blob:; script-src 'self' 'unsafe-inline'; worker-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Box Shadow Generator - Free &amp; Private | LocalTools</title><meta name="description" content="Adjust a shadow and copy the CSS. Free, runs in your browser, no signup and no uploads.">
+<link rel="canonical" href="https://localtools.co.in/tools/dev/box-shadow.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Box Shadow Generator"><meta property="og:description" content="Adjust a shadow and copy the CSS. Free, runs in your browser, no signup and no uploads."><meta property="og:url" content="https://localtools.co.in/tools/dev/box-shadow.html">
+<link rel="stylesheet" href="../../assets/css/tool.css"><link rel="stylesheet" href="../../assets/css/newt.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Box Shadow Generator","url":"https://localtools.co.in/tools/dev/box-shadow.html","description":"Adjust a shadow and copy the CSS. Free, runs in your browser, no signup and no uploads.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does spread do?","acceptedAnswer":{"@type":"Answer","text":"It makes the shadow larger or smaller before blurring."}},{"@type":"Question","name":"What is inset?","acceptedAnswer":{"@type":"Answer","text":"It draws the shadow inside the box."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://localtools.co.in/"},{"@type":"ListItem","position":2,"name":"Box Shadow Generator","item":"https://localtools.co.in/tools/dev/box-shadow.html"}]}]</script>
+<script>(function(){var d=document.documentElement,t,n;try{t=localStorage.getItem('lt-theme');n=localStorage.getItem('lt-nav')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(n==='closed')d.dataset.nav='closed'})()</script>
+</head><body class="nt">
+<aside class="side" id="side">
+<div class="brand-row"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14h9"/></svg></span>LocalTools</a><button id="navClose" class="icon-btn" type="button" aria-label="Close sidebar" title="Close sidebar">✕</button></div>
+<a class="back" href="/">← All tools</a>
+<div class="side-label">Developer tools</div>
+<nav class="nav" aria-label="Developer tools"><a href="json-format.html">JSON Formatter</a><a href="base64-text.html">Base64 Encode and Decode</a><a href="url-encoder.html">URL Encoder and Decoder</a><a href="html-entities.html">HTML Entity Encoder</a><a href="jwt-decoder.html">JWT Decoder</a><a href="uuid-generator.html">UUID Generator</a><a href="contrast-checker.html">Color Contrast Checker</a><a href="chmod-calculator.html">Chmod Calculator</a><a href="subnet-calculator.html">IPv4 Subnet Calculator</a><a href="robots-txt.html">Robots.txt Generator</a><a href="meta-tags.html">Meta Tag Generator</a><a href="html-formatter.html">HTML Formatter</a><a href="css-formatter.html">CSS Formatter</a><a href="sql-formatter.html">SQL Formatter</a><a href="xml-formatter.html">XML Formatter</a><a href="yaml-validator.html">YAML Validator</a><a href="cron-parser.html">Cron Expression Parser</a><a href="css-gradient.html">CSS Gradient Generator</a><a href="box-shadow.html" aria-current="page">Box Shadow Generator</a></nav>
+<div class="side-foot"><a href="/pages/about.html">About</a><a href="/pages/privacy.html">Privacy</a></div>
+</aside>
+<div class="main">
+<header class="top">
+<button id="navOpen" class="icon-btn" type="button" aria-label="Open sidebar" title="Open sidebar">☰</button>
+<div class="title"><h1>Box Shadow <em>Generator</em></h1><p>Adjust a shadow and copy the CSS.</p></div>
+<span class="pill"><i></i>Runs in your browser</span>
+<button id="theme" class="icon-btn" type="button" aria-label="Toggle theme" title="Light / dark">◐</button>
+</header>
+<main class="work">
+<section class="box"><header><b>Settings</b></header><div class="body"><label class="f"><span>Horizontal</span><input id="x" type="range" value="0" min="-60" max="60"></label><label class="f"><span>Vertical</span><input id="y" type="range" value="12" min="-60" max="60"></label><label class="f"><span>Blur</span><input id="bl" type="range" value="32" min="0" max="120"></label><label class="f"><span>Spread</span><input id="sp" type="range" value="-6" min="-40" max="40"></label><label class="f"><span>Opacity %</span><input id="op" type="range" value="30" min="0" max="100"></label><label class="f"><span>Corner radius</span><input id="rad" type="range" value="12" min="0" max="60"></label><label class="f"><span>Colour</span><input id="col" type="color" value="#0b0e26" ></label><label class="chk"><input type="checkbox" id="in"> Inset</label></div></section>
+<section class="box out"><header><b>Preview</b><button type="button" id="cp" class="primary">Copy CSS</button></header><div class="body"><div class="stage checker" style="min-height:220px"><div id="pv"></div></div><textarea id="out" class="mono short" placeholder="CSS" aria-label="CSS" spellcheck="false" readonly></textarea></div></section>
+</main>
+<p id="err" role="alert"></p>
+<div class="below">
+<div class="info"><article><h2>About the Box Shadow Generator</h2><p>Tune offset, blur, spread and colour and see the result instantly.</p><h2>How to use it</h2><p>Move the sliders and copy the code.</p><h2>Is it private?</h2><p>Yes. Everything is processed on your own device and nothing is uploaded.</p><h2>Frequently asked questions</h2><div class="faq"><details><summary>What does spread do?</summary><p>It makes the shadow larger or smaller before blurring.</p></details><details><summary>What is inset?</summary><p>It draws the shadow inside the box.</p></details></div></article>
+<aside><h2>Related tools</h2><ul class="related-list"><li><a href="html-formatter.html">HTML Formatter</a></li><li><a href="css-formatter.html">CSS Formatter</a></li><li><a href="sql-formatter.html">SQL Formatter</a></li><li><a href="xml-formatter.html">XML Formatter</a></li><li><a href="yaml-validator.html">YAML Validator</a></li></ul></aside></div>
+<footer><a href="/">Home</a> · <a href="/pages/about.html">About</a> · <a href="/pages/privacy.html">Privacy</a></footer>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id),V=id=>$(id).value,C=id=>$(id).checked;
+const N=(id,label,min=-Infinity,max=Infinity)=>{const x=V(id).trim(),n=Number(x);if(x===''||!isFinite(n)||n<min||n>max)throw Error((label||id)+' must be a number'+(min>-Infinity?' from '+min:'')+(max<Infinity?' to '+max:'')+'.');return n};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;const say=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)};
+const fail=e=>{$('err').textContent=e?(e.message||String(e)):''};
+const guard=fn=>async(...a)=>{fail();try{await fn(...a)}catch(e){fail(e)}};
+const on=(id,fn,ev='click')=>$(id).addEventListener(ev,guard(fn));
+const live=(ids,fn)=>{const g=guard(fn);ids.split(' ').forEach(i=>{$(i).addEventListener('input',g);if($(i).type==='checkbox'||$(i).tagName==='SELECT')$(i).addEventListener('change',g)});return g};
+const dl=(data,name,type='application/octet-stream')=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type})),a=Object.assign(document.createElement('a'),{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)};
+const copy=async t=>{if(!t)return say('Nothing to copy');try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return say('Copy failed')}say('Copied')};
+const size=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
+const base=f=>f.name.replace(/\.[^.]+$/,'');
+function drop(id,fn){const i=$(id),z=i.closest('.drop'),g=guard(async l=>{if(l.length)await fn(i.multiple?l:l[0])});
+ i.addEventListener('change',()=>{const l=[...i.files];i.value='';g(l)});
+ ['dragover','dragenter'].forEach(e=>z.addEventListener(e,x=>{x.preventDefault();z.classList.add('over')}));
+ ['dragleave','drop'].forEach(e=>z.addEventListener(e,x=>{x.preventDefault();z.classList.remove('over')}));
+ z.addEventListener('drop',x=>g([...x.dataTransfer.files].slice(0,i.multiple?999:1)));}
+document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>e.preventDefault());
+const loadImg=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);if(!i.naturalWidth){i.width=i.naturalWidth=512}ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(Error('Could not read that image.'))};i.src=u});
+const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:Math.max(1,Math.round(w)),height:Math.max(1,Math.round(h))});
+const fit=(w,h)=>{if(w*h>40e6||w>16000||h>16000)throw Error('That image would be too large. Use a smaller one.')};
+const blobOf=(c,type='image/png',q=.92)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('Could not create the image.')),type,q));
+const saveCanvas=async(c,name,type='image/png')=>{let s=c;if(type==='image/jpeg'){s=canvas(c.width,c.height);const x=s.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,s.width,s.height);x.drawImage(c,0,0)}dl(await blobOf(s,type),name+(type==='image/jpeg'?'.jpg':'.png'))};
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+// PDF helpers
+const openPdf=async f=>{const bytes=new Uint8Array(await f.arrayBuffer());let doc;try{doc=await PDFLib.PDFDocument.load(bytes,{updateMetadata:false})}catch(e){throw Error(/encrypt/i.test(e.message)?'This PDF is password protected. Unlock it first.':'This file could not be read as a PDF.')}return {doc,bytes,name:base(f),pages:doc.getPageCount()}};
+const view=page=>{const r=((page.getRotation().angle%360)+360)%360,b=page.getCropBox(),s=r%180!==0;return {r,W:s?b.height:b.width,H:s?b.width:b.height,pt:(u,v)=>r===90?{x:b.x+b.width-v,y:b.y+u}:r===180?{x:b.x+b.width-u,y:b.y+b.height-v}:r===270?{x:b.x+v,y:b.y+b.height-u}:{x:b.x+u,y:b.y+v}}};
+const latin=(font,s)=>{try{font.encodeText(s);return s}catch(e){throw Error('These built-in PDF fonts support English and Western European characters only. Remove symbols such as ₹ or non-Latin text.')}};
+const hex=h=>PDFLib.rgb(...[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));
+const range=(s,max)=>{const out=[];for(const part of s.split(',').map(x=>x.trim()).filter(Boolean)){const m=part.match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!m)throw Error('Use page numbers like 1-3, 5.');const a=+m[1],b=+(m[2]||m[1]);if(a<1||b<1||a>max||b>max)throw Error('Pages must be between 1 and '+max+'.');for(let i=a;;i+=a<=b?1:-1){out.push(i-1);if(i===b)break}}if(!out.length)throw Error('Enter the pages you want.');return out};
+const savePdf=async(doc,name)=>{dl(await doc.save(),name+'.pdf','application/pdf');say('PDF saved')};
+// image editor: file -> draw(img) -> canvas preview -> download
+function imgTool(ids,draw,after){let img,name='image',out;const render=guard(()=>{if(!img)return;out=draw(img);out.id='cv';out.className='checker';$('stage').replaceChildren(out);if(after)after(out)});
+ drop('file',async f=>{img=await loadImg(f);name=base(f);render()});ids.split(' ').filter(Boolean).forEach(i=>{$(i).addEventListener('input',render);$(i).addEventListener('change',render)});
+ const save=type=>guard(async()=>{if(!out||!img)throw Error('Choose an image first.');await saveCanvas(out,name+'-edited',type)});if($('png'))$('png').onclick=save('image/png');if($('jpg'))$('jpg').onclick=save('image/jpeg');
+ return {render,get img(){return img},get out(){return out}}}
+
+(function(){const go=live('x y bl sp col op in rad',()=>{const c=V('col'),rgb=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)).join(', '),css=(C('in')?'inset ':'')+V('x')+'px '+V('y')+'px '+V('bl')+'px '+V('sp')+'px rgba('+rgb+', '+V('op')/100+')';$('pv').style.cssText='width:160px;height:120px;background:#fff;border-radius:'+V('rad')+'px;box-shadow:'+css;$('out').value='box-shadow: '+css+';\nborder-radius: '+V('rad')+'px;'});go();on('cp',()=>copy(V('out')))})();
+</script>
+<script>(function(){var d=document.documentElement,q=function(i){return document.getElementById(i)},save=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+q('theme').onclick=function(){d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';save('lt-theme',d.dataset.theme)};
+q('navClose').onclick=function(){d.dataset.nav='closed';save('lt-nav','closed');q('navOpen').focus()};
+q('navOpen').onclick=function(){delete d.dataset.nav;save('lt-nav','open');q('navClose').focus()}})()</script>
+</body></html>
