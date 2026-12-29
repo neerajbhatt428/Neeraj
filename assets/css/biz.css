@@ -26,6 +26,7 @@
 .paper table{border-collapse:collapse;width:100%}
 table.grid th,table.grid td{border:1px solid #cbd2e1;padding:5px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 table.grid th{background:#f1f3f9;color:#111827;font-size:11px}
+.info table.grid{border-collapse:collapse;width:100%}
 table.kv th,table.kv td{padding:5px 8px;border-bottom:1px solid var(--stroke);text-align:left}
 table.kv{width:100%;border-collapse:collapse}table.kv th{font-weight:500}table.kv td{text-align:right;font-weight:600}
 table.kv tr.strong th,table.kv tr.strong td{font-weight:800;font-size:1.1em}
