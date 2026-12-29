@@ -58,10 +58,6 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/base.css">
 
 <style>
 :root{
@@ -131,26 +127,26 @@ body{
   text-align:center;
   cursor:pointer;
   transition:border-color .15s ease, background .15s ease, transform .15s ease;
-  background:#FAFAF8;
+  background:var(--soft);
 }
-.drop-zone:hover, .drop-zone.over{border-color:var(--blue);background:#F5F7FF}
+.drop-zone:hover, .drop-zone.over{border-color:var(--blue);background:var(--soft)}
 .drop-zone.over{transform:scale(1.01)}
 .drop-zone svg{width:48px;height:48px;color:var(--blue);opacity:.6;margin:0 auto 16px;display:block}
 .drop-zone h2{font-family:var(--display);font-weight:700;font-size:1.25rem;margin:0 0 8px;letter-spacing:-.01em}
 .drop-zone p{margin:0;color:var(--muted);font-size:.9375rem}
 .drop-zone .hint{font-family:var(--mono);font-size:.6875rem;color:var(--muted);margin:14px 0 0;opacity:.7}
 
-.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:18px 0 0;padding:14px 16px;background:#FAFAF8;border:1px solid var(--line);border-radius:var(--radius)}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:18px 0 0;padding:14px 16px;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius)}
 .control-group{display:flex;align-items:center;gap:8px;font-size:.875rem}
 .control-group label{color:var(--muted);white-space:nowrap;font-size:.8125rem;font-weight:500}
 .control-group select{
   padding:8px 12px;border:1px solid var(--line);border-radius:5px;
-  background:#fff;font:inherit;font-size:.8125rem;color:var(--ink);cursor:pointer;
+  background:var(--field);font:inherit;font-size:.8125rem;color:var(--ink);cursor:pointer;
   min-width:180px;
 }
 .control-group select:focus{outline:none;border-color:var(--blue)}
 
-.progress-wrap{display:none;margin:18px 0 0;padding:14px 16px;background:#F5F7FF;border:1px solid rgba(27,77,255,.2);border-left:4px solid var(--blue);border-radius:var(--radius)}
+.progress-wrap{display:none;margin:18px 0 0;padding:14px 16px;background:var(--soft);border:1px solid rgba(27,77,255,.2);border-left:4px solid var(--blue);border-radius:var(--radius)}
 .progress-wrap.show{display:block}
 .progress-head{display:flex;align-items:center;gap:10px;margin:0 0 10px}
 .progress-head .spinner{width:16px;height:16px;flex:none;border:2px solid rgba(27,77,255,.25);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}
@@ -165,10 +161,10 @@ body{
 .result-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .result-card.done{border-color:rgba(14,122,95,.35)}
 .result-card.error{border-color:rgba(176,35,58,.35)}
-.result-head{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);background:#FAFAF8}
+.result-head{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--soft)}
 .result-thumb{
   width:52px;height:52px;flex:none;border-radius:5px;
-  background:#fff;border:1px solid var(--line);
+  background:var(--field);border:1px solid var(--line);
   background-size:cover;background-position:center;
   cursor:pointer;
 }
@@ -183,13 +179,13 @@ body{
 .result-actions button:disabled{opacity:.4;cursor:not-allowed}
 .result-actions button svg{width:12px;height:12px;vertical-align:-2px;margin-right:4px}
 
-.result-body{padding:14px;font-family:var(--mono);font-size:.875rem;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:400px;overflow-y:auto;background:#fff;color:var(--ink)}
+.result-body{padding:14px;font-family:var(--mono);font-size:.875rem;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:400px;overflow-y:auto;background:var(--field);color:var(--ink)}
 .result-body.empty{color:var(--muted);font-style:italic;font-family:var(--sans)}
 .result-card.processing .result-body{color:var(--muted);font-family:var(--sans);font-style:italic}
 
 .batch-actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
 .batch-actions button{font:inherit;cursor:pointer;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:11px 16px;font-weight:500;font-size:.8125rem;display:inline-flex;align-items:center;gap:7px;min-height:40px}
-.batch-actions button:hover{border-color:#A9A9A1}
+.batch-actions button:hover{border-color:var(--a1)}
 .batch-actions button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
 .batch-actions button.primary:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
 .batch-actions button.danger:hover{border-color:var(--red);color:var(--red)}
@@ -197,12 +193,12 @@ body{
 .article{margin:44px 0 0;max-width:68ch}
 .article h2{margin:36px 0 10px;font-family:var(--display);font-size:1.5rem;letter-spacing:-.02em}
 .article h2:first-child{margin-top:0}
-.article p{margin:0 0 12px;color:#3A3E46}
-.article ul{margin:0 0 12px;padding-left:20px;color:#3A3E46}
+.article p{margin:0 0 12px;color:var(--body)}
+.article ul{margin:0 0 12px;padding-left:20px;color:var(--body)}
 .article li{margin:0 0 6px}
 .article strong{font-weight:600;color:var(--ink)}
 .article a{color:var(--blue);text-decoration:underline}
-.article ol{margin:0 0 12px;padding-left:22px;color:#3A3E46}
+.article ol{margin:0 0 12px;padding-left:22px;color:var(--body)}
 
 .faq{margin:14px 0 0;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
@@ -210,7 +206,7 @@ body{
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";color:var(--blue);font-size:1.25rem;line-height:1;flex:none}
 .faq details[open] summary::after{content:"\2212"}
-.faq details p{margin:0 0 14px;color:#3A3E46;max-width:62ch}
+.faq details p{margin:0 0 14px;color:var(--body);max-width:62ch}
 
 .related-list{list-style:none;margin:12px 0 0;padding:0}
 .related-list li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:0 0 8px;display:flex;gap:12px;align-items:center}
@@ -256,7 +252,7 @@ footer a:hover{color:var(--blue)}
 .chk label{display:flex;gap:8px;align-items:center;color:var(--ink);cursor:pointer}
 .control-group.chk{min-height:40px}
 .result-msg{padding:14px;color:var(--muted);font-style:italic;font-size:.9375rem}
-textarea.result-body{display:block;width:100%;min-height:170px;max-height:420px;border:0;border-radius:0;resize:vertical;outline:none;white-space:pre-wrap;background:#fff;font-size:.9375rem}
+textarea.result-body{display:block;width:100%;min-height:170px;max-height:420px;border:0;border-radius:0;resize:vertical;outline:none;white-space:pre-wrap;background:var(--field);font-size:.9375rem}
 textarea.result-body:focus{box-shadow:inset 0 0 0 2px rgba(27,77,255,.25)}
 .cam{display:none;width:100%;margin:10px 0 0;min-height:48px;justify-content:center;font-weight:600}
 @media(pointer:coarse){.cam{display:inline-flex}}
@@ -271,32 +267,36 @@ textarea.result-body:focus{box-shadow:inset 0 0 0 2px rgba(27,77,255,.25)}
   .toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 }
 </style>
+<link rel="stylesheet" href="../../assets/css/image-refresh.css">
+<script>(function(){var d=document.documentElement,t,n;try{t=localStorage.getItem('lt-theme');n=localStorage.getItem('lt-nav')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(n==='closed')d.dataset.nav='closed'})()</script>
 </head>
 <body>
-<div class="wrap-wide">
-
-  <header class="masthead">
-    <a href="../../index.html" style="display:flex;align-items:center;gap:10px">
-      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="#14161A" d="M2 2h9v9H2V2zm2 2v5h5V4H4z"/>
-        <path fill="#14161A" d="M13 2h9v9h-9V2zm2 2v5h5V4h-5z"/>
-        <path fill="#14161A" d="M2 13h9v9H2v-9zm2 2v5h5v-5H4z"/>
-        <path fill="#1B4DFF" d="M5.5 5.5h2v2h-2zm11 0h2v2h-2zm-11 11h2v2h-2z"/>
-        <path fill="#14161A" d="M13 13h3v3h-3zm6 0h3v3h-3zm-6 6h3v3h-3zm6 0h3v3h-3zm-3-3h3v3h-3z"/>
-      </svg>
-      <span class="wordmark">LocalTools</span>
-    </a>
-    <a href="/" class="nav-right">Home →</a>
-  </header>
-
-  <nav class="crumbs" aria-label="Breadcrumb">
-    <a href="../../index.html">Home</a> › <a href="../index.html">Tools</a> › <span>Image to Text</span>
-  </nav>
-
-  <h1 class="lede">Image to Text (OCR)</h1>
-  <p class="sub">Extract text from any image — screenshots, scans, photos, receipts. AI-powered OCR in 17 languages, running entirely in your browser.</p>
-
-  <div class="badges">
+<aside class="side" id="side">
+<div class="brand-row"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14h9"/></svg></span>LocalTools</a><button id="navClose" class="icon-btn" type="button" aria-label="Close sidebar" title="Close sidebar">✕</button></div>
+<a class="back" href="/">← All tools</a>
+<div class="side-label">Image tools</div>
+<nav class="nav" aria-label="Image tools">
+<a href="image-compress.html">Image Compressor</a>
+<a href="image-resize.html">Image Resizer</a>
+<a href="image-crop.html">Image Cropper</a>
+<a href="image-convert.html">Image Converter</a>
+<a href="image-to-text.html" aria-current="page">Image to Text</a>
+<a href="image-base64.html">Image to Base64</a>
+<a href="exif.html">EXIF Viewer</a>
+<a href="favicon.html">Favicon Generator</a>
+<a href="background-remover.html">Background Remover</a>
+</nav>
+<div class="side-foot"><a href="/pages/about.html">About</a><a href="/pages/privacy.html">Privacy</a></div>
+</aside>
+<div class="main">
+<header class="top">
+<button id="navOpen" class="icon-btn" type="button" aria-label="Open sidebar" title="Open sidebar">☰</button>
+<div class="title"><h1>Image to <em>Text (OCR)</em></h1><p>Extract text from any image — screenshots, scans, photos, receipts. AI-powered OCR in 17 languages, running entirely in your browser.</p></div>
+<span class="pill"><i></i>Runs in your browser</span>
+<button id="theme" class="icon-btn" type="button" aria-label="Toggle theme" title="Light / dark">◐</button>
+</header>
+<main class="img-tool">
+<div class="badges">
     <span class="badge privacy">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
       100% private
@@ -374,8 +374,9 @@ textarea.result-body:focus{box-shadow:inset 0 0 0 2px rgba(27,77,255,.25)}
       <button class="danger" id="clearBtn">Clear all</button>
     </div>
   </div>
-
-  <article class="article">
+</main>
+<div class="below">
+<article class="article">
     <h2>How to extract text from an image</h2>
     <ol>
       <li>Drop one or more images onto the box above, or tap to browse.</li>
@@ -427,8 +428,7 @@ textarea.result-body:focus{box-shadow:inset 0 0 0 2px rgba(27,77,255,.25)}
       <li><div class="txt"><a href="background-remover.html">Background Remover</a><p>Remove image backgrounds with AI.</p></div></li>
     </ul>
   </article>
-
-  <footer>
+<footer>
     <p>
       LocalTools ·
       <a href="../../index.html">Home</a> ·
@@ -438,6 +438,8 @@ textarea.result-body:focus{box-shadow:inset 0 0 0 2px rgba(27,77,255,.25)}
     </p>
   </footer>
 </div>
+</div>
+
 
 <div class="toast" id="toast"></div>
 
@@ -925,5 +927,9 @@ textarea.result-body:focus{box-shadow:inset 0 0 0 2px rgba(27,77,255,.25)}
 
 })();
 </script>
+<script>(function(){var d=document.documentElement,q=function(i){return document.getElementById(i)},save=function(k,v){try{localStorage.setItem(k,v)}catch(e){}},fit=function(){window.dispatchEvent(new Event('resize'))};
+q('theme').onclick=function(){d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';save('lt-theme',d.dataset.theme)};
+q('navClose').onclick=function(){d.dataset.nav='closed';save('lt-nav','closed');q('navOpen').focus();fit()};
+q('navOpen').onclick=function(){delete d.dataset.nav;save('lt-nav','open');q('navClose').focus();fit()}})()</script>
 </body>
 </html>

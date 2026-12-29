@@ -16,9 +16,6 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Image Compressor","url":"https://localtools.co.in/tools/image/image-compress.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://localtools.co.in/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://localtools.co.in/tools/"},{"@type":"ListItem","position":3,"name":"Image Compressor","item":"https://localtools.co.in/tools/image/image-compress.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this image compressor free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is completely free, has no file size limit and runs entirely in your browser."}},{"@type":"Question","name":"Are my images uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything happens on your device. Your images never leave your computer or phone."}},{"@type":"Question","name":"What image formats are supported?","acceptedAnswer":{"@type":"Answer","text":"JPG, PNG and WebP. You can compress any of these, and optionally convert between them."}},{"@type":"Question","name":"How much can I compress an image?","acceptedAnswer":{"@type":"Answer","text":"Typically 40 to 80 percent size reduction with minimal visible quality loss. The exact amount depends on the original image and how much quality you are willing to trade."}}]}]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <style>
 :root{--paper:#EDEDE9;--surface:#FFFFFF;--ink:#14161A;--muted:#6B7079;--line:#D6D6D0;--blue:#1B4DFF;--blue-deep:#1338C4;--green:#0E7A5F;--red:#B0233A;--amber:#B87333;--radius:6px;--sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--display:"Bricolage Grotesque",var(--sans);--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -41,7 +38,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin
 .sub{margin:0 0 22px;color:var(--muted);max-width:68ch;font-size:1rem}
 .ic-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:0 0 14px}
 .ic-card h2{font-family:var(--display);font-weight:700;font-size:1.0625rem;letter-spacing:-.01em;margin:0 0 14px}
-.ic-drop{border:2px dashed var(--line);border-radius:var(--radius);padding:36px 20px;text-align:center;background:#F7F7F3;transition:border-color .15s ease,background .15s ease;cursor:pointer}
+.ic-drop{border:2px dashed var(--line);border-radius:var(--radius);padding:36px 20px;text-align:center;background:var(--soft);transition:border-color .15s ease,background .15s ease;cursor:pointer}
 .ic-drop:hover,.ic-drop.dragover{border-color:var(--blue);background:rgba(27,77,255,.04)}
 .ic-drop .icon{font-size:2.5rem;line-height:1;margin:0 0 8px;color:var(--blue)}
 .ic-drop strong{display:block;font-family:var(--display);font-weight:700;font-size:1.0625rem;margin:0 0 4px}
@@ -52,7 +49,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin
 .ic-field label{font-family:var(--mono);font-size:.6875rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;display:flex;justify-content:space-between;align-items:center}
 .ic-field label .val{color:var(--ink);text-transform:none;letter-spacing:0;font-family:var(--mono);font-weight:600}
 .ic-field input[type="range"]{width:100%;accent-color:var(--blue)}
-.ic-field input[type="number"],.ic-field select{width:100%;padding:10px 12px;font-family:var(--mono);font-size:.9375rem;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:var(--radius);outline:none}
+.ic-field input[type="number"],.ic-field select{width:100%;padding:10px 12px;font-family:var(--mono);font-size:.9375rem;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:var(--radius);outline:none}
 .ic-field input:focus,.ic-field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,77,255,.12)}
 .ic-field .unit-hint{font-family:var(--mono);font-size:.625rem;color:var(--muted);text-transform:none;letter-spacing:0}
 .ic-preset-row{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;align-items:center}
@@ -62,7 +59,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin
 .ic-preset-row button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .ic-list{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
 .ic-item{display:flex;gap:14px;align-items:center;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
-.ic-thumb{flex:none;width:70px;height:70px;object-fit:cover;border-radius:6px;background:#F7F7F3;border:1px solid var(--line)}
+.ic-thumb{flex:none;width:70px;height:70px;object-fit:cover;border-radius:6px;background:var(--soft);border:1px solid var(--line)}
 .ic-info{flex:1;min-width:0}
 .ic-name{font-family:var(--mono);font-size:.8125rem;font-weight:600;color:var(--ink);word-break:break-all;margin:0 0 4px}
 .ic-dims{font-family:var(--mono);font-size:.75rem;color:var(--muted);margin:0 0 6px}
@@ -93,22 +90,22 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin
 .article{margin:44px 0 0;max-width:72ch}
 .article h2{margin:36px 0 10px;font-size:1.5rem}
 .article h2:first-child{margin-top:0}
-.article p{margin:0 0 12px;color:#3A3E46}
-.article ul{margin:0 0 12px;padding-left:20px;color:#3A3E46}
+.article p{margin:0 0 12px;color:var(--body)}
+.article ul{margin:0 0 12px;padding-left:20px;color:var(--body)}
 .article li{margin:0 0 6px}
 .article strong{font-weight:600;color:var(--ink)}
 .article a{color:var(--blue);text-decoration:underline}
 .article code{font-family:var(--mono);font-size:.875em;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:1px 4px}
 .article table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:.875rem}
 .article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left}
-.article th{background:#F7F7F3;font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+.article th{background:var(--soft);font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
 .faq{margin:14px 0 0;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;padding:14px 2px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";color:var(--blue);font-size:1.25rem;line-height:1;flex:none}
 .faq details[open] summary::after{content:"\2212"}
-.faq details p{margin:0 0 14px;color:#3A3E46;max-width:62ch}
+.faq details p{margin:0 0 14px;color:var(--body);max-width:62ch}
 .related-list{list-style:none;margin:12px 0 0;padding:0}
 .related-list li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin:0 0 8px;display:flex;gap:12px;align-items:center}
 .related-list .txt{flex:1}
@@ -122,23 +119,35 @@ footer a:hover{color:var(--blue)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:100px;font-size:.875rem;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:200}
 .toast.show{opacity:1}
 </style>
+<link rel="stylesheet" href="../../assets/css/image-refresh.css">
+<script>(function(){var d=document.documentElement,t,n;try{t=localStorage.getItem('lt-theme');n=localStorage.getItem('lt-nav')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(n==='closed')d.dataset.nav='closed'})()</script>
 </head>
 <body>
-<div class="wrap">
-
-<header class="masthead">
-<a href="../../index.html" style="display:flex;align-items:center;gap:10px">
-<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#14161A" d="M2 2h9v9H2V2zm2 2v5h5V4H4z"/><path fill="#14161A" d="M13 2h9v9h-9V2zm2 2v5h5V4h-5z"/><path fill="#14161A" d="M2 13h9v9H2v-9zm2 2v5h5v-5H4z"/><path fill="#1B4DFF" d="M5.5 5.5h2v2h-2zm11 0h2v2h-2zm-11 11h2v2h-2z"/><path fill="#14161A" d="M13 13h3v3h-3zm6 0h3v3h-3zm-6 6h3v3h-3zm6 0h3v3h-3zm-3-3h3v3h-3z"/></svg>
-<span class="wordmark">LocalTools</span>
-</a>
-<a href="/" class="nav-right">Home →</a>
+<aside class="side" id="side">
+<div class="brand-row"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14h9"/></svg></span>LocalTools</a><button id="navClose" class="icon-btn" type="button" aria-label="Close sidebar" title="Close sidebar">✕</button></div>
+<a class="back" href="/">← All tools</a>
+<div class="side-label">Image tools</div>
+<nav class="nav" aria-label="Image tools">
+<a href="image-compress.html" aria-current="page">Image Compressor</a>
+<a href="image-resize.html">Image Resizer</a>
+<a href="image-crop.html">Image Cropper</a>
+<a href="image-convert.html">Image Converter</a>
+<a href="image-to-text.html">Image to Text</a>
+<a href="image-base64.html">Image to Base64</a>
+<a href="exif.html">EXIF Viewer</a>
+<a href="favicon.html">Favicon Generator</a>
+<a href="background-remover.html">Background Remover</a>
+</nav>
+<div class="side-foot"><a href="/pages/about.html">About</a><a href="/pages/privacy.html">Privacy</a></div>
+</aside>
+<div class="main">
+<header class="top">
+<button id="navOpen" class="icon-btn" type="button" aria-label="Open sidebar" title="Open sidebar">☰</button>
+<div class="title"><h1>Image <em>Compressor</em></h1><p>Reduce JPG, PNG and WebP file size without visible quality loss. Batch support. Nothing is uploaded — everything happens in your browser.</p></div>
+<span class="pill"><i></i>Runs in your browser</span>
+<button id="theme" class="icon-btn" type="button" aria-label="Toggle theme" title="Light / dark">◐</button>
 </header>
-
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> › <a href="../index.html">Tools</a> › <span>Image Compressor</span></nav>
-
-<h1 class="lede">Image Compressor</h1>
-<p class="sub">Reduce JPG, PNG and WebP file size without visible quality loss. Batch support. Nothing is uploaded — everything happens in your browser.</p>
-
+<main class="img-tool">
 <div class="ic-card" id="dropCard">
 <h2>Upload images</h2>
 <div class="ic-drop" id="drop">
@@ -239,7 +248,8 @@ footer a:hover{color:var(--blue)}
 <button class="danger" id="clearBtn">Clear all</button>
 </div>
 </div>
-
+</main>
+<div class="below">
 <article class="article">
 <h2>How to use the image compressor</h2>
 <p>Drag images onto the page or click the drop zone to pick files. Adjust the quality slider, choose an output format, and optionally cap the maximum dimension. The tool compresses each image and shows the size reduction. Click any image to download it individually, or download everything as a ZIP.</p>
@@ -297,11 +307,12 @@ footer a:hover{color:var(--blue)}
 <li><div class="txt"><a href="exif.html">EXIF Viewer</a><p>View and strip metadata from photos.</p></div><time>Image</time></li>
 </ul>
 </article>
-
 <footer>
 <p>LocalTools · <a href="../../index.html">Home</a> · <a href="/">Home</a> · <a href="../../pages/about.html">About</a> · <a href="../../pages/privacy.html">Privacy</a></p>
 </footer>
 </div>
+</div>
+
 
 <div class="toast" id="toast"></div>
 
@@ -722,5 +733,9 @@ loadState();
 
 })();
 </script>
+<script>(function(){var d=document.documentElement,q=function(i){return document.getElementById(i)},save=function(k,v){try{localStorage.setItem(k,v)}catch(e){}},fit=function(){window.dispatchEvent(new Event('resize'))};
+q('theme').onclick=function(){d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';save('lt-theme',d.dataset.theme)};
+q('navClose').onclick=function(){d.dataset.nav='closed';save('lt-nav','closed');q('navOpen').focus();fit()};
+q('navOpen').onclick=function(){delete d.dataset.nav;save('lt-nav','open');q('navClose').focus();fit()}})()</script>
 </body>
 </html>
