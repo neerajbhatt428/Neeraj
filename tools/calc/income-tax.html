@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src blob: mediastream:; frame-src blob:; script-src 'self' 'unsafe-inline'; worker-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Income Tax Calculator - Free &amp; Private | LocalTools</title><meta name="description" content="Compare old and new regime tax for Tax Year 2026-27. Free, runs in your browser, no signup and no uploads.">
+<link rel="canonical" href="https://localtools.co.in/tools/calc/income-tax.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Income Tax Calculator"><meta property="og:description" content="Compare old and new regime tax for Tax Year 2026-27. Free, runs in your browser, no signup and no uploads."><meta property="og:url" content="https://localtools.co.in/tools/calc/income-tax.html">
+<link rel="stylesheet" href="../../assets/css/tool.css"><link rel="stylesheet" href="../../assets/css/newt.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Income Tax Calculator","url":"https://localtools.co.in/tools/calc/income-tax.html","description":"Compare old and new regime tax for Tax Year 2026-27. Free, runs in your browser, no signup and no uploads.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does it leave out?","acceptedAnswer":{"@type":"Answer","text":"Capital gains, lottery and other special-rate income, business presumptive schemes, non-resident rules and TDS already paid."}},{"@type":"Question","name":"How is income up to ₹12 lakh tax free?","acceptedAnswer":{"@type":"Answer","text":"In the new regime a rebate cancels the tax for residents with taxable income up to ₹12 lakh, with marginal relief just above it."}},{"@type":"Question","name":"Can I rely on it for filing?","acceptedAnswer":{"@type":"Answer","text":"Use it as an estimate. Confirm with the official calculator on the income tax portal or a tax professional."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://localtools.co.in/"},{"@type":"ListItem","position":2,"name":"Income Tax Calculator","item":"https://localtools.co.in/tools/calc/income-tax.html"}]}]</script>
+<script>(function(){var d=document.documentElement,t,n;try{t=localStorage.getItem('lt-theme');n=localStorage.getItem('lt-nav')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(n==='closed')d.dataset.nav='closed'})()</script>
+</head><body class="nt">
+<aside class="side" id="side">
+<div class="brand-row"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14h9"/></svg></span>LocalTools</a><button id="navClose" class="icon-btn" type="button" aria-label="Close sidebar" title="Close sidebar">✕</button></div>
+<a class="back" href="/">← All tools</a>
+<div class="side-label">Calculators</div>
+<nav class="nav" aria-label="Calculators"><a href="percentage.html">Percentage</a><a href="scientific-calculator.html">Scientific</a><a href="age.html">Age Calculator</a><a href="bmi.html">BMI Calculator</a><a href="loan.html">Loan / EMI</a><a href="date-diff.html">Date Difference</a><a href="compound.html">Compound Int.</a><a href="gst.html">GST Calculator</a><a href="tip.html">Tip Splitter</a><a href="calorie.html">Calorie / TDEE</a><a href="discount.html">Discount Calculator</a><a href="sip.html">SIP Calculator</a><a href="fd-rd.html">FD and RD Calculator</a><a href="hra.html">HRA Exemption Calculator</a><a href="ppf.html">PPF Calculator</a><a href="profit-margin.html">Profit Margin Calculator</a><a href="break-even.html">Break-even Calculator</a><a href="roi.html">ROI Calculator</a><a href="inflation.html">Inflation Calculator</a><a href="fraction.html">Fraction Calculator</a><a href="average.html">Mean, Median and Mode Calculator</a><a href="standard-deviation.html">Standard Deviation Calculator</a><a href="ratio.html">Ratio Calculator</a><a href="gpa.html">GPA Calculator</a><a href="attendance.html">Attendance Calculator</a><a href="fuel-cost.html">Fuel Cost Calculator</a><a href="electricity-bill.html">Electricity Bill Calculator</a><a href="time-duration.html">Time Duration Calculator</a><a href="due-date.html">Pregnancy Due Date Calculator</a><a href="income-tax.html" aria-current="page">Income Tax Calculator</a></nav>
+<div class="side-foot"><a href="/pages/about.html">About</a><a href="/pages/privacy.html">Privacy</a></div>
+</aside>
+<div class="main">
+<header class="top">
+<button id="navOpen" class="icon-btn" type="button" aria-label="Open sidebar" title="Open sidebar">☰</button>
+<div class="title"><h1>Income Tax <em>Calculator</em></h1><p>Compare old and new regime tax for Tax Year 2026-27.</p></div>
+<span class="pill"><i></i>Runs in your browser</span>
+<button id="theme" class="icon-btn" type="button" aria-label="Toggle theme" title="Light / dark">◐</button>
+</header>
+<main class="work">
+<section class="box"><header><b>Your income (₹ per year)</b></header><div class="body"><label class="f"><span>Age</span><select id="age"><option value="0">Below 60</option><option value="1">60 to 79</option><option value="2">80 or above</option></select></label><label class="f"><span>Salary or employee pension (gross; not family pension)</span><input id="sal" type="number" value="1500000" min="0"></label><label class="f"><span>Other income (interest, rent after deductions, etc.)</span><input id="oth" type="number" value="0" min="0"></label><label class="f"><span>Employer NPS contribution</span><input id="nps" type="number" value="0" min="0"></label><label class="f"><span>Basic salary + DA (needed for the NPS limit)</span><input id="basic" type="number" value="0" min="0"></label><label class="chk"><input type="checkbox" id="govt"> Central or state government employee</label><b class="lab">Old regime only</b><label class="f"><span>80C type investments (limit ₹1,50,000)</span><input id="c80" type="number" value="150000" min="0"></label><label class="f"><span>Your own extra NPS, 80CCD(1B) type (limit ₹50,000)</span><input id="c1b" type="number" value="0" min="0"></label><label class="f"><span>Health insurance, 80D type: eligible amount (maximum ₹1,00,000)</span><input id="d80" type="number" value="0" min="0"></label><label class="f"><span>HRA exemption</span><input id="hra" type="number" value="0" min="0"></label><label class="f"><span>Home loan interest, self-occupied (limit ₹2,00,000)</span><input id="hl" type="number" value="0" min="0"></label><label class="f"><span>Other deductions</span><input id="od" type="number" value="0" min="0"></label></div></section>
+<section class="box out"><header><b>Comparison</b><button type="button" id="cp">Copy</button></header><div class="body"><p class="big" id="best" style="font-size:1.4rem"></p><table class="t" id="tb"></table><p class="note">Sections of the 2025 Act are numbered differently from the 1961 Act; names above describe the deduction.</p></div></section>
+</main>
+<p id="err" role="alert"></p>
+<div class="below">
+<div class="info"><article><h2>About the Income Tax Calculator</h2><p>An estimate for resident individuals in India with salary, pension or other income taxed at normal slab rates. It covers Tax Year 2026-27; the slabs match FY 2025-26. Last checked December 2026.</p><h2>How to use it</h2><p>Enter your yearly salary, other income and deductions. Employer NPS counts only up to 14% of basic plus DA in the new regime, and 10% in the old regime (14% for government staff). Both regimes are calculated together.</p><h2>Is it private?</h2><p>Yes. Your figures stay in your browser and are not saved.</p><h2>Frequently asked questions</h2><div class="faq"><details><summary>What does it leave out?</summary><p>Capital gains, lottery and other special-rate income, business presumptive schemes, non-resident rules and TDS already paid.</p></details><details><summary>How is income up to ₹12 lakh tax free?</summary><p>In the new regime a rebate cancels the tax for residents with taxable income up to ₹12 lakh, with marginal relief just above it.</p></details><details><summary>Can I rely on it for filing?</summary><p>Use it as an estimate. Confirm with the official calculator on the income tax portal or a tax professional.</p></details></div></article>
+<aside><h2>Related tools</h2><ul class="related-list"><li><a href="percentage.html">Percentage</a></li><li><a href="scientific-calculator.html">Scientific</a></li><li><a href="age.html">Age Calculator</a></li><li><a href="bmi.html">BMI Calculator</a></li><li><a href="loan.html">Loan / EMI</a></li></ul></aside></div>
+<footer><a href="/">Home</a> · <a href="/pages/about.html">About</a> · <a href="/pages/privacy.html">Privacy</a></footer>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id),V=id=>$(id).value,C=id=>$(id).checked;
+const N=(id,label,min=-Infinity,max=Infinity)=>{const x=V(id).trim(),n=Number(x);if(x===''||!isFinite(n)||n<min||n>max)throw Error((label||id)+' must be a number'+(min>-Infinity?' from '+min:'')+(max<Infinity?' to '+max:'')+'.');return n};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;const say=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)};
+const fail=e=>{$('err').textContent=e?(e.message||String(e)):''};
+const guard=fn=>async(...a)=>{fail();try{await fn(...a)}catch(e){fail(e)}};
+const on=(id,fn,ev='click')=>$(id).addEventListener(ev,guard(fn));
+const live=(ids,fn)=>{const g=guard(fn);ids.split(' ').forEach(i=>{$(i).addEventListener('input',g);if($(i).type==='checkbox'||$(i).tagName==='SELECT')$(i).addEventListener('change',g)});return g};
+const dl=(data,name,type='application/octet-stream')=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type})),a=Object.assign(document.createElement('a'),{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)};
+const copy=async t=>{if(!t)return say('Nothing to copy');try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return say('Copy failed')}say('Copied')};
+const size=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
+const base=f=>f.name.replace(/\.[^.]+$/,'');
+function drop(id,fn){const i=$(id),z=i.closest('.drop'),g=guard(async l=>{if(l.length)await fn(i.multiple?l:l[0])});
+ i.addEventListener('change',()=>{const l=[...i.files];i.value='';g(l)});
+ ['dragover','dragenter'].forEach(e=>z.addEventListener(e,x=>{x.preventDefault();z.classList.add('over')}));
+ ['dragleave','drop'].forEach(e=>z.addEventListener(e,x=>{x.preventDefault();z.classList.remove('over')}));
+ z.addEventListener('drop',x=>g([...x.dataTransfer.files].slice(0,i.multiple?999:1)));}
+document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>e.preventDefault());
+const loadImg=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);if(!i.naturalWidth){i.width=i.naturalWidth=512}ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(Error('Could not read that image.'))};i.src=u});
+const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:Math.max(1,Math.round(w)),height:Math.max(1,Math.round(h))});
+const fit=(w,h)=>{if(w*h>40e6||w>16000||h>16000)throw Error('That image would be too large. Use a smaller one.')};
+const blobOf=(c,type='image/png',q=.92)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('Could not create the image.')),type,q));
+const saveCanvas=async(c,name,type='image/png')=>{let s=c;if(type==='image/jpeg'){s=canvas(c.width,c.height);const x=s.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,s.width,s.height);x.drawImage(c,0,0)}dl(await blobOf(s,type),name+(type==='image/jpeg'?'.jpg':'.png'))};
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+// PDF helpers
+const openPdf=async f=>{const bytes=new Uint8Array(await f.arrayBuffer());let doc;try{doc=await PDFLib.PDFDocument.load(bytes,{updateMetadata:false})}catch(e){throw Error(/encrypt/i.test(e.message)?'This PDF is password protected. Unlock it first.':'This file could not be read as a PDF.')}return {doc,bytes,name:base(f),pages:doc.getPageCount()}};
+const view=page=>{const r=((page.getRotation().angle%360)+360)%360,b=page.getCropBox(),s=r%180!==0;return {r,W:s?b.height:b.width,H:s?b.width:b.height,pt:(u,v)=>r===90?{x:b.x+b.width-v,y:b.y+u}:r===180?{x:b.x+b.width-u,y:b.y+b.height-v}:r===270?{x:b.x+v,y:b.y+b.height-u}:{x:b.x+u,y:b.y+v}}};
+const latin=(font,s)=>{try{font.encodeText(s);return s}catch(e){throw Error('These built-in PDF fonts support English and Western European characters only. Remove symbols such as ₹ or non-Latin text.')}};
+const hex=h=>PDFLib.rgb(...[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));
+const range=(s,max)=>{const out=[];for(const part of s.split(',').map(x=>x.trim()).filter(Boolean)){const m=part.match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!m)throw Error('Use page numbers like 1-3, 5.');const a=+m[1],b=+(m[2]||m[1]);if(a<1||b<1||a>max||b>max)throw Error('Pages must be between 1 and '+max+'.');for(let i=a;;i+=a<=b?1:-1){out.push(i-1);if(i===b)break}}if(!out.length)throw Error('Enter the pages you want.');return out};
+const savePdf=async(doc,name)=>{dl(await doc.save(),name+'.pdf','application/pdf');say('PDF saved')};
+// image editor: file -> draw(img) -> canvas preview -> download
+function imgTool(ids,draw,after){let img,name='image',out;const render=guard(()=>{if(!img)return;out=draw(img);out.id='cv';out.className='checker';$('stage').replaceChildren(out);if(after)after(out)});
+ drop('file',async f=>{img=await loadImg(f);name=base(f);render()});ids.split(' ').filter(Boolean).forEach(i=>{$(i).addEventListener('input',render);$(i).addEventListener('change',render)});
+ const save=type=>guard(async()=>{if(!out||!img)throw Error('Choose an image first.');await saveCanvas(out,name+'-edited',type)});if($('png'))$('png').onclick=save('image/png');if($('jpg'))$('jpg').onclick=save('image/jpeg');
+ return {render,get img(){return img},get out(){return out}}}
+
+(function(){const R=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const slab=(x,s)=>{let tax=0,prev=0;for(const [upto,rate] of s){if(x>prev)tax+=(Math.min(x,upto)-prev)*rate;prev=upto}return tax};
+const compute=(neu,ti,age)=>{const s=neu?[[4e5,0],[8e5,.05],[12e5,.1],[16e5,.15],[20e5,.2],[24e5,.25],[Infinity,.3]]:age===2?[[5e5,0],[1e6,.2],[Infinity,.3]]:[[age===1?3e5:25e4,0],[5e5,.05],[1e6,.2],[Infinity,.3]];
+const after=x=>{let t=slab(x,s),rebate=0;if(neu){if(x<=12e5)rebate=t;else rebate=Math.max(0,t-(x-12e5))}else if(x<=5e5)rebate=Math.min(t,12500);return {base:t,rebate,net:t-rebate}};
+const bands=neu?[[5e6,.1],[1e7,.15],[2e7,.25]]:[[5e6,.1],[1e7,.15],[2e7,.25],[5e7,.37]],rateAt=x=>bands.reduce((r,[th,v])=>x>th?v:r,0);
+const a=after(ti);let sur=a.net*rateAt(ti);for(const [th] of bands)if(ti>th){const cap=after(th).net*(1+rateAt(th))+(ti-th);sur=Math.min(sur,Math.max(0,cap-a.net))}
+const cess=(a.net+sur)*.04;return {...a,sur,cess,total:Math.round((a.net+sur+cess)/10)*10}};
+const go=live('age sal oth nps basic govt c1b c80 d80 hra hl od',()=>{const g=(id,l)=>V(id).trim()===''?0:N(id,l,0,1e12),sal=g('sal','Salary'),oth=g('oth','Other income'),nps=g('nps','Employer NPS'),basic=g('basic','Basic salary'),npsNew=Math.min(nps,basic*.14),npsOld=Math.min(nps,basic*(C('govt')?.14:.10)),age=+V('age');
+const nsd=Math.min(75000,sal),osd=Math.min(50000,sal),od=osd+Math.min(150000,g('c80','80C'))+Math.min(100000,g('d80','Health insurance'))+Math.min(50000,g('c1b','Own NPS'))+Math.min(sal,g('hra','HRA'))+Math.min(200000,g('hl','Home loan interest'))+g('od','Other deductions')+npsOld,nd=nsd+npsNew,gross=sal+oth,ni=Math.round(Math.max(0,gross-nd)/10)*10,oi=Math.round(Math.max(0,gross-od)/10)*10,n=compute(true,ni,age),o=compute(false,oi,age);
+const rows=[['Gross income',gross,gross],['Deductions',Math.min(gross,nd),Math.min(gross,od)],['Taxable income',ni,oi],['Tax on slabs',n.base,o.base],['Rebate and relief',n.rebate,o.rebate],['Surcharge',n.sur,o.sur],['Health and education cess',n.cess,o.cess],['Total tax',n.total,o.total],['Per month',n.total/12,o.total/12]];
+$('tb').innerHTML='<tr><th></th><th>New regime</th><th>Old regime</th></tr>'+rows.map(([k,a,b])=>'<tr'+(k==='Total tax'?' style="font-weight:800"':'')+'><td>'+k+'</td><td>'+R(a)+'</td><td>'+R(b)+'</td></tr>').join('');
+$('best').textContent=n.total===o.total?'Both regimes give the same tax':(n.total<o.total?'New':'Old')+' regime saves '+R(Math.abs(n.total-o.total));window.taxResult=[n.total,o.total]});go();on('cp',()=>copy([...$('tb').rows].map(r=>[...r.cells].map(c=>c.textContent).join('\t')).join('\n')+'\n'+$('best').textContent))})();
+</script>
+<script>(function(){var d=document.documentElement,q=function(i){return document.getElementById(i)},save=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+q('theme').onclick=function(){d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';save('lt-theme',d.dataset.theme)};
+q('navClose').onclick=function(){d.dataset.nav='closed';save('lt-nav','closed');q('navOpen').focus()};
+q('navOpen').onclick=function(){delete d.dataset.nav;save('lt-nav','open');q('navClose').focus()}})()</script>
+</body></html>

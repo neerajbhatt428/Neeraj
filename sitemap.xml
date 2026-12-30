@@ -229,4 +229,34 @@
   <url><loc>https://localtools.co.in/tools/device/speaker-test.html</loc></url>
   <url><loc>https://localtools.co.in/tools/device/device-info.html</loc></url>
 
+  <url>
+    <loc>https://localtools.co.in/tools/pdf/crop-pdf.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://localtools.co.in/tools/image/heic-to-jpg.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://localtools.co.in/tools/convert/csv-excel.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://localtools.co.in/tools/image/collage-maker.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://localtools.co.in/tools/calc/income-tax.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
