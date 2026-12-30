@@ -26,3 +26,25 @@
 @media(max-width:860px){.calc .work{display:flex;flex-direction:column;height:auto}.box>.body,.col{overflow:visible;padding-right:0}.box>.body{padding:12px}}
 @media print{.side,.top,.toast,.below footer{display:none!important}html,body{background:#fff!important;display:block!important}.main,.calc .work,.col{display:block!important;height:auto!important;overflow:visible!important;padding:0!important}}
 .full .col .ac-stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.sci .work{display:grid!important;grid-template-columns:minmax(0,3fr) minmax(280px,2fr);gap:14px}
+.sci .col-l{display:flex;flex-direction:column}
+.sci .col-l>.calc{flex:1;min-height:0;display:flex;flex-direction:column;margin:0}
+.sci .keypad{flex:1;min-height:0;grid-auto-rows:minmax(30px,1fr);background:var(--soft);padding:10px;gap:5px}
+.sci .key{height:auto;min-height:0}
+.sci .display{padding:10px 16px}
+.sci .below .info{margin-top:28px}
+.sci .history-list{max-height:none}
+#keypad .key.op{background:rgba(95,110,240,.14);color:var(--a1)}
+#keypad .key.fn{background:rgba(150,90,240,.13);color:var(--a2);border-color:var(--stroke)}
+#keypad .key.util{background:var(--soft);color:var(--mute)}
+#keypad .key.util.on,#keypad .key.eq{background:var(--sel);color:#fff;border-color:transparent}
+#keypad .key.clear{background:rgba(217,45,74,.13);color:var(--red);border-color:var(--stroke)}
+#keypad .key:hover{border-color:var(--a1)}
+#keypad .key:active,#keypad .key.pressed{filter:brightness(.92)}
+.sci .history-item:hover{background:var(--soft)}
+[data-theme="dark"] .person-row .avatar{background:rgba(95,110,240,.2)}
+[data-theme="dark"] .tip-bar{color:var(--text2)}
+@media(max-width:860px){.sci .work{display:flex;flex-direction:column;height:auto}.sci .keypad{grid-auto-rows:44px}}
+.sci .col-l,.sci .col-r{min-width:0;min-height:0}.sci .col-r{overflow:auto}
+.actions #shareWhatsApp{background:#128c4a;border-color:transparent;color:#fff}
+#itemsList .person-chip[aria-pressed="true"]{background:var(--sel);border-color:transparent;color:#fff}

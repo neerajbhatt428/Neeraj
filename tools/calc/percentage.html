@@ -83,15 +83,13 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tool.css">
 <style>
-:root{--paper:#EDEDE9;--surface:#FFFFFF;--ink:#14161A;--muted:#6B7079;--line:#D6D6D0;--blue:#1B4DFF;--blue-deep:#1338C4;--green:#0E7A5F;--red:#B0233A;--radius:6px;--sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--display:"Bricolage Grotesque",var(--sans);--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;background-image:linear-gradient(rgba(20,22,26,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(20,22,26,.035) 1px,transparent 1px);background-size:28px 28px}
-.wrap{max-width:760px;margin:0 auto;padding:20px 18px 64px}
+
+
 .masthead{display:flex;align-items:center;gap:10px;padding:6px 0 22px}
 .masthead a{color:inherit;text-decoration:none}
 .mark{width:26px;height:26px;flex:none}
@@ -104,21 +102,21 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:
 h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin:0}
 .lede{margin:0 0 6px;font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.05;letter-spacing:-.03em}
 .sub{margin:0 0 22px;color:var(--muted);max-width:68ch;font-size:1rem}
-.pc-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#DCDCD6;border:1px solid var(--line);padding:4px;border-radius:var(--radius);margin:0 0 14px}
+.pc-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);border:1px solid var(--line);padding:4px;border-radius:var(--radius);margin:0 0 14px}
 @media(max-width:560px){.pc-tabs{grid-template-columns:repeat(2,1fr)}}
 .pc-tabs button{border:0;background:transparent;padding:10px 8px;justify-content:center;font-weight:600;font-size:.8125rem;font-family:inherit;cursor:pointer;color:var(--ink);border-radius:4px;transition:background .12s ease,color .12s ease;display:inline-flex;align-items:center;text-align:center;line-height:1.2}
-.pc-tabs button:hover:not([aria-selected="true"]){background:rgba(0,0,0,.05)}
-.pc-tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.pc-tabs button:hover:not([aria-selected="true"]){background:rgba(0,0,0,.05)!important}
+.pc-tabs button[aria-selected="true"]{background:var(--sel)!important;color:#fff!important}
 .pc-tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .pc-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:0 0 14px}
 .pc-panel[hidden]{display:none}
 .pc-panel h2{font-family:var(--display);font-weight:700;font-size:1.0625rem;letter-spacing:-.01em;margin:0 0 14px}
 .pc-q{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;font-size:1rem}
 .pc-q .pc-label{color:var(--muted);font-size:.9375rem;white-space:nowrap;flex:none}
-.pc-q input[type="number"]{flex:1 1 110px;min-width:0;padding:11px 12px;font-family:var(--mono);font-size:1rem;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:var(--radius);outline:none;transition:border-color .15s ease,box-shadow .15s ease;-moz-appearance:textfield}
+.pc-q input[type="number"]{flex:1 1 110px;min-width:0;padding:11px 12px;font-family:var(--mono);font-size:1rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--radius);outline:none;transition:border-color .15s ease,box-shadow .15s ease;-moz-appearance:textfield}
 .pc-q input[type="number"]::-webkit-outer-spin-button,.pc-q input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .pc-q input[type="number"]:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,77,255,.12)}
-.pc-q select{flex:1 1 110px;min-width:0;padding:11px 12px;font-family:var(--mono);font-size:.9375rem;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:var(--radius);outline:none}
+.pc-q select{flex:1 1 110px;min-width:0;padding:11px 12px;font-family:var(--mono);font-size:.9375rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--radius);outline:none}
 .pc-q select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,77,255,.12)}
 .pc-result{margin:14px 0 0;padding:18px;background:linear-gradient(135deg,rgba(27,77,255,.06),rgba(168,85,247,.05));border:1px solid rgba(27,77,255,.2);border-radius:var(--radius);text-align:center}
 .pc-result .pc-res-label{font-family:var(--mono);font-size:.6875rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
@@ -140,21 +138,21 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin
 .info-card h2{font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:-.01em;margin:0 0 12px}
 .info-card h3{font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:-.01em;margin:20px 0 8px}
 .info-card h3:first-child{margin-top:0}
-.info-card p{margin:0 0 12px;color:#3A3E46;font-size:.9375rem;line-height:1.65}
+.info-card p{margin:0 0 12px;color:var(--text2);font-size:.9375rem;line-height:1.65}
 .info-card p:last-child{margin:0}
-.info-card ul,.info-card ol{margin:0 0 12px;padding-left:22px;color:#3A3E46;font-size:.9375rem}
+.info-card ul,.info-card ol{margin:0 0 12px;padding-left:22px;color:var(--text2);font-size:.9375rem}
 .info-card li{margin:0 0 6px}
 .info-card strong{font-weight:600;color:var(--ink)}
 .info-card a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 .info-card code{font-family:var(--mono);font-size:.8125rem;background:var(--paper);padding:1px 5px;border-radius:3px;border:1px solid var(--line)}
 .faq-grid{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:640px){.faq-grid{grid-template-columns:1fr 1fr}}
-.faq-grid details{border:1px solid var(--line);border-radius:6px;background:#FAFAF8;padding:12px 14px}
+.faq-grid details{border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:12px 14px}
 .faq-grid summary{cursor:pointer;font-weight:500;font-size:.9375rem}
 .faq-grid details p{margin:8px 0 0;font-size:.875rem;color:var(--muted);line-height:1.6}
 .related-grid{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:640px){.related-grid{grid-template-columns:1fr 1fr}}
-.related-grid a{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:6px;padding:12px 14px;text-decoration:none;color:inherit;background:#FAFAF8;transition:border-color .12s}
+.related-grid a{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:6px;padding:12px 14px;text-decoration:none;color:inherit;background:var(--soft);transition:border-color .12s}
 .related-grid a:hover{border-color:var(--blue)}
 .related-grid a strong{font-size:.9375rem;color:var(--ink)}
 .related-grid a span{font-size:.8125rem;color:var(--muted)}
@@ -163,7 +161,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin
 footer{margin:44px 0 0;padding:18px 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:.8125rem}
 footer a{color:inherit}
 footer a:hover{color:var(--blue)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:100px;font-size:.875rem;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:200}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:100px;font-size:.875rem;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:200}
 .toast.show{opacity:1}
 @media(max-width:640px){
   .wrap{padding:16px 14px 56px}
@@ -171,24 +169,26 @@ footer a:hover{color:var(--blue)}
   .info-card h2{font-size:1.125rem}
 }
 </style>
+<link rel="stylesheet" href="../../assets/css/calc.css">
+<script>(function(){var d=document.documentElement,t,n;try{t=localStorage.getItem('lt-theme');n=localStorage.getItem('lt-nav')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(n==='closed')d.dataset.nav='closed'})()</script>
 </head>
-<body>
-<div class="wrap">
-
-<header class="masthead">
-<a href="../../index.html" style="display:flex;align-items:center;gap:10px">
-<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#14161A" d="M2 2h9v9H2V2zm2 2v5h5V4H4z"/><path fill="#14161A" d="M13 2h9v9h-9V2zm2 2v5h5V4h-5z"/><path fill="#14161A" d="M2 13h9v9H2v-9zm2 2v5h5v-5H4z"/><path fill="#1B4DFF" d="M5.5 5.5h2v2h-2zm11 0h2v2h-2zm-11 11h2v2h-2z"/><path fill="#14161A" d="M13 13h3v3h-3zm6 0h3v3h-3zm-6 6h3v3h-3zm6 0h3v3h-3zm-3-3h3v3h-3z"/></svg>
-<span class="wordmark">LocalTools</span>
-</a>
-<a href="../index.html" class="nav-right">All tools →</a>
+<body class="calc full">
+<aside class="side" id="side">
+<div class="brand-row"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14h9"/></svg></span>LocalTools</a><button id="navClose" class="icon-btn" type="button" aria-label="Close sidebar" title="Close sidebar">✕</button></div>
+<a class="back" href="/">← All tools</a>
+<div class="side-label">Calculators</div>
+<nav class="nav" aria-label="Calculators"><a href="percentage.html" aria-current="page">Percentage</a><a href="scientific-calculator.html">Scientific</a><a href="age.html">Age Calculator</a><a href="bmi.html">BMI Calculator</a><a href="loan.html">Loan / EMI</a><a href="date-diff.html">Date Difference</a><a href="compound.html">Compound Int.</a><a href="gst.html">GST Calculator</a><a href="tip.html">Tip Splitter</a><a href="calorie.html">Calorie / TDEE</a><a href="discount.html">Discount Calculator</a><a href="sip.html">SIP Calculator</a><a href="fd-rd.html">FD and RD Calculator</a><a href="hra.html">HRA Exemption Calculator</a><a href="ppf.html">PPF Calculator</a><a href="profit-margin.html">Profit Margin Calculator</a><a href="break-even.html">Break-even Calculator</a><a href="roi.html">ROI Calculator</a><a href="inflation.html">Inflation Calculator</a><a href="fraction.html">Fraction Calculator</a><a href="average.html">Mean, Median and Mode Calculator</a><a href="standard-deviation.html">Standard Deviation Calculator</a><a href="ratio.html">Ratio Calculator</a><a href="gpa.html">GPA Calculator</a><a href="attendance.html">Attendance Calculator</a><a href="fuel-cost.html">Fuel Cost Calculator</a><a href="electricity-bill.html">Electricity Bill Calculator</a><a href="time-duration.html">Time Duration Calculator</a><a href="due-date.html">Pregnancy Due Date Calculator</a><a href="income-tax.html">Income Tax Calculator</a></nav>
+<div class="side-foot"><a href="/pages/about.html">About</a><a href="/pages/privacy.html">Privacy</a></div>
+</aside>
+<div class="main">
+<header class="top">
+<button id="navOpen" class="icon-btn" type="button" aria-label="Open sidebar" title="Open sidebar">☰</button>
+<div class="title"><h1>Percentage <em>Calculator</em></h1><p>Six common percentage questions answered instantly. Results update as you type — nothing is uploaded.</p></div>
+<span class="pill"><i></i>Runs in your browser</span>
+<button id="theme" class="icon-btn" type="button" aria-label="Toggle theme" title="Light / dark">◐</button>
 </header>
-
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> › <a href="../index.html">Tools</a> › <span>Percentage Calculator</span></nav>
-
-<h1 class="lede">Percentage Calculator</h1>
-<p class="sub">Six common percentage questions answered instantly. Results update as you type — nothing is uploaded.</p>
-
-<div class="pc-tabs" role="tablist" aria-label="Percentage question">
+<main class="work">
+<div class="col col-l"><div class="pc-tabs" role="tablist" aria-label="Percentage question">
 <button id="tabA" role="tab" aria-selected="true" aria-controls="panelA">X% of Y</button>
 <button id="tabB" role="tab" aria-selected="false" aria-controls="panelB">X is what % of Y</button>
 <button id="tabC" role="tab" aria-selected="false" aria-controls="panelC">X is Y% of what</button>
@@ -197,7 +197,8 @@ footer a:hover{color:var(--blue)}
 <button id="tabF" role="tab" aria-selected="false" aria-controls="panelF">Reverse %</button>
 </div>
 
-<div class="pc-panel" id="panelA">
+</div>
+<div class="col col-r"><div class="pc-panel" id="panelA">
 <h2>What is X% of Y?</h2>
 <div class="pc-q">
 <input type="number" id="aPct" value="15" step="any" aria-label="Percent">
@@ -317,9 +318,9 @@ footer a:hover{color:var(--blue)}
 </div>
 </div>
 <p class="pc-hint">If increased: <code>final ÷ (1 + X/100)</code> · If decreased: <code>final ÷ (1 − X/100)</code></p>
-</div>
-
-<!-- ============ INFO ============ -->
+</div></div>
+</main>
+<div class="below">
 <section class="info" aria-label="About the percentage calculator">
 
   <div class="info-card wide">
@@ -497,12 +498,9 @@ footer a:hover{color:var(--blue)}
   </div>
 
 </section>
-
-<footer>
-<p>LocalTools · <a href="../../index.html">Home</a> · <a href="../index.html">All tools</a> · <a href="../../pages/about.html">About</a> · <a href="../../pages/privacy.html">Privacy</a></p>
-</footer>
+<footer><a href="/">Home</a> · <a href="/pages/about.html">About</a> · <a href="/pages/privacy.html">Privacy</a></footer>
 </div>
-
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -682,5 +680,9 @@ loadState();
 updateA();updateB();updateC();updateD();updateE();updateF();
 })();
 </script>
+<script>(function(){var d=document.documentElement,q=function(i){return document.getElementById(i)},save=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+q('theme').onclick=function(){d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';save('lt-theme',d.dataset.theme)};
+q('navClose').onclick=function(){d.dataset.nav='closed';save('lt-nav','closed');q('navOpen').focus()};
+q('navOpen').onclick=function(){delete d.dataset.nav;save('lt-nav','open');q('navClose').focus()}})()</script>
 </body>
 </html>
