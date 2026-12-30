@@ -1,36 +1,43 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FD and RD Maturity Calculator - Free &amp; Private | LocalTools</title><meta name="description" content="Maturity value with quarterly compounding. Free fd and rd calculator that runs in your browser: no signup and no uploads.">
+<title>FD and RD Maturity Calculator - Free &amp; Private | LocalTools</title>
+<meta name="description" content="Maturity value with quarterly compounding. Free fd and rd calculator that runs in your browser: no signup and no uploads.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FD and RD Maturity Calculator">
+<meta property="og:description" content="Maturity value with quarterly compounding. Free fd and rd calculator that runs in your browser: no signup and no uploads.">
+<meta property="og:url" content="https://localtools.co.in/tools/calc/fd-rd.html">
 <link rel="canonical" href="https://localtools.co.in/tools/calc/fd-rd.html">
-<meta property="og:type" content="website"><meta property="og:title" content="FD and RD Maturity Calculator"><meta property="og:description" content="Maturity value with quarterly compounding. Free fd and rd calculator that runs in your browser: no signup and no uploads."><meta property="og:url" content="https://localtools.co.in/tools/calc/fd-rd.html">
-<link rel="stylesheet" href="../../assets/css/base.css">
-<style>.wrap-wide{max-width:1180px}.masthead a{display:flex;align-items:center;gap:10px}.masthead a.nav-right{display:block}.mark{border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
-.work{display:grid;grid-template-columns:1fr;gap:20px;margin-top:8px}@media(min-width:900px){.work{grid-template-columns:1fr 1fr}}
-.panel{background:var(--surface);border-radius:var(--radius-lg);padding:var(--pad-y);box-shadow:0 18px 50px -34px rgba(25,23,20,.45);display:flex;flex-direction:column;min-width:0}
-.panel h2{font-size:1.05rem;margin-bottom:4px}.panel label{display:block;margin:14px 0 6px;font-weight:600;font-size:.875rem}.panel label input[type=checkbox]{margin-right:8px;vertical-align:-2px}
-.panel textarea{background:var(--paper);min-height:180px}#out{flex:1;min-height:300px}
-input[type=password],input[type=file],input[type=date],input[type=time],input[type=datetime-local]{width:100%;font:inherit;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:10px 12px}
-#err{color:var(--red);margin:10px 0 0;min-height:1.5em;font-weight:500}.badge{display:inline-block;background:var(--blue-soft);color:var(--blue-deep);border-radius:99px;padding:4px 12px;font-size:.8125rem;font-weight:600;margin-bottom:12px}
-.info{display:grid;gap:40px;margin-top:48px}@media(min-width:1000px){.info{grid-template-columns:minmax(0,1fr) 340px}}.info .article{margin:0}.info h2{font-size:1.35rem}aside .related-list li{display:block}aside .related-list a{color:var(--ink);font-weight:600;text-decoration:none}</style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"FD and RD Calculator","url":"https://localtools.co.in/tools/calc/fd-rd.html","description":"Maturity value with quarterly compounding. Free fd and rd calculator that runs in your browser: no signup and no uploads.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will my bank show the same figure?","acceptedAnswer":{"@type":"Answer","text":"It may differ slightly, since banks use their own day counts and rounding."}},{"@type":"Question","name":"Is TDS deducted here?","acceptedAnswer":{"@type":"Answer","text":"No, the result is before tax."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://localtools.co.in/"},{"@type":"ListItem","position":2,"name":"FD and RD Calculator","item":"https://localtools.co.in/tools/calc/fd-rd.html"}]}]</script></head><body>
-<div class="wrap-wide">
-<header class="masthead"><a href="/"><span class="mark" aria-hidden="true">L</span><span class="wordmark">LocalTools</span></a><a class="nav-right" href="/">All tools</a></header>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Calculators / <span>FD and RD Calculator</span></nav>
-<span class="badge">Runs in your browser</span>
-<h1 class="lede">FD and RD Calculator</h1><p class="sub">Maturity value with quarterly compounding.</p>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"FD and RD Calculator","url":"https://localtools.co.in/tools/calc/fd-rd.html","description":"Maturity value with quarterly compounding. Free fd and rd calculator that runs in your browser: no signup and no uploads.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will my bank show the same figure?","acceptedAnswer":{"@type":"Answer","text":"It may differ slightly, since banks use their own day counts and rounding."}},{"@type":"Question","name":"Is TDS deducted here?","acceptedAnswer":{"@type":"Answer","text":"No, the result is before tax."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://localtools.co.in/"},{"@type":"ListItem","position":2,"name":"FD and RD Calculator","item":"https://localtools.co.in/tools/calc/fd-rd.html"}]}]</script>
+<link rel="stylesheet" href="../../assets/css/tool.css"><link rel="stylesheet" href="../../assets/css/calc.css">
+<script>(function(){var d=document.documentElement,t,n;try{t=localStorage.getItem('lt-theme');n=localStorage.getItem('lt-nav')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(n==='closed')d.dataset.nav='closed'})()</script>
+</head><body class="calc simplecalc">
+<aside class="side" id="side">
+<div class="brand-row"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14h9"/></svg></span>LocalTools</a><button id="navClose" class="icon-btn" type="button" aria-label="Close sidebar" title="Close sidebar">✕</button></div>
+<a class="back" href="/">← All tools</a>
+<div class="side-label">Calculators</div>
+<nav class="nav" aria-label="Calculators"><a href="percentage.html">Percentage</a><a href="scientific-calculator.html">Scientific</a><a href="age.html">Age Calculator</a><a href="bmi.html">BMI Calculator</a><a href="loan.html">Loan / EMI</a><a href="date-diff.html">Date Difference</a><a href="compound.html">Compound Int.</a><a href="gst.html">GST Calculator</a><a href="tip.html">Tip Splitter</a><a href="calorie.html">Calorie / TDEE</a><a href="discount.html">Discount Calculator</a><a href="sip.html">SIP Calculator</a><a href="fd-rd.html" aria-current="page">FD and RD Calculator</a><a href="hra.html">HRA Exemption Calculator</a><a href="ppf.html">PPF Calculator</a><a href="profit-margin.html">Profit Margin Calculator</a><a href="break-even.html">Break-even Calculator</a><a href="roi.html">ROI Calculator</a><a href="inflation.html">Inflation Calculator</a><a href="fraction.html">Fraction Calculator</a><a href="average.html">Mean, Median and Mode Calculator</a><a href="standard-deviation.html">Standard Deviation Calculator</a><a href="ratio.html">Ratio Calculator</a><a href="gpa.html">GPA Calculator</a><a href="attendance.html">Attendance Calculator</a><a href="fuel-cost.html">Fuel Cost Calculator</a><a href="electricity-bill.html">Electricity Bill Calculator</a><a href="time-duration.html">Time Duration Calculator</a><a href="due-date.html">Pregnancy Due Date Calculator</a><a href="income-tax.html">Income Tax Calculator</a></nav>
+<div class="side-foot"><a href="/pages/about.html">About</a><a href="/pages/privacy.html">Privacy</a></div>
+</aside>
+<div class="main">
+<header class="top">
+<button id="navOpen" class="icon-btn" type="button" aria-label="Open sidebar" title="Open sidebar">☰</button>
+<div class="title"><h1>FD and RD <em>Calculator</em></h1><p>Maturity value with quarterly compounding.</p></div>
+<span class="pill"><i></i>Runs in your browser</span>
+<button id="theme" class="icon-btn" type="button" aria-label="Toggle theme" title="Light / dark">◐</button>
+</header>
 <main class="work">
-<section class="panel"><h2>Input</h2>
+<section class="box"><header><b>Input</b><button id="clear" type="button">Clear</button></header><div class="body">
 <label for="k">Deposit type</label><select id="k"><option>Fixed deposit (FD)</option><option>Recurring deposit (RD)</option></select>
 <label for="p">Amount (₹): lump sum for FD, monthly for RD</label><input type="number" id="p" value="100000">
 <label for="r">Interest % per year</label><input type="number" id="r" value="7">
 <label for="m">Months</label><input type="number" id="m" value="12">
-<div class="btnrow"><button id="clear" type="button">Clear</button></div>
-<div id="err" role="alert"></div></section>
-<section class="panel"><h2><label for="out" style="margin:0 0 10px;font-size:inherit">Result</label></h2><textarea id="out" readonly spellcheck="false"></textarea>
-<div class="btnrow"><button id="copy" type="button" class="primary">Copy result</button><button id="dl" type="button">Download .txt</button></div></section>
+
+<div id="err" role="alert"></div></div></section>
+<section class="box"><header><label for="out">Result</label><button id="copy" type="button" class="primary">Copy result</button><button id="dl" type="button">Download .txt</button></header><div class="body"><textarea id="out" readonly spellcheck="false"></textarea></div></section>
 </main>
+<div class="below">
 <div class="info"><article class="article">
 <h2>About the FD and RD Calculator</h2><p>Estimate maturity value for fixed and recurring deposits using quarterly compounding, common at Indian banks.</p>
 <h2>When is it useful?</h2><p>Compare bank rates or decide between depositing a lump sum and saving monthly.</p>
@@ -40,6 +47,7 @@ input[type=password],input[type=file],input[type=date],input[type=time],input[ty
 </article>
 <aside><h2>Related tools</h2><ul class="related-list"><li><a href="../calc/hra.html">HRA Exemption Calculator</a></li><li><a href="../calc/ppf.html">PPF Calculator</a></li><li><a href="../calc/profit-margin.html">Profit Margin Calculator</a></li><li><a href="../calc/break-even.html">Break-even Calculator</a></li><li><a href="../calc/roi.html">ROI Calculator</a></li></ul></aside></div>
 <footer><a href="/">Home</a> · <a href="/pages/about.html">About</a> · <a href="/pages/privacy.html">Privacy</a></footer>
+</div>
 </div>
 <div class="toast" id="toast" role="status">Copied</div>
 <script>
@@ -55,4 +63,8 @@ $('clear').onclick=()=>{seq++;for(const [id,type] of ids){const e=$(id);if(type!
 let tm;const say=m=>{$('toast').textContent=m;$('toast').classList.add('show');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('show'),1600)};
 $('copy').onclick=async()=>{if(!$('out').value)return say('Nothing to copy');try{await navigator.clipboard.writeText($('out').value)}catch{$('out').select();if(!document.execCommand('copy'))return say('Copy failed')}say('Copied')};
 $('dl').onclick=()=>{if(!$('out').value)return say('Nothing to download');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('out').value],{type:'text/plain'}));a.download='fd-rd.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-</script></body></html>
+</script><script>(function(){var d=document.documentElement,q=function(i){return document.getElementById(i)},save=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+q('theme').onclick=function(){d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';save('lt-theme',d.dataset.theme)};
+q('navClose').onclick=function(){d.dataset.nav='closed';save('lt-nav','closed');q('navOpen').focus()};
+q('navOpen').onclick=function(){delete d.dataset.nav;save('lt-nav','open');q('navClose').focus()}})()</script>
+</body></html>
